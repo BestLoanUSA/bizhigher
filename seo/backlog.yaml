@@ -148,7 +148,7 @@ items:
     source: "2026-11-09 (index-latest 11-08 — Discovered 10(11-01 은 5), unknown 4: 새 글 ai-business-fact-sheet·chatgpt-local-business-test + yelp-management-guide·service/local-listing-care 2주째 unknown)"
     status: ready
     path: structure
-    target: [/service/local-listing-care/, /service/local-listing-setup/, /service/shortform-video/, /tools/review-calc/, /blog/chatgpt-local-business-test/, /blog/ai-business-fact-sheet/, /blog/yelp-management-guide/, /blog/small-business-blog-topic-ideas/, /blog/google-business-profile-services-guide/]
+    target: [/service/local-listing-care/, /service/local-listing-setup/, /service/shortform-video/, /tools/review-calc/, /about/, /blog/chatgpt-local-business-test/, /blog/ai-business-fact-sheet/, /blog/ai-search-reviews/, /blog/review-request-flow/, /blog/instagram-profile-setup/, /blog/yelp-management-guide/, /blog/small-business-blog-topic-ideas/, /blog/google-business-profile-services-guide/]
     notes: >
       I-01 머지 후에도 service 3 + 블로그 다수가 그대로(2주 넘음 → 우선순위 상향). 점검: 각 URL 의 inbound 개수(seo-check 보고서 또는 dist grep),
       홈·/services/·/tools/ 같은 강한 페이지에서 직접 링크가 있는지. ai-search-hub 에서 두 새 글로 가는 링크는 이미 있음(11-04/06 커밋) → 부족하면
@@ -157,6 +157,9 @@ items:
       where-ai-gets-business-info·slow-mobile-website-fix)도 Discovered 에 합류, chatgpt-local-business-test 는 2주째 unknown,
       small-business-blog-topic-ideas·google-business-profile-services-guide 가 unknown 으로 되돌아감. 서비스 3개·/tools/review-calc 는 3주째 그대로 → 최우선.
       seo-check inbound 3 미만은 0 이라 링크 "개수" 는 충분 — 이번 PR 은 홈·/services/·/tools/ 같은 자주 크롤되는 페이지에서 직접 가는 링크가 있는지에 집중.
+      2026-11-30 (index-latest 11-29): 색인 71/97(73%), unknown 7(11-22 는 5) · Discovered 14(15) · Crawled 5. 블로그 색인률 33/51(65%) — 주 3편 발행 속도를
+      발견이 못 따라간다. 새 unknown: /about/·ai-search-reviews·review-request-flow·instagram-profile-setup(+ai-business-fact-sheet·google-ads-vs-meta-ads 되돌아감).
+      서비스 3개·/tools/review-calc 는 5주째 미색인 → ready 맨 위 유지. /about/ 은 홈·푸터 링크가 있는데도 unknown — 홈 본문(증거 띠)에서 직접 링크 확인.
 
   - id: K-03
     title: /pricing/ 에 FAQPage — 비용 질문형 FAQ 4개
@@ -213,7 +216,7 @@ items:
 
   # ── 2026-11-16 전략 루틴 (seo-data 2026-11-15 스냅샷) ───────────────────────
   - id: D-04
-    title: "Search Console 에서 3주째 미색인 4곳 색인 요청 — 서비스 3개 + /tools/review-calc/"
+    title: "Search Console 에서 5주째 미색인 4곳 + /about/ 색인 요청 — 서비스 3개 + /tools/review-calc/"
     source: "2026-11-16 (index-latest 11-15 — /service/local-listing-care·local-listing-setup·shortform-video·/tools/review-calc 가 11-01 부터 Discovered/unknown; IndexNow(D-03)는 구글에 가지 않음)"
     status: needs-david
     path: david
@@ -222,6 +225,7 @@ items:
       URL 검사 API 는 읽기만 되고 색인 요청은 사람만 할 수 있다. Search Console(sc-domain:bizhigher.com) → 상단 URL 검사 →
       https://bizhigher.com/service/local-listing-care/ 등 4개 각각 "색인 생성 요청". 하루 할당량 안이라 4개는 5분.
       I-04 PR 이 머지된 뒤에 하면 더 좋다. 성공 지표: 2주 뒤 index-latest 에서 4곳 색인.
+      2026-11-30: 2주째 그대로(needs-david) — 주간 보고 "David 가 결정할 것" 에 다시 올림. 11-29 기준 4곳 여전히 미색인, /about/(11-16 신설)도 unknown 이라 함께 요청.
 
   - id: D-05
     title: "열린 claude/seo- 초안 PR 정리 — 3개 이상이면 실행 루틴이 쉰다"
@@ -232,6 +236,8 @@ items:
     notes: >
       지난주 이후 실행 루틴이 새 항목(K-03·K-04·I-04)을 못 한 이유. 이 주간 PR 은 #161 내용을 그대로 포함하므로 #161 은 닫고 이것만 머지하면 된다.
       #137(keyword-map 만)·#162(블로그 seo_title)는 검토 후 머지 또는 닫기. 2개 이하가 되면 다음 화·목 실행부터 ready 항목이 진행된다.
+      2026-11-30: 2주째 그대로 — 열린 초안 PR 4개(#137 K-02 · #161 · #162 O-01 · #163). 이번 주 PR 이 #161·#163 내용을 포함하므로 둘은 닫아도 된다.
+      실행 루틴은 여전히 쉬는 중(ready 9개가 쌓임).
 
   - id: K-05
     title: "/tools/ad-copy-check/ — '페이스북 광고 글자수 20자' 18위 노출, 이미지 글자 20% 규칙 설명이 없음"
@@ -276,3 +282,44 @@ items:
     notes: >
       리포트 페이지 description 이 editorial.dek 전체를 쓰는 것으로 보인다 — 첫 문장 또는 별도 `description` 필드로 155자 이내. 숫자는 리포트 값 그대로.
       이 페이지는 "Crawled - currently not indexed" 상태이기도 하다(I-01 과 같이 보면 좋다).
+
+  # ── 2026-11-30 주간 (seo-data 2026-11-29 스냅샷 + seo-check + 페이지 평가) ───────────────────────
+  - id: K-08
+    title: "/tools/utm-builder/ — QR·전단 링크가 GA4 에서 'Unassigned' 로 빠지는 이유와 내부 링크에 붙이지 말 것 설명이 없음"
+    source: "2026-11-30 (latest.json 10-30~11-26 — /tools/utm-builder 노출 4·48위, 'utm 링크' 53위·'utm 생성' 29위·'블로그에서 쇼핑몰로 가는 링크에 utm 붙이기' 57위; 우리 GA4 도 Unassigned 14세션; 페이지 평가)"
+    status: ready
+    path: structure
+    target: [/tools/utm-builder/]
+    notes: >
+      content/tools/utm-builder.md 보강(검색 상위 5개가 다루는데 우리에게 없는 것, 스니펫 기준):
+      - [ ] "QR·전단 링크가 GA4 에서 Unassigned 로 보이는 이유" 질문형 ## — 인쇄·오프라인 매체는 GA4 기본 채널 그룹에 없음 → 소스/매체로 보거나 맞춤 채널 그룹 규칙(구글 도움말 확인 후 표기)
+      - [ ] 매체 이름 표: 전단 qr / 신문 print / 문자 sms / 이메일 email — 소문자·하이픈 통일 이유(대소문자 다르면 행이 쪼개짐)
+      - [ ] "내 사이트 안 링크에는 붙이지 마세요" 주의 1단락(원래 유입 경로가 덮어써짐)
+      - [ ] FAQ 1개: "블로그에서 다른 사이트로 가는 링크에도 붙이나요?"(검색어 그대로)
+      가설: 정보형 검색어 3개(29~57위)가 20위 안으로. 성공 지표: 4주 뒤 utm 계열 검색어 평균 순위·노출.
+
+  - id: K-09
+    title: "/services/ — 5위 노출인데 질문형 본문·FAQPage 가 없는 상품 목록뿐"
+    source: "2026-11-30 (latest.json — /services 노출 3·5위; 빌드 HTML: CollectionPage·BreadcrumbList 만, FAQPage 없음, ## 는 카테고리 제목뿐; 페이지 평가)"
+    status: ready
+    path: structure
+    target: [/services/]
+    notes: >
+      keyword-map owner(한인 비즈니스 마케팅 서비스 · 소상공인 마케팅 서비스 종류). 서비스 상세(content/services/*.md)처럼 목록 아래 짧은 가이드를 붙인다:
+      - [ ] "어떤 서비스부터 시작해야 하나요?" — 진단 약점 → 추천 표(CLAUDE.md §5 매핑 그대로, 가격은 services.json 에서 빌드가 넣음 — 손으로 적지 않는다)
+      - [ ] "개별 서비스와 패키지 중 무엇이 나은가요?" — 약점 3개 이상이면 패키지(§5)
+      - [ ] FAQ 3개 + FAQPage 스키마(정찰제·해지·보장)
+      가격·Stripe 링크는 바꾸지 않는다. 성공 지표: 4주 뒤 /services 노출·순위 유지하며 검색어 수 증가.
+
+  - id: K-10
+    title: "/blog/ad-performance-metrics-guide/ — 9.7위 노출 6회, 첫 문단이 질문에 바로 답하지 않음"
+    source: "2026-11-30 (latest.json — 노출 6·9.7위, 11-09 평가 때는 1노출 10위; 원고 첫 문단이 도입부, summary 는 있음, updated 없음)"
+    status: ready
+    path: upgrade-queue
+    target: [/blog/ad-performance-metrics-guide/]
+    notes: >
+      content/blog-upgrade-queue.md 맨 위에 넣는다. 고칠 것:
+      - [ ] 첫 문단을 "먼저 답부터 드리면: 전환 수·전환당 비용·검색어 3가지" 2~3문장 직답으로(다른 업그레이드 글과 같은 형식)
+      - [ ] 3가지 숫자를 한 표로(어디서 보나·좋은 신호·나쁜 신호)
+      - [ ] /tools/ads-budget/ 와 /blog/google-ads-small-budget-guide/ 문맥 링크 확인, updated 날짜
+      성공 지표: 4주 뒤 평균 순위 8 이내·첫 클릭.
