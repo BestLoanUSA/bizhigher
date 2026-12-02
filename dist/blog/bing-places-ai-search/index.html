@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>빙(Bing Places) 등록, AI 검색 시대에 다시 봐야 하는 이유 — 코파일럿·챗GPT와의 관계</title>
+<meta name="description" content="빙 플레이스(Bing Places)가 마이크로소프트 코파일럿·챗GPT 검색과 어떻게 이어지는지 확인된 것과 추정을 나누고, 구글 프로필 가져오기로 빠르게 등록·점검하는 순서를 정리합니다.">
+
+<link rel="canonical" href="https://bizhigher.com/blog/bing-places-ai-search/">
+<meta property="og:title" content="빙(Bing Places) 등록, AI 검색 시대에 다시 봐야 하는 이유 — 코파일럿·챗GPT와의 관계">
+<meta property="og:description" content="빙 플레이스(Bing Places)가 마이크로소프트 코파일럿·챗GPT 검색과 어떻게 이어지는지 확인된 것과 추정을 나누고, 구글 프로필 가져오기로 빠르게 등록·점검하는 순서를 정리합니다.">
+<meta property="og:url" content="https://bizhigher.com/blog/bing-places-ai-search/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BizHigher">
+<meta property="og:image" content="https://bizhigher.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bizhigher.com/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/style.css?v=54ec3320">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"빙(Bing Places) 등록, AI 검색 시대에 다시 봐야 하는 이유 — 코파일럿·챗GPT와의 관계","description":"빙 플레이스(Bing Places)가 마이크로소프트 코파일럿·챗GPT 검색과 어떻게 이어지는지 확인된 것과 추정을 나누고, 구글 프로필 가져오기로 빠르게 등록·점검하는 순서를 정리합니다.","image":[{"@type":"ImageObject","url":"https://bizhigher.com/blog-img/bing-places-ai-search-cover.jpg","width":800,"height":600,"caption":"저녁 무렵 식당 나무 테이블 위의 노트북과 작은 화분, 찻잔, 펼친 노트"},"https://bizhigher.com/og-image.png"],"datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"ko","author":{"@type":"Organization","@id":"https://bizhigher.com/#organization","name":"BizHigher","url":"https://bizhigher.com/","logo":{"@type":"ImageObject","url":"https://bizhigher.com/apple-touch-icon.png","width":180,"height":180}},"publisher":{"@type":"Organization","@id":"https://bizhigher.com/#organization","name":"BizHigher","url":"https://bizhigher.com/","logo":{"@type":"ImageObject","url":"https://bizhigher.com/apple-touch-icon.png","width":180,"height":180}},"articleSection":"AI 검색","abstract":"빙 플레이스는 빙 검색과 빙 지도에 가게 정보를 올리는 무료 등록처입니다. 코파일럿은 빙 기반이고 챗GPT 검색도 외부 검색 제휴를 써서 빙 정보가 닿을 수 있습니다. 구글 프로필이 인증돼 있다면 가져오기로 시작하되 구글 정보부터 최신으로 고치세요.","isPartOf":{"@type":"Blog","@id":"https://bizhigher.com/blog/#blog"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://bizhigher.com/blog/bing-places-ai-search/"},"keywords":"Bing Places 등록, 빙 플레이스 등록, 빙 지도 가게 등록, 코파일럿 가게 추천, 챗GPT 검색 빙, Bing Places 구글 가져오기, Bing Places for Business, AI 검색 가게 등록"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://bizhigher.com/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://bizhigher.com/blog/"},{"@type":"ListItem","position":3,"name":"AI 검색","item":"https://bizhigher.com/blog/ai-search-hub/"},{"@type":"ListItem","position":4,"name":"빙(Bing Places) 등록, AI 검색 시대에 다시 봐야 하는 이유 — 코파일럿·챗GPT와의 관계","item":"https://bizhigher.com/blog/bing-places-ai-search/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"빙 플레이스 등록은 정말 무료인가요?","acceptedAnswer":{"@type":"Answer","text":"네. 마이크로소프트는 빙 플레이스를 무료 플랫폼으로 소개합니다. 등록·수정·사진 업로드에 비용이 들지 않습니다. 빙 검색 광고는 별개의 유료 상품이니 헷갈리지 마세요."}},{"@type":"Question","name":"빙에 등록하면 챗GPT가 우리 가게를 추천하나요?","acceptedAnswer":{"@type":"Answer","text":"보장되지 않습니다. OpenAI는 챗GPT 검색이 외부 검색 제공업체와 제휴한다고 밝혔지만 제휴사 이름과 비중은 공개하지 않았고, 노출도 보장하지 않는다고 적고 있습니다. 빙 등록은 틀린 정보가 들어갈 틈을 줄이는 기본 정리로 보시는 것이 정확합니다."}},{"@type":"Question","name":"구글 프로필이 있는데 빙을 또 관리해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"구글이 가장 먼저입니다. 다만 구글 프로필이 인증돼 있다면 가져오기로 빙을 짧은 시간에 맞출 수 있어 부담이 크지 않습니다. 한 번 맞춰 두고 큰 변경이 있을 때만 확인하면 됩니다."}},{"@type":"Question","name":"인증 PIN이 오지 않으면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"다른 방법(전화·이메일·우편)으로 다시 요청해 보고, 그래도 안 되면 빙 플레이스 지원 창구에 문의합니다. 중복 목록 때문에 인증이 막히는 경우도 있으니 빙 지도에서 우리 가게가 두 개 이상 나오는지 먼저 확인하세요."}},{"@type":"Question","name":"코파일럿이 우리 가게 정보를 틀리게 말하면 어디를 고치나요?","acceptedAnswer":{"@type":"Answer","text":"빙 플레이스를 먼저 확인하고, 구글 프로필과 웹사이트에 같은 내용이 맞게 적혀 있는지 봅니다. 고친 내용이 AI 답에 반영되는 시점은 정해져 있지 않으니 몇 주 뒤 같은 질문으로 다시 확인하세요."}}]}]</script>
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "yiy7q338pe");
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6D7XST08PS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6D7XST08PS');
+
+  /* 리드 이벤트(generate_lead) — seo-data가 GA4에서 "어느 페이지가 문의를 만드는지" 센다.
+     lead_source: free_audit(무료 진단 제출) · free_tool(무료 도구 사용, 이메일 입력 — 세션당 도구마다 1번) · email_consult(상담·신청 메일 링크).
+     결제 링크 클릭은 리드가 아니라 begin_checkout. cb가 있으면 전송 뒤(최대 0.8초) 부른다(페이지 이동 전에 보내기 위해) */
+  /* 유입 출처 — 리드가 어떤 검색·AI·추천에서 왔는지(SEO 루프 M-01). 세션 첫 페이지에서 한 번 정하고 sessionStorage 에 둔다.
+     utm 이 있으면 "utm:source/medium/campaign", 아니면 "ref:호스트", 둘 다 없으면 "direct". 개인정보 없음(호스트·utm 값만, 160자). */
+  window.bhRef = function () {
+    try {
+      var k = 'bh_ref', v = sessionStorage.getItem(k);
+      if (v) return v;
+      var q = new URLSearchParams(location.search), us = q.get('utm_source');
+      if (us) v = 'utm:' + [us, q.get('utm_medium') || '', q.get('utm_campaign') || ''].join('/');
+      else { var h = ''; try { h = document.referrer ? new URL(document.referrer).hostname.replace(/^www./, '') : ''; } catch (e) {} v = h && h !== location.hostname ? 'ref:' + h : 'direct'; }
+      v = v.slice(0, 160); sessionStorage.setItem(k, v); return v;
+    } catch (e) { return ''; }
+  };
+  window.bhRef();
+  window.mkLead = function (src, extra, cb) {
+    var done = false, fin = function () { if (!done) { done = true; if (cb) cb(); } };
+    try { gtag('event', 'generate_lead', Object.assign({ lead_source: src, page_path: location.pathname }, extra || {}, cb ? { event_callback: fin } : {})); } catch (e) {}
+    if (cb) setTimeout(fin, 800);
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('mailto:') === 0) window.mkLead('email_consult', { link_text: (a.textContent || '').trim().slice(0, 60) });
+    else if (h.indexOf('https://buy.stripe.com/') === 0) { try { gtag('event', 'begin_checkout', { link_text: (a.textContent || '').trim().slice(0, 60), page_path: location.pathname }); } catch (e2) {} }
+  }, true);
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0A4DF5"/><path d="M15 44 h9 v-9 h9 v-9 h6.5" stroke="#fff" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M38.5 15.5 h10 v10" stroke="#fff" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Biz<span class="logo-accent">Higher</span></span></a>
+    <div class="nav-links">
+      <a class="nav-link" href="/services/">서비스</a>
+      <a class="nav-link" href="/pricing/">가격</a>
+      <a class="nav-link active" href="/blog/">블로그</a>
+      <a class="nav-link" href="/data/">데이터</a>
+      <a class="nav-link" href="/tools/">무료 도구</a>
+      <a class="nav-link" href="/free-audit/">무료 진단</a>
+    </div>
+    <div class="nav-cta"><a class="nav-login" href="/login/">로그인</a><a class="btn btn-primary btn-small" href="/free-audit/">무료 진단 받기</a></div>
+    <button class="nav-toggle" aria-label="메뉴 열기" onclick="document.getElementById('mm').classList.toggle('open');this.closest('.nav').classList.toggle('menu-open')">☰</button>
+  </div>
+  <div class="mobile-menu" id="mm">
+    <a href="/services/">서비스</a>
+    <a href="/pricing/">가격</a>
+    <a href="/blog/">블로그</a>
+    <a href="/data/">데이터</a>
+    <a href="/tools/">무료 도구</a>
+    <a href="/free-audit/">무료 진단</a>
+    <a href="/about/">회사 소개</a>
+    <a href="/login/">비즈니스 로그인</a>
+    <a class="btn btn-primary btn-block" href="/free-audit/" style="border-bottom:none;color:#fff;">무료 진단 받기</a>
+  </div>
+</nav>
+<header class="page-head post-head">
+  <div class="post-hero has-cover">
+    <div class="ph-text">
+    <nav class="back-link crumbs" aria-label="현재 위치"><a href="/">홈</a><span class="crumbs-sep" aria-hidden="true">›</span><a href="/blog/">블로그</a><span class="crumbs-sep" aria-hidden="true">›</span><a href="/blog/ai-search-hub/">AI 검색</a><span class="crumbs-sep" aria-hidden="true">›</span><span aria-current="page">빙(Bing Places) 등록, AI 검색 시대에 다시 봐야 하는 이유 — 코파일럿·챗GPT와의 관계</span></nav>
+    <span class="badge" style="background:#EFE8FD;color:#6D28D9">AI 검색</span>
+    <h1 class="page-title ph-title">빙(Bing Places) 등록, AI 검색 시대에 다시 봐야 하는 이유 — 코파일럿·챗GPT와의 관계</h1>
+    <p class="page-sub">2026-12-02 · 11분 읽기 · BizHigher</p>
+    <a href="/blog/ai-search-hub/" class="hub-callout">🧭 이 글은 <b>AI 검색 시대 가게 노출 완전 가이드 — ChatGPT·구글 AI 요약에 읽히는 가게 만들기</b> 가이드의 일부입니다 →</a>
+    </div>
+    <figure class="ph-cover"><img src="/blog-img/bing-places-ai-search-cover.jpg" width="800" height="600" alt="저녁 무렵 식당 나무 테이블 위의 노트북과 작은 화분, 찻잔, 펼친 노트" fetchpriority="high" decoding="async"></figure>
+  </div>
+</header>
+<section class="detail-body" style="padding-top:4px;">
+  
+  <div class="container post-layout">
+    <aside class="toc toc-side" id="toc"><b>목차</b><ol><li><a href="#h1" data-h="h1">빙 플레이스는 무엇이고 무엇이 바뀌었나</a></li><li><a href="#h2" data-h="h2">빙과 AI 검색의 관계 — 확인된 것과 추정</a></li><li><a href="#h3" data-h="h3">어떤 방법으로 시작할까 — 상황별 판단</a></li><li><a href="#h4" data-h="h4">구글 프로필에서 가져오기 — 단계별 순서</a></li><li><a href="#h5" data-h="h5">직접 등록하거나 기존 목록을 가져올 때</a></li><li><a href="#h6" data-h="h6">한인 가게가 자주 하는 실수와 주의사항</a></li><li><a href="#h7" data-h="h7">등록 후 10분 점검표</a></li><li><a href="#h8" data-h="h8">자주 묻는 질문</a></li></ol></aside>
+    <div class="post-main">
+    <div class="post-summary"><b>핵심 요약</b><ul><li>빙 플레이스는 빙 검색과 빙 지도에 가게 정보를 올리는 무료 등록처입니다.</li><li>코파일럿은 빙 기반이고 챗GPT 검색도 외부 검색 제휴를 써서 빙 정보가 닿을 수 있습니다.</li><li>구글 프로필이 인증돼 있다면 가져오기로 시작하되 구글 정보부터 최신으로 고치세요.</li></ul></div>
+    <article class="post-body"><p><b>빙 플레이스(Bing Places for Business)는 마이크로소프트의 빙 검색과 빙 지도에 가게 정보를 올리는 무료 등록처입니다.</b> 예전에는 "구글만 잘하면 되지"라며 건너뛰는 사장님이 많았지만, AI 검색이 늘면서 다시 볼 이유가 생겼습니다. 마이크로소프트 코파일럿(Copilot)은 웹 정보가 필요할 때 빙 검색을 쓰는 서비스이고, 챗GPT의 웹 검색도 외부 검색 제휴사를 함께 씁니다. 빙에 우리 가게 정보가 없거나 틀려 있으면 그 틈으로 틀린 정보가 AI 답에 들어갈 수 있습니다. 이 글은 <b>공식적으로 확인된 것과 업계의 추정을 나눠서</b> 설명하고, 구글 프로필을 이미 가진 가게가 빙 플레이스를 짧은 시간에 정리하는 순서를 안내합니다.</p>
+<h2 id="h1">빙 플레이스는 무엇이고 무엇이 바뀌었나</h2>
+<p>빙 플레이스는 구글 비즈니스 프로필의 마이크로소프트 버전이라고 생각하시면 됩니다. 상호·주소·전화·영업시간·카테고리·사진·웹사이트를 등록하면 빙 검색 결과와 빙 지도에 가게 정보가 표시됩니다. 등록과 관리는 무료입니다.</p>
+<p>2025년 10월 3일 마이크로소프트는 공식 빙 블로그에서 <b>새 빙 플레이스</b>를 발표했습니다. 사장님이 알아 둘 변화는 다음과 같습니다.</p>
+<ul><li><b>주소가 바뀌었습니다.</b> 예전 bingplaces.com에서 <b>bing.com/forbusiness</b>로 옮겼습니다. 기존 계정과 등록 정보는 자동으로 옮겨졌고, 예전 계정으로 로그인하면 새 화면으로 연결됩니다.</li><li><b>구글 가져오기가 개선됐습니다.</b> 마이크로소프트는 구글 비즈니스 프로필에서 정보를 가져오는 과정이 더 빠르고 안정적이며, 상호·영업시간·연락처를 더 정확하게 옮긴다고 밝혔습니다.</li><li><b>추천 도구가 생겼습니다.</b> 등록 상태와 업종을 보고 빠진 사진, 웹사이트, 영업시간, SNS 링크, 식당이라면 메뉴·온라인 주문 링크 같은 항목을 채우라고 제안합니다.</li><li><b>코파일럿 연동은 앞으로의 계획으로 언급됐습니다.</b> 같은 발표에서 빙 지도와의 더 깊은 연동, 코파일럿 연동을 다음 단계로 소개했습니다. 즉 "빙 플레이스 정보가 코파일럿에 이렇게 쓰인다"는 구체적인 방식은 아직 공식 문서로 공개되지 않았습니다.</li></ul>
+<h2 id="h2">빙과 AI 검색의 관계 — 확인된 것과 추정</h2>
+<p>"빙에 등록하면 챗GPT에 나온다"는 말을 들으셨다면 조금 나눠서 보셔야 합니다. 확인된 사실과 업계의 관찰은 무게가 다릅니다.</p>
+<div class="tbl-wrap"><table><thead><tr><th>구분</th><th>내용</th><th>근거</th></tr></thead><tbody><tr><td>확인됨</td><td>빙 플레이스 정보는 빙 검색 결과와 빙 지도에 표시된다</td><td>마이크로소프트 빙 블로그(2025년 10월)</td></tr><tr><td>확인됨</td><td>코파일럿은 웹 정보가 필요한 질문에 빙 검색을 사용한다</td><td>마이크로소프트 코파일럿 안내</td></tr><tr><td>확인됨</td><td>마이크로소프트는 빙 플레이스와 코파일럿의 연동을 앞으로의 계획으로 밝혔다</td><td>빙 블로그 발표</td></tr><tr><td>확인됨</td><td>챗GPT 검색은 때때로 외부 검색 제공업체와 제휴해 질문을 보내고, 근처 가게 목록을 위해 위치를 외부 업체와 공유할 수 있다</td><td>OpenAI 도움말 "ChatGPT search"</td></tr><tr><td>확인됨</td><td>챗GPT 검색에 나오는 것은 보장되지 않으며, 웹사이트는 OAI-SearchBot 크롤링을 허용해야 대상이 된다</td><td>같은 도움말</td></tr><tr><td>추정</td><td>챗GPT의 로컬 답변이 빙 검색 결과를 많이 참고한다</td><td>여러 로컬 SEO 업체의 분석. OpenAI는 제휴사 이름과 비중을 공개하지 않음</td></tr><tr><td>모름</td><td>빙 플레이스의 어떤 항목이 어떤 AI 답변에 얼마나 반영되는지</td><td>공개 자료 없음</td></tr></tbody></table></div>
+<p>정리하면 이렇습니다. 빙 플레이스는 <b>AI가 읽을 가능성이 있는 공개 출처 중 하나</b>이고, 마이크로소프트 쪽 서비스에서는 그 가능성이 더 높다고 보는 것이 합리적입니다. 하지만 등록한다고 AI 추천이 보장되지는 않습니다. 반대로 빙에 오래된 주소나 옛 전화번호가 남아 있다면, 그것이 AI 답에 섞여 나올 위험은 분명히 있습니다. 그래서 빙 플레이스는 "노출을 늘리는 비법"이라기보다 <b>틀린 정보가 들어갈 구멍을 막는 기본 정리</b>로 보시는 것이 정확합니다. AI가 정보를 읽는 출처 전반은 → <a href="/blog/where-ai-gets-business-info/">AI는 어디서 가게 정보를 가져올까 — 구글·옐프·지도·업소록 출처 정리</a></p>
+<h2 id="h3">어떤 방법으로 시작할까 — 상황별 판단</h2>
+<p>빙 플레이스를 시작하는 길은 세 가지입니다. 구글에서 가져오기, 이미 빙에 있는 가게 목록의 소유 신청(claim), 직접 새로 등록하기입니다. 아래 순서로 고르시면 됩니다.</p>
+<figure><img src="/blog-img/bing-places-ai-search-start-decision.png" alt="구글 프로필 인증 여부와 빙 기존 목록 여부에 따라 빙 플레이스 시작 방법을 고르는 판단 흐름" loading="lazy"><figcaption>구글 프로필 인증 여부와 빙 기존 목록 여부에 따라 빙 플레이스 시작 방법을 고르는 판단 흐름</figcaption></figure>
+<ol><li><b>구글 프로필이 인증돼 있고 정보가 최신이다</b> → 구글에서 가져오기. 가장 빠릅니다.</li><li><b>구글 프로필은 인증돼 있지만 영업시간·전화가 옛날 것이다</b> → 구글을 먼저 고친 뒤 가져오기. 틀린 정보를 그대로 복사하면 틀린 곳이 하나 더 늘어날 뿐입니다.</li><li><b>구글 프로필이 없거나 인증 전인데, 빙에 우리 가게가 이미 떠 있다</b> → 기존 목록 소유 신청 후 PIN 인증.</li><li><b>구글 프로필도 없고 빙에도 없다</b> → 직접 새로 등록 후 PIN 인증. 다만 이 경우는 구글 프로필부터 만드는 것이 순서상 낫습니다. → <a href="/blog/google-business-profile-guide/">미국에서 내 가게 구글 지도에 등록하는 법 — 2026 완벽 가이드</a></li></ol>
+<p>빙에 우리 가게가 이미 떠 있는 경우가 생각보다 많습니다. 빙은 다른 공개 데이터로 가게 목록을 만들어 두기도 하기 때문입니다. 시작 전에 bing.com/maps에서 상호와 전화번호로 한 번씩 검색해 보세요.</p>
+<h2 id="h4">구글 프로필에서 가져오기 — 단계별 순서</h2>
+<p>구글 프로필이 인증된 가게라면 가장 효율적인 방법입니다. 여러 로컬 SEO 가이드는 인증된 구글 프로필을 가져오면 빙 쪽 인증 절차가 자동으로 처리된다고 설명합니다. 화면 이름은 바뀔 수 있으니 흐름 위주로 보세요.</p>
+<ol><li><b>구글 프로필부터 점검합니다.</b> 상호 표기, 주소(Suite 표기 포함), 전화, 영업시간, 휴무일, 웹사이트 주소가 지금 기준으로 맞는지 확인합니다. 카테고리 정리는 → <a href="/blog/google-business-profile-category-guide/">구글 프로필 카테고리 고르는 법 — 주 카테고리 하나가 노출을 좌우합니다</a></li><li><b>bing.com/forbusiness에 로그인합니다.</b> 마이크로소프트 계정이 필요합니다. 가게 공용 이메일로 만든 계정을 쓰면 직원이 바뀌어도 관리가 끊기지 않습니다.</li><li><b>구글에서 가져오기(Import from Google)를 고릅니다.</b> 구글 프로필을 관리하는 구글 계정으로 로그인하고 접근 권한을 허용합니다. 어떤 권한을 요청하는지 화면을 읽고, 그 구글 계정이 실제 소유자 계정인지 확인하세요.</li><li><b>가져올 가게를 선택합니다.</b> 여러 지점이 있다면 지점별로 확인합니다. 가져오기 요약 화면에 빠진 항목이나 중복으로 의심되는 목록이 표시되면 그대로 넘기지 말고 확인합니다.</li><li><b>가져온 내용을 빙 화면에서 다시 봅니다.</b> 특히 한글·영문 상호, 영업시간, 카테고리가 제대로 옮겨졌는지 봅니다.</li><li><b>동기화 옵션을 확인합니다.</b> 가져오기 뒤 구글 프로필 변경을 빙에 반영하는 동기화 기능이 안내되는 경우가 있습니다. 켜 두면 구글을 고칠 때 빙도 따라가지만, 반영 시점은 보장되지 않으니 중요한 변경 뒤에는 빙 화면을 직접 확인하세요.</li><li><b>날짜를 메모합니다.</b> 등록일과 확인할 날(1~2주 뒤)을 적어 두고, 그날 빙 지도에서 다시 검색합니다.</li></ol>
+<h2 id="h5">직접 등록하거나 기존 목록을 가져올 때</h2>
+<p>구글 가져오기를 쓸 수 없다면 빙 플레이스 화면에서 가게를 검색해 기존 목록을 선택(claim)하거나, 목록에 없으면 새로 만듭니다. 이때 알아 둘 점은 다음과 같습니다.</p>
+<ul><li><b>인증은 PIN으로 합니다.</b> 빙은 전화, 이메일, 우편 중 하나로 인증 번호를 보내고, 받은 번호를 입력해야 목록이 내 것이 됩니다. 우편은 도착까지 시간이 걸리니 전화나 이메일을 먼저 시도해 보세요. 가게 공식 이메일 도메인이나 가게 대표 전화로 받는 것이 확인에 유리합니다.</li><li><b>카테고리는 여러 개를 넣을 수 있지만 주 카테고리는 하나입니다.</b> 업종(segment)을 먼저 고르고 카테고리를 추가한 뒤 대표 카테고리를 지정합니다. 구글 프로필의 주 카테고리와 같은 의미로 맞추세요.</li><li><b>사진은 몇 장이라도 충실하게.</b> 업계 가이드에 따르면 최대 100장까지 올릴 수 있고 최소 크기는 480×360픽셀입니다. 처음에는 외관·내부·대표 메뉴나 서비스 사진 5~10장이면 충분합니다. → <a href="/blog/store-photo-guide/">손님을 부르는 가게 사진 찍는 법 — 폰 카메라로 충분합니다</a></li><li><b>한 주소에 업종이 둘이라면</b> 한 목록에 섞지 말고 따로 관리하세요. 예를 들어 같은 건물의 식당과 케이터링 정보를 한 목록에 몰아 적으면 손님도 AI도 헷갈립니다.</li><li><b>소개글은 구글 프로필 소개글을 바탕으로</b> 쓰되, 판매 문구보다 "무엇을, 어디서, 누구에게" 하는지 사실 위주로 적습니다. → <a href="/blog/google-business-profile-description/">구글 프로필 소개글(설명) 750자 쓰는 법 — 검색과 AI 모두에 읽히는 문장</a></li></ul>
+<h2 id="h6">한인 가게가 자주 하는 실수와 주의사항</h2>
+<ul><li><b>중복 목록을 그대로 둡니다.</b> 이전 주인 시절 목록, 영문 상호 목록, 한글 상호 목록이 따로 있는 경우가 있습니다. 중복이 있으면 어느 쪽 정보가 쓰일지 알 수 없습니다. 내 목록을 정리한 뒤 나머지는 빙 플레이스 지원 창구로 정리를 요청합니다.</li><li><b>상호를 채널마다 다르게 씁니다.</b> 구글에는 "Seoul Tofu House", 빙에는 "서울순두부"처럼 다르면 같은 가게로 묶이기 어렵습니다. 상호 표기는 하나로 정하고 그대로 복사하세요. 이중 언어 상호 전략은 → <a href="/blog/korean-language-ai-search/">한국어로 물어도 우리 가게가 나올까 — 한인 가게의 AI 검색 이중 언어 전략</a></li><li><b>틀린 구글 정보를 그대로 가져옵니다.</b> 가져오기는 복사일 뿐 교정이 아닙니다. 구글을 먼저 고치세요.</li><li><b>등록하고 잊어버립니다.</b> 영업시간이 바뀌거나 이사했을 때 구글만 고치고 빙을 빠뜨리는 경우가 가장 흔합니다. 동기화를 켰더라도 큰 변경 뒤에는 직접 확인하세요.</li><li><b>"빙 등록하면 AI 1위" 같은 말을 믿습니다.</b> 솔직히 말씀드리면 빙 플레이스가 AI 답변에 얼마나 반영되는지는 공개된 자료가 없습니다. 빙은 틀린 정보를 막는 기본 정리이고, 효과를 숫자로 약속하는 서비스는 조심하세요.</li><li><b>리뷰를 늘리려고 무리합니다.</b> 빙 화면에는 다른 사이트의 리뷰가 함께 보일 수 있습니다. 어느 사이트든 리뷰 대가 제공, 좋은 리뷰만 골라 받기, 가짜 리뷰는 정책 위반입니다.</li></ul>
+<h2 id="h7">등록 후 10분 점검표</h2>
+<ul><li>[ ] bing.com/maps에서 우리 상호로 검색했을 때 가게가 한 개만 나온다</li><li>[ ] 상호·주소·전화 표기가 구글 프로필과 글자 단위로 같다</li><li>[ ] 영업시간과 휴무일, 다가오는 공휴일 시간이 맞다</li><li>[ ] 웹사이트 링크가 지금 쓰는 주소로 연결된다</li><li>[ ] 주 카테고리가 구글 프로필과 같은 의미다</li><li>[ ] 외관·내부·대표 메뉴나 서비스 사진이 5장 이상 있다</li><li>[ ] 마이크로소프트 계정이 가게 공용 이메일로 되어 있고 비밀번호를 사장님이 갖고 있다</li><li>[ ] 코파일럿에 "[도시] [업종] 추천"과 "[우리 가게 이름] 영업시간"을 물어 결과를 날짜와 함께 기록했다</li></ul>
+<p>마지막 항목은 변화를 비교하기 위한 기록입니다. 질문 설계는 → <a href="/blog/chatgpt-local-business-test/">챗GPT에 우리 가게가 나오는지 직접 확인하는 법 — 질문 10개 테스트</a></p>
+<p>빙은 여러 등록처 중 하나입니다. 애플 지도·옐프·한인 업소록까지 어떤 순서로 등록할지는 → <a href="/blog/korean-business-directory-list/">미국 한인 업소록 총정리 — 무료로 등록할 수 있는 곳 전부</a>에 정리돼 있고, 등록처별 정리 범위는 <a href="/service/local-listing-setup/">로컬 등록 셋업</a> 페이지에도 나와 있습니다. AI 검색 준비 전체 흐름은 → <a href="/blog/ai-search-hub/">AI 검색 시대 가게 노출 완전 가이드 — ChatGPT·구글 AI 요약에 읽히는 가게 만들기</a></p>
+<h2 id="h8">자주 묻는 질문</h2>
+<h3>빙 플레이스 등록은 정말 무료인가요?</h3>
+<p>네. 마이크로소프트는 빙 플레이스를 무료 플랫폼으로 소개합니다. 등록·수정·사진 업로드에 비용이 들지 않습니다. 빙 검색 광고는 별개의 유료 상품이니 헷갈리지 마세요.</p>
+<h3>빙에 등록하면 챗GPT가 우리 가게를 추천하나요?</h3>
+<p>보장되지 않습니다. OpenAI는 챗GPT 검색이 외부 검색 제공업체와 제휴한다고 밝혔지만 제휴사 이름과 비중은 공개하지 않았고, 노출도 보장하지 않는다고 적고 있습니다. 빙 등록은 틀린 정보가 들어갈 틈을 줄이는 기본 정리로 보시는 것이 정확합니다.</p>
+<h3>구글 프로필이 있는데 빙을 또 관리해야 하나요?</h3>
+<p>구글이 가장 먼저입니다. 다만 구글 프로필이 인증돼 있다면 가져오기로 빙을 짧은 시간에 맞출 수 있어 부담이 크지 않습니다. 한 번 맞춰 두고 큰 변경이 있을 때만 확인하면 됩니다.</p>
+<h3>인증 PIN이 오지 않으면 어떻게 하나요?</h3>
+<p>다른 방법(전화·이메일·우편)으로 다시 요청해 보고, 그래도 안 되면 빙 플레이스 지원 창구에 문의합니다. 중복 목록 때문에 인증이 막히는 경우도 있으니 빙 지도에서 우리 가게가 두 개 이상 나오는지 먼저 확인하세요.</p>
+<h3>코파일럿이 우리 가게 정보를 틀리게 말하면 어디를 고치나요?</h3>
+<p>빙 플레이스를 먼저 확인하고, 구글 프로필과 웹사이트에 같은 내용이 맞게 적혀 있는지 봅니다. 고친 내용이 AI 답에 반영되는 시점은 정해져 있지 않으니 몇 주 뒤 같은 질문으로 다시 확인하세요.</p></article>
+    <aside class="svc-banner" aria-label="관련 서비스">
+  <div class="sb-copy">
+    <span class="sb-eyebrow">이 글의 내용, 저희가 대신 해 드립니다</span>
+    <b class="sb-name">로컬 등록 셋업</b>
+    <p class="sb-desc">구글 밖 30곳 + 한인 디렉토리에 우리 가게 정보를 등록합니다</p>
+    <ul class="sb-inc"><li>Bing·Apple 지도·Yelp·Nextdoor 등 핵심 디렉토리 30곳 등록</li><li>한인 디렉토리 등록 (라디오코리아·미주 언론 업소록 등)</li><li>업체명·주소·전화(NAP) 표기 통일 — 검색 신뢰도의 기본</li></ul>
+  </div>
+  <div class="sb-side">
+    <span class="sb-price">$129</span>
+    <span class="sb-sub">원타임 · 30곳 등록 · 영업일 5일</span>
+    <a class="btn sb-btn" href="/service/local-listing-setup/">로컬 등록 셋업 자세히 보기 <i class="btn-arr" aria-hidden="true">→</i></a>
+    <a class="sb-link" href="/free-audit/">먼저 무료 AI 진단 받기</a>
+  </div>
+</aside>
+    <h2 class="h2-left" style="margin-top:48px;">이 글과 함께 쓰는 무료 도구</h2><div class="tool-grid-light tool-grid-post">
+<a href="/tools/nap-check/" class="prod-card tool-card" style="--tg:#0A4DF5">
+  <span class="tool-card-top"><span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><path d="M9.5 10l1.8 1.8 3.2-3.3"/></svg></span><span class="tool-card-name">가게 정보 일치 체크 (NAP)</span><span class="tool-free">Free</span></span>
+  <div class="tool-card-row">
+    <div class="tool-card-main">
+      <div class="tool-mstat"><b>83</b><span>%</span></div>
+      <p class="tool-mstat-sub">정보 일치율 (예시)</p>
+    </div>
+    <div class="tool-mviz tmv-ring" style="--p:83"></div>
+  </div>
+  <span class="card-cta">무료로 쓰기 →</span>
+</a>
+<a href="/tools/ai-check/" class="prod-card tool-card" style="--tg:#0A4DF5">
+  <span class="tool-card-top"><span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M18.5 15.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z"/></svg></span><span class="tool-card-name">AI 추천 체크</span><span class="tool-free">Free</span></span>
+  <div class="tool-card-row">
+    <div class="tool-card-main">
+      <div class="tool-mstat"><b>2</b><span>/5</span></div>
+      <p class="tool-mstat-sub">AI 검색 노출 질문 (예시)</p>
+    </div>
+    <div class="tool-mviz tmv-dots"><span class="tmv-dot is-on"></span><span class="tmv-dot is-on"></span><span class="tmv-dot"></span><span class="tmv-dot"></span><span class="tmv-dot"></span></div>
+  </div>
+  <span class="card-cta">무료로 쓰기 →</span>
+</a>
+<a href="/tools/local-rank/" class="prod-card tool-card" style="--tg:#0A4DF5">
+  <span class="tool-card-top"><span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span><span class="tool-card-name">구글 지도 순위 체크</span><span class="tool-free">Free</span></span>
+  <div class="tool-card-row">
+    <div class="tool-card-main">
+      <div class="tool-mstat"><b>24</b><span>%</span></div>
+      <p class="tool-mstat-sub">상위 3위 안 지점 (예시)</p>
+    </div>
+    <div class="tool-mviz tmv-grid"><span class="g-top"></span><span class="g-top"></span><span class="g-mid"></span><span class="g-mid"></span><span class="g-top"></span><span class="g-low"></span><span class="g-low"></span><span class="g-mid"></span><span class="g-out"></span></div>
+  </div>
+  <span class="card-cta">무료로 쓰기 →</span>
+</a></div>
+    <a href="/data/korean-business-digital-basics-2026-q4/" class="hub-callout" style="margin-top:16px;">📊 실측 데이터: <b>한인 업소 디지털 기본기 점검 2026-Q4</b> →</a><a href="/data/korean-business-websites-2026-q3/" class="hub-callout" style="margin-top:16px;">📊 실측 데이터: <b>한인 업소 웹사이트 첫 화면 점검 2026-Q3</b> →</a>
+    <h2 class="h2-left" style="margin-top:48px;">함께 읽으면 좋은 글</h2><div class="grid3">
+<a href="/blog/ai-wrong-business-info-fix/" class="post-card" style="--c:#6D28D9">
+  <div class="pc-media"><img class="pc-img" src="/blog-img/ai-wrong-business-info-fix-cover.jpg" width="800" height="600" alt="저녁 조명 식당 나무 카운터 위 빈 탁상 달력과 작은 화분, 하얀 찻잔, 뒤로 흐릿한 빈 테이블들" loading="lazy" decoding="async"><span class="pc-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-8 8.5"/></svg>인포그래픽</span></div>
+  <div class="pc-body">
+    <span class="pc-cat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>AI 검색</span>
+    <h3 class="pc-title">AI가 우리 가게 정보를 틀리게 말할 때 — 잘못된 출처 찾아 고치는 순서</h3>
+  </div>
+</a>
+<a href="/blog/text-in-images-ai-search/" class="post-card" style="--c:#6D28D9">
+  <div class="pc-media"><img class="pc-img" src="/blog-img/text-in-images-ai-search-cover.jpg" width="800" height="600" alt="오후 햇살이 드는 한식당 나무 카운터 위 닫힌 메뉴 폴더와 김이 오르는 국물 요리 한 그릇, 작은 반찬 접시, 꺼진 스마트폰" loading="lazy" decoding="async"><span class="pc-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-8 8.5"/></svg>인포그래픽</span></div>
+  <div class="pc-body">
+    <span class="pc-cat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>AI 검색</span>
+    <h3 class="pc-title">사진 속 글자는 AI가 못 읽는다? — 메뉴판·영업시간 이미지 대신 텍스트로 올리는 법</h3>
+  </div>
+</a>
+<a href="/blog/instagram-profile-setup/" class="post-card" style="--c:#15803D">
+  <div class="pc-media"><img class="pc-img" src="/blog-img/instagram-profile-setup-cover.jpg" width="800" height="600" alt="햇살이 드는 카페 원형 테이블 위 라테 아트 커피, 빈 메뉴 카드 스탠드, 동그란 디저트, 작은 화분과 꺼진 스마트폰" loading="lazy" decoding="async"><span class="pc-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-8 8.5"/></svg>인포그래픽</span></div>
+  <div class="pc-body">
+    <span class="pc-cat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-8 8.5"/></svg>콘텐츠·SNS</span>
+    <h3 class="pc-title">한인 가게 인스타그램 프로필 정리법 — 소개글·링크·하이라이트 설정</h3>
+  </div>
+</a></div>
+    </div><!-- /post-main -->
+  </div>
+</section>
+<script>
+/* 목차 스크롤스파이 — 실패해도 목차·본문 표시엔 영향 없음 */
+(function () {
+  try {
+    if (!('IntersectionObserver' in window)) return;
+    var links = document.querySelectorAll('#toc a[data-h]');
+    if (!links.length) return;
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('data-h')] = a; });
+    var current = null;
+    var hs = document.querySelectorAll('.post-body h2[id]');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          if (current) current.classList.remove('on');
+          current = map[en.target.id];
+          if (current) current.classList.add('on');
+        }
+      });
+    }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+    hs.forEach(function (h) { io.observe(h); });
+  } catch (e) {}
+})();
+</script>
+
+<section class="mega-cta mega-cta-form" id="footer-audit">
+  <div class="container">
+    <div class="fa-grid">
+      <div class="fa-copy">
+        <p class="eyebrow eyebrow-cyan">무료 · 60초 · 가입 불필요</p>
+        <h2 class="fa-title">내 가게 마케팅,<br><span class="grad">몇 점일까요?</span></h2>
+        <p class="fa-sub">구글에서 우리 가게가 어떻게 보이는지 AI가 분석합니다. 완료되면 이 화면에서 바로 리포트가 열립니다. 스팸은 보내지 않습니다.</p>
+        <p class="fa-note">📄 <a href="/report/sample">리포트가 어떻게 생겼는지 먼저 보기 →</a></p>
+      </div>
+      <form class="audit-form fa-form" id="fa-form">
+        <input type="text" name="business" placeholder="업체명 (예: 하나 안경원)" class="input" required>
+        <input type="text" name="location" placeholder="도시 (예: Los Angeles CA) 또는 구글 프로필 링크" class="input" required>
+        <input type="email" name="email" placeholder="이메일" class="input" required>
+        <button type="submit" class="btn btn-primary btn-block">무료 진단 시작 →</button>
+        <div class="bh-loader audit-loader" aria-live="polite"><div class="bh-word" data-text="BizHigher"><span class="bh-fill">BizHigher</span></div><div class="bh-step"></div></div>
+        <div class="form-msg" id="fa-msg"></div>
+        <p class="fa-form-note">분석에 20~40초 정도 걸립니다 · 완료되면 리포트 화면으로 자동 이동합니다</p>
+      </form>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var form = document.getElementById('fa-form'); if (!form) return;
+  function mkAuditLoader(form) {
+  var box = form.querySelector('.bh-loader');
+  if (!box) return { start: function () {}, done: function () {}, stop: function () {} };
+  var fill = box.querySelector('.bh-fill'), step = box.querySelector('.bh-step'), iv = null, t0 = 0;
+  var STEPS = [[0, '구글에서 우리 가게 찾는 중…'], [18, '주변 경쟁 가게 3곳 찾는 중…'], [40, '웹사이트·리뷰 점검 중…'], [62, '100점 만점으로 채점 중…'], [78, 'AI가 리포트를 쓰는 중…']];
+  function set(p, txt) { fill.style.width = p + '%'; if (txt !== undefined) step.textContent = txt; }
+  return {
+    start: function () {
+      clearInterval(iv); box.classList.add('on', 'busy'); t0 = Date.now(); set(3, STEPS[0][1]);
+      iv = setInterval(function () {
+        var sec = (Date.now() - t0) / 1000, p = 92 * (1 - Math.exp(-sec / 14)), txt = STEPS[0][1];
+        STEPS.forEach(function (x) { if (p >= x[0]) txt = x[1]; });
+        set(Math.max(3, p), txt);
+      }, 400);
+    },
+    done: function (txt) { clearInterval(iv); box.classList.remove('busy'); set(100, txt || '리포트 여는 중…'); },
+    stop: function () { clearInterval(iv); box.classList.remove('on', 'busy'); set(0, ''); }
+  };
+}
+  var ld = mkAuditLoader(form);
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var msg = document.getElementById('fa-msg');
+    var btn = form.querySelector('button');
+    btn.disabled = true; btn.textContent = 'AI가 분석 중입니다…';
+    ld.start();
+    try {
+      var body = Object.fromEntries(new FormData(form).entries()); body.ref = window.bhRef ? window.bhRef() : '';
+      var res = await fetch('/api/audit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      if (!res.ok) throw new Error('server');
+      var result = await res.json();
+      if (result.reportUrl) { btn.textContent = '리포트 여는 중...'; ld.done(); window.mkLead('free_audit', {}, function () { window.location.href = result.reportUrl; }); return; }
+      ld.stop(); window.mkLead('free_audit', { report: 'no' });
+      msg.className = 'form-msg success';
+      msg.textContent = '접수되었습니다! 영업일 1일 안에 진단 리포트를 이메일로 보내드릴게요.';
+      form.reset(); btn.textContent = '접수 완료 ✓';
+    } catch (err) {
+      ld.stop();
+      msg.className = 'form-msg error';
+      msg.textContent = '일시적인 오류가 발생했습니다. 잠시 후 다시 시도하시거나 hello@bizhigher.com 로 보내주세요.';
+      btn.disabled = false; btn.textContent = '무료 진단 시작 →';
+    }
+  });
+})();
+</script>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-cols footer-cols-rich">
+      <div class="footer-brand">
+        <span class="logo"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0A4DF5"/><path d="M15 44 h9 v-9 h9 v-9 h6.5" stroke="#fff" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M38.5 15.5 h10 v10" stroke="#fff" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Biz<span class="logo-accent">Higher</span></span></span>
+        <p class="footer-desc">미국 한인 비즈니스를 위한 AI 광고회사. 견적 미팅 없는 정찰제로, 대행사 절반 이하의 가격에 더 빠르게.</p>
+        <a href="mailto:hello@bizhigher.com" class="footer-link">hello@bizhigher.com</a>
+        <a href="/free-audit/" class="btn btn-primary footer-cta">무료 AI 진단 받기 <i class="btn-arr" aria-hidden="true">→</i></a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-head">인기 서비스</span>
+        <a href="/service/google-profile-optimization/" class="footer-link">구글 비즈니스 프로필 최적화</a><a href="/service/review-qr-kit/" class="footer-link">구글 리뷰 QR 키트</a><a href="/service/website/" class="footer-link">웹사이트 제작</a><a href="/service/seo-aio/" class="footer-link">SEO/AIO 관리</a><a href="/service/ads-management/" class="footer-link">광고 운영</a><a href="/service/gbp-posting/" class="footer-link">포스팅 관리</a>
+        <a href="/services/" class="footer-link footer-more">전체 서비스 16개 →</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-head">플랜·가격</span>
+        <a href="/package/local-starter/" class="footer-link">Local Starter 플랜</a><a href="/package/local-growth/" class="footer-link">Local Growth 플랜</a><a href="/package/local-premium/" class="footer-link">Local Premium 플랜</a>
+        <a href="/pricing/" class="footer-link">가격 한눈에 보기</a>
+        <a href="/free-audit/" class="footer-link">무료 AI 진단</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-head">무료 도구</span>
+        <a href="/tools/local-rank/" class="footer-link">구글 지도 순위 체크</a><a href="/tools/review-link/" class="footer-link">구글 리뷰 링크·QR 포스터 생성…</a><a href="/tools/ai-check/" class="footer-link">AI 추천 체크</a><a href="/tools/competitor-reviews/" class="footer-link">경쟁 가게 리뷰 비교</a><a href="/tools/ads-budget/" class="footer-link">구글 광고 예산 계산기</a>
+        <a href="/tools/" class="footer-link footer-more">무료 도구 15개 전체 →</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-head">마케팅 가이드</span>
+        <a href="/blog/ads-hub/" class="footer-link">광고 가이드</a><a href="/blog/ai-search-hub/" class="footer-link">AI 검색 가이드</a><a href="/blog/website-hub/" class="footer-link">웹사이트 가이드</a><a href="/blog/content-sns-hub/" class="footer-link">콘텐츠·SNS 가이드</a><a href="/blog/review-management-hub/" class="footer-link">리뷰·평판 가이드</a><a href="/blog/google-business-profile-hub/" class="footer-link">구글 노출 가이드</a>
+        <a href="/blog/" class="footer-link footer-more">블로그 전체 →</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-head">BizHigher</span>
+        <a href="/about/" class="footer-link">회사 소개</a>
+        <a href="/data/" class="footer-link">데이터 리포트</a>
+        <a href="/privacy/" class="footer-link">개인정보처리방침</a>
+        <a href="/terms/" class="footer-link">이용약관</a>
+      </div>
+    </div>
+    <p class="footer-copy">© 2026 BizHigher. All rights reserved. · <a href="/login/">비즈니스 로그인</a></p>
+  </div>
+</footer>
+<script>
+/* 스크롤 리빌 — IO 지원 시에만 숨겼다가 나타남 (기본은 항상 보임) + 3초 강제 표시 안전장치 */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var els = document.querySelectorAll('.prod-card, .step-card, .tier:not(.pk-card), .stat-box, .faq-item, .price-item');
+  if (!els.length) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (el, i) {
+    el.classList.add('rv');
+    el.style.transitionDelay = Math.min((i % 6) * 60, 300) + 'ms';
+    io.observe(el);
+  });
+  setTimeout(function () {
+    els.forEach(function (el) { el.classList.add('in'); });
+  }, 3000);
+})();
+
+/* 인터랙션 팩 — 네비 스크롤 상태 · 카운트업 · 카드 3D 틸트 (모두 선택적 강화, 실패해도 콘텐츠 표시에 영향 없음) */
+(function () {
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 0) 플로팅 네비 — 스크롤 시 글래스 강화 */
+  var nav = document.querySelector('.nav');
+  if (nav) {
+    var navUpd = function () { nav.classList.toggle('scrolled', window.scrollY > 40); };
+    window.addEventListener('scroll', navUpd, { passive: true });
+    navUpd();
+  }
+
+  /* 1) 숫자 카운트업 — 뷰포트 진입 시 1회 */
+  if (!reduced && 'IntersectionObserver' in window) {
+    var stats = document.querySelectorAll('[data-count]');
+    if (stats.length) {
+      var sio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          sio.unobserve(en.target);
+          var el = en.target;
+          var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+          var pre = el.getAttribute('data-prefix') || '', suf = el.getAttribute('data-suffix') || '';
+          var start = null;
+          function step(ts) {
+            if (!start) start = ts;
+            var p = Math.min((ts - start) / 1200, 1);
+            el.textContent = pre + Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US') + suf;
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }, { threshold: 0 });
+      stats.forEach(function (el) { sio.observe(el); });
+    }
+  }
+
+  /* 2) 스텝 카드 순차 하이라이트 — 섹션이 보이는 동안 부드럽게 순환 */
+  var steps = document.getElementById('steps');
+  if (steps && !reduced && 'IntersectionObserver' in window) {
+    var cards = steps.querySelectorAll('.step-card');
+    if (cards.length) {
+      var idx = 0, iv = null;
+      function cycle() {
+        cards.forEach(function (c, i) { c.classList.toggle('step-active', i === idx); });
+        idx = (idx + 1) % cards.length;
+      }
+      var stio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting && !iv) { cycle(); iv = setInterval(cycle, 2200); }
+          else if (!en.isIntersecting && iv) {
+            clearInterval(iv); iv = null;
+            cards.forEach(function (c) { c.classList.remove('step-active'); });
+          }
+        });
+      }, { threshold: 0.3 });
+      stio.observe(steps);
+    }
+  }
+
+  /* 3) 카드 3D 틸트 — 데스크톱(정밀 포인터)에서만 */
+  if (!reduced && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+    var tiltEls = document.querySelectorAll('.prod-card, .tier, .step-card');
+    tiltEls.forEach(function (el) {
+      el.addEventListener('mousemove', function (e) {
+        var r = el.getBoundingClientRect();
+        var rx = ((e.clientY - r.top) / r.height - 0.5) * -5;
+        var ry = ((e.clientX - r.left) / r.width - 0.5) * 5;
+        el.style.transform = 'perspective(800px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-4px)';
+      });
+      el.addEventListener('mouseleave', function () { el.style.transform = ''; });
+    });
+  }
+})();
+</script>
+</body>
+</html>

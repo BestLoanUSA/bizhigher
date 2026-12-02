@@ -42,6 +42,7 @@
 
 | 상태 | 제목 | slug |
 |---|---|---|
+| ✅ 2026-12-02 | 빙(Bing Places) 등록, AI 검색 시대에 다시 봐야 하는 이유 — 코파일럿·챗GPT와의 관계 | bing-places-ai-search |
 | ✅ 2026-11-30 | AI가 우리 가게 정보를 틀리게 말할 때 — 잘못된 출처 찾아 고치는 순서 | ai-wrong-business-info-fix |
 | ✅ 2026-11-27 | 한인 가게 인스타그램 프로필 정리법 — 소개글·링크·하이라이트 설정 | instagram-profile-setup |
 | ✅ 2026-11-25 | 단골 리뷰가 줄었을 때 — 자연스럽게 리뷰 요청 흐름 만드는 법 | review-request-flow |
@@ -92,7 +93,6 @@
 
 | 상태 | 제목 | 카테고리 | related |
 |---|---|---|---|
-| ⬜ | 빙(Bing Places) 등록, AI 검색 시대에 다시 봐야 하는 이유 — 코파일럿·챗GPT와의 관계 | AI 검색 | local-listing-setup |
 | ⬜ | 애플 지도에 우리 가게 제대로 띄우기 — Apple Business Connect 설정법 | 구글 노출 | local-listing-setup |
 | ⬜ | 가짜 리뷰·악성 리뷰 신고하는 법 — 구글이 삭제해 주는 경우와 안 해 주는 경우 | 리뷰·평판 | review-reply |
 | ⬜ | 구글 지역 서비스 광고(LSA)와 검색 광고의 차이 — 우리 업종도 쓸 수 있을까 | 광고 | ads-setup |
