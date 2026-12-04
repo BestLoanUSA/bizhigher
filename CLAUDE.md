@@ -109,6 +109,7 @@ Cloudflare는 repo를 ID로 추적하므로 **대시보드에 옛 이름(`bizhig
 | 루틴 자동 깨움(할 일 생길 때만 실행) | `functions/api/_runner.js`(`wakeRoutine`·`hasAiWork`) · 관리자 `runner/wake`·`runner/status` · `runner.js wake` · 환경변수 `ROUTINE_FIRE_URL`·`ROUTINE_FIRE_TOKEN` (§12-2) |
 | 고객 사이트 SEO 루프(2026-11-04) | 키워드 지도 `spec.seo.keywords`·페이지별 제목/설명 덮어쓰기 `spec.seo.pages`(`render.js shell`) · 자동 점검 `automation/ai-runner/_seocheck.js` + `sites.js seocheck --job N`(막는 위반 있으면 종료 1) · 색인 확인 `analytics.js index --job N`(URL 검사 API) · 플레이북 seo-11·seo-9·seo-10·seo-6 · 루틴 지시 `docs/ai-runner-routine-prompt-ko.md` (a-5) |
 | 구글 프로필 월간 관리·지도 순위 그리드·경쟁사 스팸 점검(2026-11-04) | 플레이북 `gbp-care`(gc-1 주간 변경 감시 · gc-2 월간 관리안(사진 5장·휴일 영업시간 질문·Ask Maps 대비, 고객 전달) · gc-3 스팸 후보 · gc-4 David GBP 반영) — 세 패키지 모두. 지도 순위는 월간 리포트 `mr-6`. 도구 `automation/ai-runner/places.js grid`(7×7, IDs Only 무료, `--prev` 전월 대비) · `watch`(고객 확인값과 비교, 다르면 종료 2) · `spam`(한/영 같은 뜻은 한 개념으로 세서 이중 언어 상호는 정상 처리, 괄호 키워드·홍보 문구·같은 호수 중복만). 루틴 지시 `docs/ai-runner-routine-prompt-ko.md` (a-6). 신고는 루틴이 하지 않고 David 가 지도에서 확인 후 |
+| AI 추천율 추적·기준선(2026-12-04) | 서버 `functions/api/_aivis.js`(고객마다 질문 30개를 한 번 고정 — 가게 이름은 질문에 넣지 않는다 — 매달 같은 엔진에 묻고 답에 가게가 나온 비율. 답변 원문은 저장하지 않고 나옴 여부·순서·대신 추천된 이름·출처 호스트만) · 관리자 API `GET/POST jobs/:id/ai-visibility {action: set\|run}` · `jobs/:id/baseline`(종류별 처음 값만: ai 는 첫 측정이 자동, grid·gsc·places 는 루틴이 올림) · CLI `automation/ai-runner/aivis.js set\|run\|show\|baseline` · 플레이북 seo-7(David 15분 → 자동) · 리포트 조각 `aivisReportParts`(kpi·checks·lines). 엔진은 서버에 키가 있는 것만 — Claude 웹 검색(기본, 실측은 가짜 답변으로만 확인) · `OPENAI_API_KEY`·`PERPLEXITY_API_KEY`·`GEMINI_API_KEY`(**키 없이 작성, 첫 실행에서 확인 필요**). 세트를 바꾸면(`--force`) 버전이 오르고 기준선이 새로 잡힌다. 로컬 테스트 `--binding AIVIS_MOCK` |
 | 월간·주간 단계 다시 열기 | `functions/api/_orders.js rolloverRecurring` — 월간 단계는 끝난 지 28일, 주간은 6일 뒤 todo 로(루틴 큐가 매번 호출) |
 | SEO 자동 점검(규칙·예외) | `scripts/seo-check.js`(규칙은 머리말) · 예외 `seo/check-baseline.json` · `npm run check` = 빌드 + 점검 · CI `.github/workflows/seo-check.yml` (§13-1) |
 | SEO 루프 기억(할 일·키워드 지도·변경 기록·주간 보고) | `seo/backlog.yaml` · `seo/keyword-map.yaml`(한 키워드 한 페이지) · `seo/ledger.md` · `seo/weekly/` · `seo/page-audit.yaml` — 루틴 지시 `docs/seo-strategy-routine-prompt-ko.md`·`docs/seo-execute-routine-prompt-ko.md` (§13-1) |
@@ -222,6 +223,7 @@ Cloudflare는 repo를 ID로 추적하므로 **대시보드에 옛 이름(`bizhig
 | `ad_learnings` | 업종별 광고 학습 메모(업종·도시·채널·종류·메모·값·표본 수) — 자동 생성, 고객 식별 정보 없음 | 관리자 `learnings` API · `runner.js learnings/learn` (2026-11-02) |
 | `sites` | 고객 웹사이트 스펙 JSON(작업당 1행, slug·domain·live·version) — 자동 생성 | `sites.js` · 관리자 `sites` API (§12-5) |
 | `site_events` | 고객 사이트 전환 비콘 일별 집계(사이트·날짜·이벤트·페이지·n) — 자동 생성 | `functions/api/site-event.js` · `siteStats()` (2026-11-01) |
+| `ai_prompt_sets` · `ai_runs` · `job_baselines` | AI 추천율 고정 질문 세트(작업당 1행) · 달×엔진별 측정 결과 · 작업×종류별 기준선(처음 값) — 자동 생성 | `functions/api/_aivis.js` (2026-12-04) |
 | `owner_profiles` | 로그인 사장님의 가게 정보(가게 이름·도시·업종·전화·웹사이트·이메일·목표)·새 글 소식 신청·마지막으로 본 블로그 날짜 — 자동 생성 | `functions/api/_owner.js` · `/my/` 시작 허브 (2026-11-07) |
 | `owner_logins` · `owner_links` | 비즈니스 로그인 계정(제공자·계정 id·이메일·확인 여부·이름) · 로그인 ↔ 작업 연결 — 자동 생성 | `functions/api/_owner.js` · `functions/auth/[[path]].js` (2026-11-07) |
 | `site_versions` · `site_leads` | 스펙 버전 기록(버전·메모·바뀐 키), 고객 사이트 문의 폼 리드 — 자동 생성 | 관리자 `sites/:slug/versions`·`leads` · `functions/api/site-contact.js` (§12-5 2단계) |
@@ -254,6 +256,7 @@ Cloudflare 프로젝트 → Settings → Environment variables (Production).
 | `STRIPE_WEBHOOK_SECRET` | 주문 기록 필수 | 웹훅이 503, 결제가 관리자 페이지에 안 뜬다 |
 | `STRIPE_SECRET_KEY` | 선택 (Restricted key, Payment Links·Checkout Sessions 읽기) | 상품명 매핑이 안 돼 "미확인"으로 들어온다 |
 | `ROUTINE_FIRE_URL` · `ROUTINE_FIRE_TOKEN` | 선택 (루틴 자동 깨움) | 할 일이 생겨도 루틴이 바로 돌지 않고 하루 1회 정기 실행만 돈다(§12-2). URL은 루틴 API 트리거 모달이 주는 전체 주소, 토큰은 `sk-ant-oat01-…` |
+| `OPENAI_API_KEY` · `PERPLEXITY_API_KEY` · `GEMINI_API_KEY` | 선택 (AI 추천율 엔진 추가) | AI 추천율이 Claude 웹 검색 한 엔진으로만 측정된다. 넣으면 ChatGPT·Perplexity·Gemini 도 같은 질문 세트로 잰다(각자 요금) |
 | `TOOLS_OFF` | 선택 | 쉼표 목록의 도구를 끈다. 예: `ai-check,menu-to-web` (비용이 걱정될 때) |
 | `TOOLS_DAILY_SCALE` | 선택 | 모든 도구의 전체 하루 한도에 곱하는 배수. 예: `0.5`면 절반 |
 
