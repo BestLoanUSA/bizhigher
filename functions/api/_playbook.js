@@ -181,7 +181,7 @@ export const PLAYBOOK = {
       S('seo-9', '검색 데이터로 기존 페이지 개선(월간) — GSC 지난 28일 노출 많고 순위 4~20·CTR 낮음·하락 페이지 3~5개의 제목·설명·H1·FAQ·본문 보강 → David 승인 → sites.js patch(외부 사이트는 수정안 전달)', 'monthly', 'ai', 10, { verify: true }),
       S('seo-6', '자동 SEO 점검(월간·발행 때마다) — sites.js seocheck: 제목·설명 누락·중복·길이, H1 1개, canonical·noindex, 사이트맵, 스키마, 고아 페이지, 얇은 글, 키워드 지도 겹침', 'monthly', 'auto', 0),
       S('seo-8', '분기별 지역 랜딩페이지 1개 추가 — BizHigher 사이트면 sites.js areas 로 기존 areas 에 1곳 추가(키워드 지도에 없는 도시만)', 'monthly', 'ai', 10, { verify: true }),
-      S('seo-7', 'AI 검색 인용 테스트 — ChatGPT·Perplexity에 가게가 나오는지', 'monthly', 'david', 15, { next: '검색 API로 반자동' }),
+      S('seo-7', 'AI 추천율 측정 — 고정 질문 30개(가게 이름 없이)를 매달 같은 AI 엔진에 묻고 답에 우리 가게가 나온 비율·기준선 대비·대신 추천된 가게·못 나온 질문을 낸다(aivis.js set → run → show). 첫 달은 세트 고정 + 기준선', 'monthly', 'auto', 0, { block: '엔진은 서버에 키가 있는 것만(기본 Claude 웹 검색). ChatGPT·Perplexity·Gemini 는 키를 넣으면 같이 돈다', next: 'OPENAI_API_KEY·PERPLEXITY_API_KEY·GEMINI_API_KEY' }),
     ],
   },
   'shortform-video': {
