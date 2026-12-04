@@ -10,7 +10,7 @@ import { useFont } from './Promo';
 
 export const STUDIO_FPS = 30;
 type Rect = [number, number, number, number]; // 원본 사진 픽셀 x, y, w, h (9:16)
-type Shot = { src?: string; video?: boolean; at: number; dur: number; rect?: Rect; rectTo?: Rect; size?: [number, number]; caption?: string; pos?: 'top' | 'mid' | 'bottom'; capSize?: number; flash?: boolean; dim?: number; badge?: string; sub?: string; rate?: number; startFrom?: number };
+type Shot = { src?: string; video?: boolean; at: number; dur: number; rect?: Rect; rectTo?: Rect; size?: [number, number]; caption?: string; pos?: 'top' | 'mid' | 'bottom'; capSize?: number; flash?: boolean; dim?: number; badge?: string; sub?: string; tone?: 'bad' | 'good'; stamp?: { at: number; text: string; sub?: string; label?: string }; rate?: number; startFrom?: number };
 type Tick = { at: number; n: number; label?: string };
 type Sound = { src: string; at: number; volume?: number; rate?: number };
 export type StudioProps = {
@@ -31,9 +31,25 @@ const Still: React.FC<{ s: Shot }> = ({ s }) => {
 };
 
 /** 번호 배지(왼쪽 위) — 나열형 영상에서 지금 몇 번째인지 */
-const Badge: React.FC<{ text: string; accent: string; ink: string }> = ({ text, accent, ink }) => {
+/** 도장 — 장면 중간(at 초)에 쾅 찍히는 '처방' 카드. 증상 → 처방 포맷용 */
+const Stamp: React.FC<{ st: { at: number; text: string; sub?: string; label?: string }; accent: string; ink: string }> = ({ st, accent, ink }) => {
+  const frame = useCurrentFrame(); const { fps, width, height } = useVideoConfig(); const wide = width > height; const f = frame - st.at * fps; if (f < 0) return null;
+  const s = spring({ frame: f, fps, config: { damping: 11, stiffness: 240, mass: 0.7 } });
+  return (
+    <div style={{ position: 'absolute', left: 50, right: 50, bottom: wide ? 90 : 300, textAlign: 'center', zIndex: 13 }}>
+      <div style={{ display: 'inline-block', fontFamily: FONT, background: '#fff', border: `10px solid ${accent}`, borderRadius: 30, padding: '26px 44px 30px', transform: `scale(${2.4 - 1.4 * s}) rotate(${-4 + (1 - s) * -10}deg)`, opacity: Math.min(1, s * 1.6), boxShadow: '0 22px 60px rgba(0,0,0,.5)' }}>
+        {st.label ? <div style={{ fontSize: 44, fontWeight: 900, color: accent, letterSpacing: '0.12em', marginBottom: 6 }}>{st.label}</div> : null}
+        <div style={{ fontSize: st.text.length > 9 ? 88 : 108, fontWeight: 900, color: ink, letterSpacing: '-0.03em', lineHeight: 1.1, wordBreak: 'keep-all' }}>{st.text}</div>
+        {st.sub ? <div style={{ fontSize: 48, fontWeight: 700, color: ink, opacity: 0.8, marginTop: 10, wordBreak: 'keep-all' }}>{st.sub}</div> : null}
+      </div>
+    </div>
+  );
+};
+/** tone: bad = 실수 장면(빨간 배지·색 빠진 화면), good = 해결 장면(초록 배지) */
+const TONE = { bad: { bg: '#d64545', fg: '#fff' }, good: { bg: '#1f8a5f', fg: '#fff' } };
+const Badge: React.FC<{ text: string; accent: string; ink: string; tone?: 'bad' | 'good' }> = ({ text, accent, ink, tone }) => {
   const frame = useCurrentFrame(); const { fps, width, height } = useVideoConfig(); const wide = width > height; const s = spring({ frame, fps, config: { damping: 10, stiffness: 220, mass: 0.6 } });
-  return <div style={{ position: 'absolute', top: wide ? 56 : 150, left: wide ? 70 : 60, zIndex: 12, fontFamily: FONT, fontSize: wide ? 96 : 120, fontWeight: 900, lineHeight: 1, letterSpacing: '-0.04em', color: ink, background: accent, padding: '18px 34px 22px', borderRadius: 28, transform: `scale(${0.6 + 0.4 * s}) rotate(${(1 - s) * -8}deg)`, transformOrigin: 'left top', boxShadow: '0 12px 36px rgba(0,0,0,.45)' }}>{text}</div>;
+  return <div style={{ position: 'absolute', top: wide ? 56 : 150, left: wide ? 70 : 60, zIndex: 12, fontFamily: FONT, fontSize: wide ? 96 : 120, fontWeight: 900, lineHeight: 1, letterSpacing: '-0.04em', color: tone ? TONE[tone].fg : ink, background: tone ? TONE[tone].bg : accent, padding: '18px 34px 22px', borderRadius: 28, transform: `scale(${0.6 + 0.4 * s}) rotate(${(1 - s) * -8}deg)`, transformOrigin: 'left top', boxShadow: '0 12px 36px rgba(0,0,0,.45)' }}>{text}</div>;
 };
 /** 자막 아래 보조 줄(작은 알약) */
 const Sub: React.FC<{ text: string; accent: string; ink: string }> = ({ text, accent, ink }) => {
@@ -119,11 +135,12 @@ export const Studio: React.FC<StudioProps> = (p) => {
       {p.shots.map((s, i) => (
         <Sequence key={i} from={F(s.at)} durationInFrames={F(s.dur)}>
           <AbsoluteFill style={{ overflow: 'hidden', background: '#000' }}>
-            {s.video ? <OffthreadVideo src={staticFile(s.src!)} muted playbackRate={s.rate || 1} startFrom={F(s.startFrom || 0)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <Still s={s} />}
+            <AbsoluteFill style={{ filter: s.tone === 'bad' ? 'grayscale(0.8) brightness(0.72)' : undefined }}>{s.video ? <OffthreadVideo src={staticFile(s.src!)} muted playbackRate={s.rate || 1} startFrom={F(s.startFrom || 0)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <Still s={s} />}</AbsoluteFill>
             <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(0,0,0,${(s.dim ?? 0.3) * 0.7}) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 52%, rgba(0,0,0,${(s.dim ?? 0.3) + 0.3}) 100%)` }} />
-            {s.badge ? <Badge text={s.badge} accent={p.accent} ink={p.ink} /> : null}
+            {s.stamp ? <Stamp st={s.stamp} accent={p.accent} ink={p.ink} /> : null}
+            {s.badge ? <Badge text={s.badge} accent={p.accent} ink={p.ink} tone={s.tone} /> : null}
             {s.sub ? <Sub text={s.sub} accent={p.accent} ink={p.ink} /> : null}
-            {s.caption ? <KineticCaption text={s.caption} at={3} accent={p.accent} pos={s.pos || 'bottom'} lift={wide ? (s.sub ? -130 : -190) : s.sub ? 130 : 0} size={s.capSize || 104} stagger={5} /> : null}
+            {s.caption ? <KineticCaption text={s.caption} at={3} accent={p.accent} pos={s.pos || 'bottom'} lift={wide ? (s.sub ? -130 : -190) : s.pos === 'top' ? (s.badge ? 130 : 0) : s.sub ? 130 : 0} size={s.capSize || 104} stagger={5} /> : null}
           </AbsoluteFill>
         </Sequence>
       ))}

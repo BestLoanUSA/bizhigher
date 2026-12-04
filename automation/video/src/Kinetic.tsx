@@ -44,7 +44,7 @@ export const KineticCaption: React.FC<{ text: string; at?: number; accent: strin
   const marks = tokens.map((tk) => { const starts = tk.startsWith('*'); const ends = /\*[.,!?…·:;)'"”’]*$/.test(tk) && (tk.length > 1); const em = open || starts; if (starts && !ends) open = true; else if (open && ends) open = false; return { em, w: tk.replace(/\*/g, '') }; });
   const lastAt = at + (tokens.length - 1) * stagger;
   const sweep = interpolate(frame, [lastAt + 14, lastAt + 32], [0, 100], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
-  const top = pos === 'top' ? 230 : pos === 'mid' ? (lift < -100 ? '34%' : '38%') : undefined; const bottom = pos === 'bottom' ? 300 + lift : undefined;
+  const top = pos === 'top' ? 230 + (lift > 0 ? lift : 0) : pos === 'mid' ? (lift < -100 ? '34%' : '38%') : undefined; const bottom = pos === 'bottom' ? 300 + lift : undefined;
   const color = dark ? INK : '#fff';
   const stroke = outline ? (dark ? '0 0 0 #fff' : `-3px -3px 0 ${INK}, 3px -3px 0 ${INK}, -3px 3px 0 ${INK}, 3px 3px 0 ${INK}, 0 6px 22px rgba(0,0,0,.55)`) : 'none';
   return (
