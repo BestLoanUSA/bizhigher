@@ -34,7 +34,8 @@ export const Progress: React.FC<{ accent: string }> = ({ accent }) => {
 };
 
 /** 단어 팝 자막. text: "안경 *직접* 써 보고" — *별표* 는 강조색. at: 시작 프레임. pos: top|mid|bottom. size: px */
-/* 단어 간격(stagger) 기본 8프레임(0.27초) — 프로모 훅과 같은 "한 단어씩 올라오는" 속도. 4~5프레임이면 한꺼번에 뜨는 것처럼 보인다(2026-11-01 David 지적).
+/* lift: 아래 자막을 그만큼 올린다(음수면 내린다 — 가로 화면). 
+ * 단어 간격(stagger) 기본 8프레임(0.27초) — 프로모 훅과 같은 "한 단어씩 올라오는" 속도. 4~5프레임이면 한꺼번에 뜨는 것처럼 보인다(2026-11-01 David 지적).
  * 강조어(*별표*)는 글자가 자리 잡은 뒤 뒤에서 마커가 쓸고 지나간다(프로모 훅과 동일) */
 export const KineticCaption: React.FC<{ text: string; at?: number; accent: string; pos?: 'top' | 'mid' | 'bottom'; size?: number; stagger?: number; dark?: boolean; outline?: boolean; marker?: boolean; lift?: number }> = ({ text, at = 0, accent, pos = 'bottom', size = 96, stagger = 8, dark = false, outline = true, marker = true, lift = 0 }) => {
   const frame = useCurrentFrame(); const { fps } = useVideoConfig();
@@ -43,7 +44,7 @@ export const KineticCaption: React.FC<{ text: string; at?: number; accent: strin
   const marks = tokens.map((tk) => { const starts = tk.startsWith('*'); const ends = /\*[.,!?…·:;)'"”’]*$/.test(tk) && (tk.length > 1); const em = open || starts; if (starts && !ends) open = true; else if (open && ends) open = false; return { em, w: tk.replace(/\*/g, '') }; });
   const lastAt = at + (tokens.length - 1) * stagger;
   const sweep = interpolate(frame, [lastAt + 14, lastAt + 32], [0, 100], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
-  const top = pos === 'top' ? 230 : pos === 'mid' ? '38%' : undefined; const bottom = pos === 'bottom' ? 300 + lift : undefined;
+  const top = pos === 'top' ? 230 : pos === 'mid' ? (lift < -100 ? '34%' : '38%') : undefined; const bottom = pos === 'bottom' ? 300 + lift : undefined;
   const color = dark ? INK : '#fff';
   const stroke = outline ? (dark ? '0 0 0 #fff' : `-3px -3px 0 ${INK}, 3px -3px 0 ${INK}, -3px 3px 0 ${INK}, 3px 3px 0 ${INK}, 0 6px 22px rgba(0,0,0,.55)`) : 'none';
   return (

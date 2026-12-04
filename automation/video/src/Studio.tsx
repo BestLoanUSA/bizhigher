@@ -14,16 +14,17 @@ type Shot = { src?: string; video?: boolean; at: number; dur: number; rect?: Rec
 type Tick = { at: number; n: number; label?: string };
 type Sound = { src: string; at: number; volume?: number; rate?: number };
 export type StudioProps = {
-  font?: string; accent: string; ink: string; total: number;
+  font?: string; accent: string; ink: string; total: number; width?: number; height?: number; // 가로 배너는 1920×1080 (rect 도 16:9 로)
   shots: Shot[]; ticks?: Tick[]; counterLabel?: string; counterEnd?: { at: number; until: number; text: string; sub?: string };
   sounds?: Sound[]; music?: { src: string; volume?: number; duckTo?: number; duck?: [number, number][] };
-  end?: { at: number; logo?: string; name: string; tagline?: string; lines?: string[]; cta?: string };
+  end?: { at: number; logo?: string; name: string; tagline?: string; lines?: string[]; cta?: string; bg?: string; fg?: string; btn?: string; btnFg?: string };
 };
+export const studioSize = (p: StudioProps) => ({ width: p.width || 1080, height: p.height || 1920 });
 export const studioDuration = (p: StudioProps) => Math.round((p.total || 20) * STUDIO_FPS);
 
 const Still: React.FC<{ s: Shot }> = ({ s }) => {
   const frame = useCurrentFrame(); const { durationInFrames, width, height } = useVideoConfig();
-  const [sw, sh] = s.size || [1500, 2000]; const a = s.rect || [0, 0, sw, (sw * 16) / 9]; const b = s.rectTo || a;
+  const [sw, sh] = s.size || [1500, 2000]; const a = s.rect || [0, 0, sw, (sw * height) / width]; const b = s.rectTo || a;
   const t = interpolate(frame, [0, durationInFrames], [0, 1], { easing: Easing.out(Easing.cubic), extrapolateRight: 'clamp' });
   const r = a.map((v, i) => v + (b[i] - v) * t); const k = width / r[2];
   return <img src={staticFile(s.src!)} style={{ position: 'absolute', width: sw * k, height: sh * k, left: -r[0] * k, top: -r[1] * k + (height - r[3] * k) / 2, maxWidth: 'none' }} />;
@@ -31,28 +32,28 @@ const Still: React.FC<{ s: Shot }> = ({ s }) => {
 
 /** 번호 배지(왼쪽 위) — 나열형 영상에서 지금 몇 번째인지 */
 const Badge: React.FC<{ text: string; accent: string; ink: string }> = ({ text, accent, ink }) => {
-  const frame = useCurrentFrame(); const { fps } = useVideoConfig(); const s = spring({ frame, fps, config: { damping: 10, stiffness: 220, mass: 0.6 } });
-  return <div style={{ position: 'absolute', top: 150, left: 60, zIndex: 12, fontFamily: FONT, fontSize: 120, fontWeight: 900, lineHeight: 1, letterSpacing: '-0.04em', color: ink, background: accent, padding: '18px 34px 22px', borderRadius: 28, transform: `scale(${0.6 + 0.4 * s}) rotate(${(1 - s) * -8}deg)`, transformOrigin: 'left top', boxShadow: '0 12px 36px rgba(0,0,0,.45)' }}>{text}</div>;
+  const frame = useCurrentFrame(); const { fps, width, height } = useVideoConfig(); const wide = width > height; const s = spring({ frame, fps, config: { damping: 10, stiffness: 220, mass: 0.6 } });
+  return <div style={{ position: 'absolute', top: wide ? 56 : 150, left: wide ? 70 : 60, zIndex: 12, fontFamily: FONT, fontSize: wide ? 96 : 120, fontWeight: 900, lineHeight: 1, letterSpacing: '-0.04em', color: ink, background: accent, padding: '18px 34px 22px', borderRadius: 28, transform: `scale(${0.6 + 0.4 * s}) rotate(${(1 - s) * -8}deg)`, transformOrigin: 'left top', boxShadow: '0 12px 36px rgba(0,0,0,.45)' }}>{text}</div>;
 };
 /** 자막 아래 보조 줄(작은 알약) */
 const Sub: React.FC<{ text: string; accent: string; ink: string }> = ({ text, accent, ink }) => {
-  const frame = useCurrentFrame(); const { fps } = useVideoConfig(); const s = spring({ frame: frame - 16, fps, config: { damping: 15, stiffness: 120 } });
-  return <div style={{ position: 'absolute', left: 40, right: 40, bottom: 290, textAlign: 'center', zIndex: 11, opacity: s, transform: `translateY(${(1 - s) * 30}px)` }}><span style={{ display: 'inline-block', fontFamily: FONT, fontSize: 50, fontWeight: 800, color: '#fff', background: ink, border: `4px solid ${accent}`, padding: '12px 30px', borderRadius: 999 }}>{text}</span></div>;
+  const frame = useCurrentFrame(); const { fps, width, height } = useVideoConfig(); const wide = width > height; const s = spring({ frame: frame - 16, fps, config: { damping: 15, stiffness: 120 } });
+  return <div style={{ position: 'absolute', left: 40, right: 40, bottom: wide ? 70 : 290, textAlign: 'center', zIndex: 11, opacity: s, transform: `translateY(${(1 - s) * 30}px)` }}><span style={{ display: 'inline-block', fontFamily: FONT, fontSize: wide ? 44 : 50, fontWeight: 800, color: '#fff', background: ink, border: `4px solid ${accent}`, padding: '12px 30px', borderRadius: 999 }}>{text}</span></div>;
 };
 
 const Counter: React.FC<{ p: StudioProps }> = ({ p }) => {
-  const frame = useCurrentFrame(); const { fps } = useVideoConfig(); const ticks = p.ticks || [];
+  const frame = useCurrentFrame(); const { fps, width, height } = useVideoConfig(); const wide = width > height; const ticks = p.ticks || [];
   const cur = [...ticks].reverse().find((t) => frame >= t.at * fps); if (!cur) return null;
   const last = ticks[ticks.length - 1]; const endAt = p.counterEnd ? p.counterEnd.at : last.at + 0.6; if (frame >= endAt * fps) return null;
   const s = spring({ frame: frame - cur.at * fps, fps, config: { damping: 9, stiffness: 260, mass: 0.5 } });
   return (
     <>
-      <div style={{ position: 'absolute', top: 150, left: 60, fontFamily: FONT, color: '#fff', zIndex: 12, display: 'flex', alignItems: 'flex-end', gap: 18, textShadow: `0 6px 26px rgba(0,0,0,.6)` }}>
-        <div style={{ fontSize: 230, fontWeight: 900, lineHeight: 0.9, letterSpacing: '-0.05em', color: p.accent, transform: `scale(${0.72 + 0.28 * s})`, transformOrigin: 'left bottom', WebkitTextStroke: `10px ${p.ink}`, paintOrder: 'stroke fill' as any }}>{String(cur.n).padStart(2, '0')}</div>
+      <div style={{ position: 'absolute', top: wide ? 56 : 150, left: wide ? 70 : 60, fontFamily: FONT, color: '#fff', zIndex: 12, display: 'flex', alignItems: 'flex-end', gap: 18, textShadow: `0 6px 26px rgba(0,0,0,.6)` }}>
+        <div style={{ fontSize: wide ? 190 : 230, fontWeight: 900, lineHeight: 0.9, letterSpacing: '-0.05em', color: p.accent, transform: `scale(${0.72 + 0.28 * s})`, transformOrigin: 'left bottom', WebkitTextStroke: `10px ${p.ink}`, paintOrder: 'stroke fill' as any }}>{String(cur.n).padStart(2, '0')}</div>
         {p.counterLabel ? <div style={{ fontSize: 46, fontWeight: 800, paddingBottom: 18, background: p.ink, padding: '8px 20px', borderRadius: 12, marginBottom: 14 }}>{p.counterLabel}</div> : null}
       </div>
       {cur.label ? (
-        <div style={{ position: 'absolute', left: 40, right: 40, bottom: 330, textAlign: 'center', zIndex: 12 }}>
+        <div style={{ position: 'absolute', left: 40, right: 40, bottom: wide ? 110 : 330, textAlign: 'center', zIndex: 12 }}>
           <span style={{ display: 'inline-block', fontFamily: FONT, fontSize: cur.label.length > 11 ? 92 : 118, fontWeight: 900, letterSpacing: '-0.02em', color: p.ink, background: '#fff', padding: '14px 40px', borderRadius: 18, transform: `scale(${0.8 + 0.2 * s}) rotate(${(1 - s) * -3}deg)`, boxShadow: `0 14px 40px rgba(0,0,0,.45), 0 0 0 8px ${p.accent}` }}>{cur.label}</span>
         </div>
       ) : null}
@@ -61,36 +62,56 @@ const Counter: React.FC<{ p: StudioProps }> = ({ p }) => {
 };
 
 const Big: React.FC<{ p: StudioProps }> = ({ p }) => {
-  const frame = useCurrentFrame(); const { fps } = useVideoConfig(); const c = p.counterEnd; if (!c) return null;
+  const frame = useCurrentFrame(); const { fps, width, height } = useVideoConfig(); const wide = width > height; const c = p.counterEnd; if (!c) return null;
   const f = frame - c.at * fps; if (f < 0 || frame >= c.until * fps) return null;
   const s = spring({ frame: f, fps, config: { damping: 10, stiffness: 200, mass: 0.7 } });
   return (
-    <div style={{ position: 'absolute', top: 170, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, zIndex: 12 }}>
-      <div style={{ fontSize: 420, fontWeight: 900, lineHeight: 0.92, letterSpacing: '-0.05em', color: p.accent, transform: `scale(${1.5 - 0.5 * s})`, opacity: Math.min(1, s * 1.4), WebkitTextStroke: `14px ${p.ink}`, paintOrder: 'stroke fill' as any }}>{c.text}</div>
-      {c.sub ? <div style={{ display: 'inline-block', marginTop: 6, fontSize: 60, fontWeight: 900, color: '#fff', background: p.ink, padding: '10px 30px', borderRadius: 14, opacity: s }}>{c.sub}</div> : null}
+    <div style={{ position: 'absolute', top: wide ? 150 : 170, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, zIndex: 12 }}>
+      <div style={{ fontSize: wide ? 520 : 420, fontWeight: 900, lineHeight: 0.92, letterSpacing: '-0.05em', color: p.accent, transform: `scale(${1.5 - 0.5 * s})`, opacity: Math.min(1, s * 1.4), WebkitTextStroke: `14px ${p.ink}`, paintOrder: 'stroke fill' as any }}>{c.text}</div>
+      {c.sub ? <div style={{ display: 'inline-block', marginTop: 6, fontSize: wide ? 72 : 60, fontWeight: 900, color: '#fff', background: p.ink, padding: '10px 30px', borderRadius: 14, opacity: s }}>{c.sub}</div> : null}
     </div>
   );
 };
 
 const End: React.FC<{ p: StudioProps }> = ({ p }) => {
-  const frame = useCurrentFrame(); const { fps } = useVideoConfig(); const e = p.end!;
+  const frame = useCurrentFrame(); const { fps, width, height } = useVideoConfig(); const wide = width > height; const e = p.end!;
+  const bg = e.bg || p.ink; const fg = e.fg || '#fff'; const btn = e.btn || p.accent; const btnFg = e.btnFg || p.ink; const line = e.bg ? fg : p.accent;
   const sp = (d: number) => spring({ frame: frame - d, fps, config: { damping: 16, stiffness: 110 } });
   const up = (d: number): React.CSSProperties => ({ opacity: sp(d), transform: `translateY(${(1 - sp(d)) * 50}px)` });
+  const logo = e.logo ? <img src={staticFile(e.logo)} style={{ width: wide ? 300 : 330, height: wide ? 300 : 330, borderRadius: 74, transform: `scale(${sp(0)})`, boxShadow: `0 18px 50px rgba(0,0,0,.25)` }} /> : null;
+  const info = (
+    <>
+      {(e.lines || []).map((l, i) => <div key={i} style={{ fontSize: i === 0 ? (wide ? 104 : 118) : (wide ? 50 : 54), fontWeight: i === 0 ? 900 : 600, lineHeight: 1.35, opacity: i === 0 ? 1 : 0.86, ...up(16 + i * 5) }}>{l}</div>)}
+      {e.cta ? <div style={{ display: 'inline-block', marginTop: wide ? 44 : 76, fontSize: wide ? 64 : 76, fontWeight: 900, color: btnFg, background: btn, padding: wide ? '24px 60px' : '30px 70px', borderRadius: 999, transform: `scale(${sp(34)})` }}>{e.cta}</div> : null}
+    </>
+  );
+  const glow = <AbsoluteFill style={{ background: e.bg ? 'radial-gradient(circle at 50% 30%, rgba(255,255,255,.28) 0%, transparent 60%)' : `radial-gradient(circle at 50% 34%, ${p.accent}33 0%, transparent 55%)` }} />;
+  if (wide) return ( // 가로: 왼쪽 로고·이름·한 줄, 오른쪽 전화·주소·버튼
+    <AbsoluteFill style={{ background: bg, fontFamily: FONT, color: fg, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 110, padding: '0 110px' }}>
+      {glow}
+      <div style={{ textAlign: 'center', flex: '0 0 auto', maxWidth: 820 }}>
+        {logo}
+        <div style={{ fontSize: 150, fontWeight: 900, letterSpacing: '-0.03em', marginTop: 30, lineHeight: 1.05, ...up(5) }}>{e.name}</div>
+        {e.tagline ? <div style={{ fontSize: 50, fontWeight: 800, marginTop: 16, lineHeight: 1.25, opacity: 0.9, ...up(10) }}>{e.tagline}</div> : null}
+      </div>
+      <div style={{ width: 6, height: 420, background: line, opacity: 0.5, borderRadius: 3, transform: `scaleY(${sp(14)})` }} />
+      <div style={{ textAlign: 'left', flex: '0 0 auto' }}>{info}</div>
+    </AbsoluteFill>
+  );
   return (
-    <AbsoluteFill style={{ background: p.ink, fontFamily: FONT, color: '#fff', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: 70 }}>
-      <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 34%, ${p.accent}33 0%, transparent 55%)` }} />
-      {e.logo ? <img src={staticFile(e.logo)} style={{ width: 330, height: 330, borderRadius: 74, transform: `scale(${sp(0)})`, boxShadow: `0 0 0 6px ${p.accent}` }} /> : null}
+    <AbsoluteFill style={{ background: bg, fontFamily: FONT, color: fg, alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: 70 }}>
+      {glow}
+      {logo}
       <div style={{ fontSize: 176, fontWeight: 900, letterSpacing: '-0.03em', marginTop: 50, ...up(5) }}>{e.name}</div>
-      {e.tagline ? <div style={{ fontSize: 72, fontWeight: 800, color: p.accent, marginTop: 16, ...up(10) }}>{e.tagline}</div> : null}
-      <div style={{ width: 120, height: 6, background: p.accent, borderRadius: 3, margin: '50px 0 44px', transform: `scaleX(${sp(14)})` }} />
-      {(e.lines || []).map((l, i) => <div key={i} style={{ fontSize: i === 0 ? 118 : 54, fontWeight: i === 0 ? 900 : 600, lineHeight: 1.35, opacity: i === 0 ? 1 : 0.86, ...up(16 + i * 5) }}>{l}</div>)}
-      {e.cta ? <div style={{ marginTop: 76, fontSize: 76, fontWeight: 900, color: p.ink, background: p.accent, padding: '30px 70px', borderRadius: 999, transform: `scale(${sp(34)})` }}>{e.cta}</div> : null}
+      {e.tagline ? <div style={{ fontSize: 72, fontWeight: 800, color: e.bg ? fg : p.accent, marginTop: 16, ...up(10) }}>{e.tagline}</div> : null}
+      <div style={{ width: 120, height: 6, background: line, borderRadius: 3, margin: '50px 0 44px', transform: `scaleX(${sp(14)})` }} />
+      {info}
     </AbsoluteFill>
   );
 };
 
 export const Studio: React.FC<StudioProps> = (p) => {
-  useFont(p.font); const { fps } = useVideoConfig(); const F = (s: number) => Math.round(s * fps);
+  useFont(p.font); const { fps, width, height } = useVideoConfig(); const wide = width > height; const F = (s: number) => Math.round(s * fps);
   const cuts = p.shots.filter((s) => s.flash).map((s) => F(s.at));
   const m = p.music;
   return (
@@ -102,7 +123,7 @@ export const Studio: React.FC<StudioProps> = (p) => {
             <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(0,0,0,${(s.dim ?? 0.3) * 0.7}) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 52%, rgba(0,0,0,${(s.dim ?? 0.3) + 0.3}) 100%)` }} />
             {s.badge ? <Badge text={s.badge} accent={p.accent} ink={p.ink} /> : null}
             {s.sub ? <Sub text={s.sub} accent={p.accent} ink={p.ink} /> : null}
-            {s.caption ? <KineticCaption text={s.caption} at={3} accent={p.accent} pos={s.pos || 'bottom'} lift={s.sub ? 130 : 0} size={s.capSize || 104} stagger={5} /> : null}
+            {s.caption ? <KineticCaption text={s.caption} at={3} accent={p.accent} pos={s.pos || 'bottom'} lift={wide ? (s.sub ? -130 : -190) : s.sub ? 130 : 0} size={s.capSize || 104} stagger={5} /> : null}
           </AbsoluteFill>
         </Sequence>
       ))}

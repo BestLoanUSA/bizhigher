@@ -5,13 +5,13 @@
  *   node automation/ai-runner/studio.js render --edl edl.json --out ad.mp4
  *
  * 편집표(시간은 초, 파일 경로는 편집표 파일 기준 상대 경로):
- *   { accent, ink, total,
+ *   { accent, ink, total, width?, height?,          — 기본 1080×1920. 가로 배너는 1920×1080 (rect 도 16:9 로)
  *     shots:  [{ src, at, dur, video?, rect:[x,y,w,h], rectTo?, size:[w,h], caption?, pos?, capSize?, flash?, dim?, rate?, startFrom? }],
  *       — 사진 컷은 rect(원본 픽셀, 9:16) → rectTo 로 카메라가 움직인다. caption 의 *별표* 는 강조색
  *     ticks:  [{ at, n, label }], counterLabel, counterEnd:{ at, until, text, sub }   — 숫자 카운터(선택)
  *     sounds: [{ src, at, volume?, rate? }]                                         — 내레이션·효과음
  *     music:  { src, volume, duckTo, duck:[[시작,끝],…] }                           — 내레이션 구간은 음악을 낮춘다
- *     end:    { at, logo?, name, tagline?, lines:[전화, 주소…], cta? } }
+ *     end:    { at, logo?, name, tagline?, lines:[전화, 주소…], cta?, bg?, fg?, btn?, btnFg? } }
  * 지어내지 않는다: 브랜드·숫자·기간은 고객 사이트·질문지에 있는 값만. 가격표·사람 얼굴은 rect 로 피해 자른다.
  */
 const fs = require('fs'); const path = require('path'); const { execFileSync } = require('child_process');
