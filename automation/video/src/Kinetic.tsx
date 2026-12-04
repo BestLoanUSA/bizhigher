@@ -36,19 +36,22 @@ export const Progress: React.FC<{ accent: string }> = ({ accent }) => {
 /** 단어 팝 자막. text: "안경 *직접* 써 보고" — *별표* 는 강조색. at: 시작 프레임. pos: top|mid|bottom. size: px */
 /* 단어 간격(stagger) 기본 8프레임(0.27초) — 프로모 훅과 같은 "한 단어씩 올라오는" 속도. 4~5프레임이면 한꺼번에 뜨는 것처럼 보인다(2026-11-01 David 지적).
  * 강조어(*별표*)는 글자가 자리 잡은 뒤 뒤에서 마커가 쓸고 지나간다(프로모 훅과 동일) */
-export const KineticCaption: React.FC<{ text: string; at?: number; accent: string; pos?: 'top' | 'mid' | 'bottom'; size?: number; stagger?: number; dark?: boolean; outline?: boolean; marker?: boolean }> = ({ text, at = 0, accent, pos = 'bottom', size = 96, stagger = 8, dark = false, outline = true, marker = true }) => {
+export const KineticCaption: React.FC<{ text: string; at?: number; accent: string; pos?: 'top' | 'mid' | 'bottom'; size?: number; stagger?: number; dark?: boolean; outline?: boolean; marker?: boolean; lift?: number }> = ({ text, at = 0, accent, pos = 'bottom', size = 96, stagger = 8, dark = false, outline = true, marker = true, lift = 0 }) => {
   const frame = useCurrentFrame(); const { fps } = useVideoConfig();
   const tokens = text.split(/\s+/).filter(Boolean);
+  let open = false; // 여러 단어에 걸친 *강조* 를 토큰마다 따라간다
+  const marks = tokens.map((tk) => { const starts = tk.startsWith('*'); const ends = /\*[.,!?…·:;)'"”’]*$/.test(tk) && (tk.length > 1); const em = open || starts; if (starts && !ends) open = true; else if (open && ends) open = false; return { em, w: tk.replace(/\*/g, '') }; });
   const lastAt = at + (tokens.length - 1) * stagger;
   const sweep = interpolate(frame, [lastAt + 14, lastAt + 32], [0, 100], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
-  const top = pos === 'top' ? 230 : pos === 'mid' ? '38%' : undefined; const bottom = pos === 'bottom' ? 300 : undefined;
+  const top = pos === 'top' ? 230 : pos === 'mid' ? '38%' : undefined; const bottom = pos === 'bottom' ? 300 + lift : undefined;
   const color = dark ? INK : '#fff';
   const stroke = outline ? (dark ? '0 0 0 #fff' : `-3px -3px 0 ${INK}, 3px -3px 0 ${INK}, -3px 3px 0 ${INK}, 3px 3px 0 ${INK}, 0 6px 22px rgba(0,0,0,.55)`) : 'none';
   return (
     <div style={{ position: 'absolute', left: 56, right: 56, top, bottom, textAlign: 'center', fontFamily: FONT, color, fontSize: size, fontWeight: 900, lineHeight: 1.12, letterSpacing: '-0.03em', wordBreak: 'keep-all', zIndex: 10 }}>
       {tokens.map((tk, i) => {
-        // "*편하게*," 처럼 강조 뒤에 문장부호가 붙어도 강조로 본다 — 예전엔 강조가 빠지고 "편하게*," 로 별표가 화면에 찍혔다(2026-11-03 데모)
-        const m = /^\*(.+?)\*([.,!?…·:;)'"”’]*)$/.exec(tk); const em = !!m; const w = m ? m[1] + m[2] : tk.replace(/\*/g, '');
+        if (tk === '|') return <br key={i} />; // "|" = 줄바꿈 (Studio 자막)
+        // "*편하게*," 처럼 강조 뒤에 문장부호가 붙어도, "*여러 군데*" 처럼 여러 단어여도 강조로 본다
+        const mk = marks[i]; const em = mk.em; const w = mk.w;
         const s = spring({ frame: frame - at - i * stagger, fps, config: { damping: 14, stiffness: 120 } });
         return (
           <span key={i} style={{ display: 'inline-block', position: 'relative', marginRight: 20, opacity: s, transform: `translateY(${(1 - s) * 64}px)`, color: em ? accent : color, textShadow: em && !dark ? `-3px -3px 0 ${INK}, 3px -3px 0 ${INK}, -3px 3px 0 ${INK}, 3px 3px 0 ${INK}, 0 6px 22px rgba(0,0,0,.55)` : stroke }}>
