@@ -9,5 +9,5 @@
 | 머지일 | backlog | PR | 바뀐 URL | 변경 | 기준선 | 판정 |
 |---|---|---|---|---|---|---|
 | (머지 후) | 0단계 · M-01 | — | 없음 (llms.txt 에 패키지 URL 3줄 추가, 리드 폼 숨은 필드) | seo/ 디렉터리, `scripts/seo-check.js`, CI 2개, 리드 source 추적, SEO 루틴 2개 | GSC 2026-10-02~10-29 노출 64 · 클릭 0 · 색인 68/84 (seo-data 2026-11-01) | 대상 아님 |
-| (머지 후) | I-01 | — | /service/local-listing-care/ · /tools/nap-check/ · /service/google-profile-optimization/ · /service/review-qr-kit/ | 문맥 링크 3개 + 블로그 링크 큐 2편 | 색인 68/84, unknown 6, discovered 5 (2026-11-01) | 
-| (머지 후) | K-01 | — | /tools/local-rank/ · (큐) /blog/near-me-search-ranking/ · /blog/not-showing-on-google/ | 가이드 깊이 보강 + FAQ 5개 + 블로그 링크 큐 2편 | "구글 지도 순위 체크" 류 평균 순위 48~74, 클릭 0 (2026-11-01) | |
+| 2026-11-02 | I-01 | — | /service/local-listing-care/ · /tools/nap-check/ · /service/google-profile-optimization/ · /service/review-qr-kit/ | 문맥 링크 3개 + 블로그 링크 큐 2편 | 색인 68/84, unknown 6, discovered 5 (2026-11-01) | ❌ 4주(11-29): 색인 71/97, unknown 7 · discovered 14 — 목표(unknown 0·discovered 3 이하)와 반대 방향. 대상 서비스 3곳·/tools/review-calc 5주째 미색인. 문맥 링크만으로는 부족 → I-04·D-04(색인 요청) |
+| 2026-11-03 | K-01 | — | /tools/local-rank/ · (큐) /blog/near-me-search-ranking/ · /blog/not-showing-on-google/ | 가이드 깊이 보강 + FAQ 5개 + 블로그 링크 큐 2편 | "구글 지도 순위 체크" 류 평균 순위 48~74, 클릭 0 (2026-11-01) | ➖ 4주(11-29): '구글 지도 순위 체크' 51위·노출 17, '구글지도순위체크' 52위·17, 페이지 평균 50위·노출 52 — 48~74위대에서 약간 위로, 노출 소폭 증가, 클릭 0. 1페이지와는 거리가 멀다 |
