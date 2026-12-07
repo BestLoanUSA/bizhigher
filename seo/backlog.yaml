@@ -166,6 +166,12 @@ items:
       2026-11-30 (index-latest 11-29): 색인 71/97(73%), unknown 7(11-22 는 5) · Discovered 14(15) · Crawled 5. 블로그 색인률 33/51(65%) — 주 3편 발행 속도를
       발견이 못 따라간다. 새 unknown: /about/·ai-search-reviews·review-request-flow·instagram-profile-setup(+ai-business-fact-sheet·google-ads-vs-meta-ads 되돌아감).
       서비스 3개·/tools/review-calc 는 5주째 미색인 → ready 맨 위 유지. /about/ 은 홈·푸터 링크가 있는데도 unknown — 홈 본문(증거 띠)에서 직접 링크 확인.
+      2026-12-07 (index-latest 12-06): 색인 71/100(11-29 71/97) — 4주째 색인 수 제자리, 새 글 3편(ai-wrong-business-info-fix·apple-maps-business-setup·
+      bing-places-ai-search)은 Discovered 로 추가. Discovered 19(14) · unknown 5 · Crawled 5. 블로그 33/54(61%).
+      되돌아감: google-business-profile-category-guide·google-business-profile-services-guide 가 Discovered → unknown(허브에서 링크되는지 확인 대상에 추가).
+      페이지 평가(12-07)에서 대상 페이지 본문 보강 거리: ① local-listing-care.md — 이사 때 순서(웹사이트·SNS·디렉토리 먼저 → 구글, 주소 변경은 재인증 가능)와
+      옐프는 운영진 검토·서비스 지역을 벗어나면 새 리스팅 요구(검색 상위 business.com·SEL 이 다룸, 스니펫 기준) ② review-calc.md — 공식 대신 계산 예시 표
+      (4.2점·50개 → 4.5 표시까지 5점 몇 개, 검색 상위 jotform·elfsight 가 예시 제공). 미색인 6주째.
 
   - id: K-03
     title: /pricing/ 에 FAQPage — 비용 질문형 FAQ 4개
@@ -234,6 +240,8 @@ items:
       2026-11-23: 1주째 그대로(Discovered 15·unknown 5). 강한 페이지 링크는 이미 있어 I-04 머지를 기다릴 필요 없음 — 바로 해도 된다.
       추가 2곳: /blog/near-me-search-ranking/ · /blog/korean-business-directory-list/ (업그레이드 뒤 재크롤 없음, I-03). 합계 6개, 10분.
       2026-11-30: 2주째 그대로(needs-david) — 주간 보고 "David 가 결정할 것" 에 다시 올림. 11-29 기준 4곳 여전히 미색인, /about/(11-16 신설)도 unknown 이라 함께 요청.
+      2026-12-07: 3주째 그대로(needs-david) — 서비스 3개·/tools/review-calc/·/about/ 6주째 미색인(12-06). 블로그 2편(category-guide·services-guide)이
+      unknown 으로 되돌아가 함께 요청 권장. 합계 7개, 10분.
 
   - id: D-05
     title: "열린 claude/seo- 초안 PR 정리 — 3개 이상이면 실행 루틴이 쉰다"
@@ -248,6 +256,8 @@ items:
       #137·#162 까지 정리돼야 실행 루틴이 재개된다. 3주째 ready 10개가 한 건도 진행되지 않음.
       2026-11-30: 2주째 그대로 — 열린 초안 PR 4개(#137 K-02 · #161 · #162 O-01 · #163). 이번 주 PR 이 #161·#163 내용을 포함하므로 둘은 닫아도 된다.
       실행 루틴은 여전히 쉬는 중(ready 9개가 쌓임).
+      2026-12-07: 3주째 — 열린 초안 PR 6개(#137 · #161 · #162 · #163 · #165 · #166). 이번 주 PR 이 #161·#163·#165·#166 내용을 모두 합쳤으므로 넷은 닫고
+      이것만 머지. 실행 루틴은 4주째 정지, ready 12개. 그동안 C-02 는 발행 루틴이 대신 처리(11-25).
 
   - id: K-05
     title: "/tools/ad-copy-check/ — '페이스북 광고 글자수 20자' 18위 노출, 이미지 글자 20% 규칙 설명이 없음"
@@ -284,26 +294,18 @@ items:
       성공 지표: 4주 뒤 노출 3 이상.
 
   # ── 2026-11-23 전략 루틴 (seo-data 2026-11-22 스냅샷) ───────────────────────
-  - id: K-08
-    title: "/services/ 에 FAQPage — 5위 노출, 서비스 목록 페이지에 질문형 FAQ 없음"
-    source: "2026-11-23 (latest.json topPages — /services 노출 3 · 평균 5위; dist/services/ 스키마 CollectionPage·Service 만, FAQPage 없음)"
-    status: ready
-    path: structure
-    target: [build.js, /services/]
-    notes: >
-      서비스 목록 아래 FAQ 4개(무엇부터 사야 하나 · 개별 상품 vs 패키지(약점 3개 이상이면 패키지 — CLAUDE.md §5) · 해지 방법 · 무료 진단과의 관계).
-      가격 숫자는 services.json 에서 빌드가 넣은 값만. 화면 FAQ 와 FAQPage 를 같은 데이터로. 성공 지표: 4주 뒤 노출 5 이상, 순위 유지.
-
   - id: C-02
     title: "블로그 대기열 다음 주제 '단골 리뷰가 줄었을 때' — google-review-guide 와 키워드 겹침, 각도 바꾸기"
     source: "2026-11-23 (blog-calendar 대기열 1번 ⬜ — '리뷰 요청 흐름' 은 keyword-map post-google-review-guide 의 '리뷰 요청 방법' owner 영역)"
-    status: ready
+    status: done
     path: calendar
     target: [content/blog-calendar.md]
     notes: >
       그 행 제목을 '리뷰가 갑자기 줄었을 때 — 원인 찾는 순서(최근 90일 리뷰 속도·필터·요청 흐름 끊김)' 처럼 진단 각도로 바꾸고 메모 칸에
       "요청 방법 자체는 /blog/google-review-guide/ 로 링크, 중복 설명 금지" 를 적는다. 측정 지표의 '90일'은 유지(CLAUDE.md §1).
       발행 루틴이 다음 월요일에 집으므로 이번 주 화요일 실행에서 먼저. 성공 지표: 새 글이 keyword-map 에 별도 묶음으로 들어가고 중복 키워드 수가 늘지 않음.
+      2026-12-07: 실행 루틴이 쉬는 동안 발행 루틴이 11-25 '/blog/review-request-flow/' 로 발행 — keyword-map 에 별도 묶음(구글 리뷰 줄었을 때·리뷰 요청 흐름)으로
+      들어가 있어 목적은 달성. done 으로 닫는다(12-06 기준 Discovered).
 
   - id: I-05
     title: "/about/ — 발견만 됨, keyword-map 주인 없음·스키마에 회사 엔티티 참조 없음"
@@ -353,6 +355,7 @@ items:
       - [ ] "개별 서비스와 패키지 중 무엇이 나은가요?" — 약점 3개 이상이면 패키지(§5)
       - [ ] FAQ 3개 + FAQPage 스키마(정찰제·해지·보장)
       가격·Stripe 링크는 바꾸지 않는다. 성공 지표: 4주 뒤 /services 노출·순위 유지하며 검색어 수 증가.
+      2026-12-07: 11-23 주간(#165)의 같은 내용 항목(K-08 '/services/ 에 FAQPage')을 여기로 합쳤다 — 두 주간 PR 을 합치며 id 가 겹쳤다.
 
   - id: K-10
     title: "/blog/ad-performance-metrics-guide/ — 9.7위 노출 6회, 첫 문단이 질문에 바로 답하지 않음"
@@ -366,3 +369,17 @@ items:
       - [ ] 3가지 숫자를 한 표로(어디서 보나·좋은 신호·나쁜 신호)
       - [ ] /tools/ads-budget/ 와 /blog/google-ads-small-budget-guide/ 문맥 링크 확인, updated 날짜
       성공 지표: 4주 뒤 평균 순위 8 이내·첫 클릭.
+
+  # ── 2026-12-07 전략 루틴 (seo-data 2026-12-06 스냅샷) ───────────────────────
+  - id: K-11
+    title: "/tools/competitor-reviews/ — 별점·리뷰 수 말고 무엇을 비교할지(최근 리뷰 속도·답글 비율·사진 리뷰) 표가 없음"
+    source: "2026-12-07 페이지 평가 (검색 '경쟁 가게 구글 리뷰 수 비교' 상위 Outscraper·Whitespark Review Checker 가 '별점은 출발점, 리뷰 활동·본문까지' 를 다룸 — 스니펫 기준; 우리 가이드 4.1KB·## 3개)"
+    status: ready
+    path: structure
+    target: [/tools/competitor-reviews/]
+    notes: >
+      content/tools/competitor-reviews.md 보강. 가설: 비교 항목 표가 생기면 '구글 리뷰 경쟁사'·'리뷰 수 비교' 각도가 도구 페이지에 붙는다.
+      - [ ] 질문형 ## "별점·리뷰 수 말고 무엇을 비교해야 하나요?" + 표(항목 · 어디서 보나 · 우리 가게가 뒤질 때 할 일): 최근 90일 리뷰 속도 · 답글 비율 · 사진 리뷰 · 최근 별점 흐름
+      - [ ] 리뷰 수·별점은 순위 요소 중 하나일 뿐(구글 공식 관련성·거리·인지도) 한 줄, /blog/review-request-flow/ · /tools/review-calc/ 문맥 링크
+      - [ ] FAQ 1개 추가(경쟁 가게 리뷰가 가짜 같을 때 → /blog/report-fake-google-reviews/ 링크). 리뷰 대가·게이팅 권유 금지
+      성공 지표: 4주 뒤 이 페이지 첫 노출(현재 0) 또는 '리뷰 비교' 류 검색어 등장.
