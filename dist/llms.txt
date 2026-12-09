@@ -58,6 +58,7 @@
 - 한/영 가게 소개문 생성기 (무료, 이메일만 입력): https://bizhigher.com/tools/bilingual-intro/ — 한국어로 쓴 가게 소개를 구글 프로필 규격(750자)에 맞는 자연스러운 영어·한국어 소개로 다듬습니다.
 
 ## 블로그 (한인 비즈니스 마케팅 가이드)
+- 구글 지역 서비스 광고(LSA)와 검색 광고의 차이 — 우리 업종도 쓸 수 있을까: https://bizhigher.com/blog/google-local-services-ads-vs-search-ads/
 - 가짜 리뷰·악성 리뷰 신고하는 법 — 구글이 삭제해 주는 경우와 안 해 주는 경우: https://bizhigher.com/blog/report-fake-google-reviews/
 - 애플 지도에 우리 가게 제대로 띄우기 — Apple Business(구 Business Connect) 설정법: https://bizhigher.com/blog/apple-maps-business-setup/
 - 빙(Bing Places) 등록, AI 검색 시대에 다시 봐야 하는 이유 — 코파일럿·챗GPT와의 관계: https://bizhigher.com/blog/bing-places-ai-search/
