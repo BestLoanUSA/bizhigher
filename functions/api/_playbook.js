@@ -186,9 +186,9 @@ export const PLAYBOOK = {
   },
   'shortform-video': {
     name: '숏폼 영상 (Premium 4편/월)', steps: [
-      S('sv-1', '월초 기획안 4편 — 훅·장면·자막·음악 (docs/shortform-playbook-ko.md) — 고객 페이지에 [이대로 진행]/[수정 요청]', 'monthly', 'ai', 10, { verify: true }),
+      S('sv-1', '월초 기획안 4편 — 스토리 포맷을 편마다 골라(studio.js formats) 내레이션 대본까지 쓴다(studio.js brief, docs/shortform-playbook-ko.md §6) — 고객 페이지에 [이대로 진행]/[수정 요청]', 'monthly', 'ai', 10, { verify: true }),
       S('sv-1b', '고객 기획안 승인 (고객 페이지, 7일 무응답 승인 간주)', 'monthly', 'customer', 0),
-      S('sv-2', '영상 생성 — 고객 매장 사진으로 5초 클립(릴스·틱톡·쇼츠 9:16) + 자막·로고·CTA 자동 합성, 사이트 스펙이 있으면 20초 스토리 완성본(Remotion)까지 — David 는 검증 큐에서 자막 타이밍·오탈자·톤을 본다', 'monthly', 'auto', 5, { verify: true, block: '루틴이 fal.ai 이미지→영상(Kling 2.1, 편당 약 $0.25~0.5)으로 클립을 만들고(creative.js video) 기획안 자막·로고·CTA 를 Playwright+ffmpeg 로 얹는다(creative.js caption). 사이트 스펙이 있는 고객은 creative.js promo 로 훅→서비스→왜 우리→엔드카드 20초 완성본도 렌더(비용 0). 음악은 고객이 준 mp3 가 있을 때만', next: '메뉴 리빌·비포/애프터 템플릿, 배경음악 라이브러리(저작권 프리) 자동 선택' }),
+      S('sv-2', '영상 생성 — 승인된 대본 그대로 내레이션·음악·효과음을 만들고 말 길이에 맞춰 컷을 편집한 20~35초 완성본(studio.js build, 릴스·틱톡·쇼츠 9:16) — David 는 검증 큐에서 내레이션 발음(귀로)·자막 오탈자·사진이 말과 맞는지를 본다. Studio 가 안 되면 템플릿 영상(creative.js promo)', 'monthly', 'auto', 5, { verify: true, block: '루틴이 fal.ai 이미지→영상(Kling 2.1, 편당 약 $0.25~0.5)으로 클립을 만들고(creative.js video) 기획안 자막·로고·CTA 를 Playwright+ffmpeg 로 얹는다(creative.js caption). 사이트 스펙이 있는 고객은 creative.js promo 로 훅→서비스→왜 우리→엔드카드 20초 완성본도 렌더(비용 0). 음악은 고객이 준 mp3 가 있을 때만', next: '메뉴 리빌·비포/애프터 템플릿, 배경음악 라이브러리(저작권 프리) 자동 선택' }),
       S('sv-2b', '고객이 먼저 올릴 영상을 고른다 — 고객 페이지에서 완성본을 재생해 보고 [이 영상으로 진행] (무응답 7일 → 추천 표시된 것). 선택은 sv-3·sv-4 메모에 "[고객 선택]"으로', 'monthly', 'customer', 0),
       S('sv-3', '확인 완료 — 영상은 sv-2 검증 큐에서 David 가 이미 봤고 고객이 골랐다(중복 확인 제거, 2026-11-03). 재편집은 sv-2 수정 요청으로', 'monthly', 'auto', 0),
       S('sv-4', '게시 — 릴스·틱톡·쇼츠', 'monthly', 'david', 20, { block: '세 플랫폼 모두 앱 심사 없이는 API 게시 불가', next: '예약 툴(Publer·Later류)로 한 번에 예약' }),

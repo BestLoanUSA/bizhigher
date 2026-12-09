@@ -13,6 +13,7 @@ const EMBED_RE = /^https:\/\/([a-z0-9-]+\.)*(bizhigher-sites\.pages\.dev|sites\.
 /* 고객에게 보이면 안 되는 내부 줄 — 루틴이 결과물에 남기는 작업 메모 (2026-11-03 데모: "[고객 안내 — David가 검토한 뒤…]"·"참고한 스킬"·"제목:"이 그대로 보였다) */
 function customerText(text) {
   return String(text || '')
+    .split('<!-- scripts -->')[0] // 숏폼 기획안 아래 붙는 대본 JSON(루틴용)은 고객에게 보이지 않는다
     .replace(/\n+\[David 승인 메모\][^\n]*/g, '')
     .split('\n')
     // 줄 맨 앞의 내부 라벨("**[고객 안내]** 이번 달…")은 라벨만 지우고 문장은 남긴다
