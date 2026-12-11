@@ -42,6 +42,7 @@
 
 | 상태 | 제목 | slug |
 |---|---|---|
+| ✅ 2026-12-11 | 가게 웹사이트 도메인·호스팅, 누구 명의인지 확인하세요 — 대행사 해지 때 생기는 일 | website-domain-hosting-ownership |
 | ✅ 2026-12-09 | 구글 지역 서비스 광고(LSA)와 검색 광고의 차이 — 우리 업종도 쓸 수 있을까 | google-local-services-ads-vs-search-ads |
 | ✅ 2026-12-07 | 가짜 리뷰·악성 리뷰 신고하는 법 — 구글이 삭제해 주는 경우와 안 해 주는 경우 | report-fake-google-reviews |
 | ✅ 2026-12-04 | 애플 지도에 우리 가게 제대로 띄우기 — Apple Business(구 Business Connect) 설정법 | apple-maps-business-setup |
@@ -96,7 +97,6 @@
 
 | 상태 | 제목 | 카테고리 | related |
 |---|---|---|---|
-| ⬜ | 가게 웹사이트 도메인·호스팅, 누구 명의인지 확인하세요 — 대행사 해지 때 생기는 일 | 웹사이트 | website |
 | ⬜ | AI가 손님 대신 예약·주문하는 시대 — 가게가 미리 정리할 예약·주문·전화 정보 | AI 검색 | seo-aio |
 | ⬜ | AI 검색으로 온 손님, 어떻게 알아볼까 — GA4와 전화 문의로 AI 유입 확인하는 법 | AI 검색 | seo-aio |
 | ⬜ | 구글 프로필이 정지·제한됐을 때 — 원인별 복구 신청 순서 | 구글 노출 | google-profile-optimization |

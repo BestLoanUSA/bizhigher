@@ -304,7 +304,7 @@ clusters:
     keywords: [가게 웹사이트, 소상공인 홈페이지, 온라인 메뉴판, 웹사이트 전환율, 모바일 웹사이트]
     intent: informational
     owner: /blog/website-hub/
-    support: [/blog/do-you-need-a-website/, /blog/landing-page-vs-homepage-for-ads/, /blog/online-menu-guide/, /blog/website-visitors-no-calls/]
+    support: [/blog/do-you-need-a-website/, /blog/landing-page-vs-homepage-for-ads/, /blog/online-menu-guide/, /blog/website-domain-hosting-ownership/, /blog/website-visitors-no-calls/]
     related: /service/website/
 
   - id: post-ad-performance-metrics-guide
@@ -479,6 +479,13 @@ clusters:
     keywords: [온라인 메뉴판, 식당 메뉴 웹사이트, 메뉴 PDF, 구글 프로필 메뉴, 모바일 메뉴판]
     intent: informational
     owner: /blog/online-menu-guide/
+    support: [/blog/website-hub/]
+    related: /service/website/
+
+  - id: post-website-domain-hosting-ownership
+    keywords: [도메인 명의 확인, 웹사이트 도메인 소유권, 호스팅 명의, 웹사이트 대행사 해지, 도메인 이전, 도메인 만료]
+    intent: informational
+    owner: /blog/website-domain-hosting-ownership/
     support: [/blog/website-hub/]
     related: /service/website/
 
