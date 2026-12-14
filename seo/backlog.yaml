@@ -242,6 +242,7 @@ items:
       2026-11-30: 2주째 그대로(needs-david) — 주간 보고 "David 가 결정할 것" 에 다시 올림. 11-29 기준 4곳 여전히 미색인, /about/(11-16 신설)도 unknown 이라 함께 요청.
       2026-12-07: 3주째 그대로(needs-david) — 서비스 3개·/tools/review-calc/·/about/ 6주째 미색인(12-06). 블로그 2편(category-guide·services-guide)이
       unknown 으로 되돌아가 함께 요청 권장. 합계 7개, 10분.
+      2026-12-14: 4주째 그대로 — 그사이 unknown 5→8(새 글 3편 포함), 서비스 3곳·/tools/review-calc·/about/ 7주째 미색인. I-06 과 같이 하면 15분.
 
   - id: D-05
     title: "열린 claude/seo- 초안 PR 정리 — 3개 이상이면 실행 루틴이 쉰다"
@@ -258,6 +259,7 @@ items:
       실행 루틴은 여전히 쉬는 중(ready 9개가 쌓임).
       2026-12-07: 3주째 — 열린 초안 PR 6개(#137 · #161 · #162 · #163 · #165 · #166). 이번 주 PR 이 #161·#163·#165·#166 내용을 모두 합쳤으므로 넷은 닫고
       이것만 머지. 실행 루틴은 4주째 정지, ready 12개. 그동안 C-02 는 발행 루틴이 대신 처리(11-25).
+      2026-12-14: 4주째 — 열린 claude/seo- PR 7개(#137·#161·#162·#163·#165·#166·#171). 이 PR 이 전략 PR 5개를 모두 포함하므로 #161·#163·#165·#166·#171 은 닫아도 된다.
 
   - id: K-05
     title: "/tools/ad-copy-check/ — '페이스북 광고 글자수 20자' 18위 노출, 이미지 글자 20% 규칙 설명이 없음"
@@ -274,13 +276,14 @@ items:
   - id: K-06
     title: "/blog/google-ai-overviews-local-business/ — 9위 노출, 서치 콘솔 AI 성과 보고서·AI 모드 글 연결 없음"
     source: "2026-11-16 (latest.json topPages — 9위 1노출; 페이지 평가 B: 상위 결과가 '서치 콘솔 생성형 AI 성과 보고서로 AI 개요 노출 확인'·'질문형 롱테일' 을 다룸, 우리 글 10-09 이후 갱신 없음·## 5개)"
-    status: ready
+    status: done
     path: upgrade-queue
     target: [content/blog-upgrade-queue.md, /blog/google-ai-overviews-local-business/]
     notes: >
       content/blog-upgrade-queue.md 에서 google-ai-overviews-local-business 행을 맨 위로 올리고 우선 이유에 체크리스트:
       ① "내 가게가 AI 요약에 나왔는지 확인하는 법" 절(서치 콘솔 성과 보고서 — 구글 공식 도움말로 확인한 메뉴 이름만) ② 새 글 /blog/google-ai-mode-local-business/ ·
       /blog/where-ai-gets-business-info/ 로 문맥 링크(AI 요약 vs AI 모드 차이 표) ③ 첫 문단 직답 2~3문장 ④ updated 날짜. 성공 지표: 4주 뒤 노출 3 이상.
+      2026-12-14: done — 업그레이드 루틴이 12-12 이 글을 보강(첫 문단 직답·AI 요약 vs AI 모드 표·서치 콘솔 생성형 AI 실적 보고서·/blog/google-ai-mode-local-business/ 링크). 성공 지표는 01-11 전후로 판정.
 
   - id: K-07
     title: "/tools/ads-budget/ — 8위 노출, '일일 예산의 2배까지 쓰는 날' 설명이 없음"
@@ -383,3 +386,52 @@ items:
       - [ ] 리뷰 수·별점은 순위 요소 중 하나일 뿐(구글 공식 관련성·거리·인지도) 한 줄, /blog/review-request-flow/ · /tools/review-calc/ 문맥 링크
       - [ ] FAQ 1개 추가(경쟁 가게 리뷰가 가짜 같을 때 → /blog/report-fake-google-reviews/ 링크). 리뷰 대가·게이팅 권유 금지
       성공 지표: 4주 뒤 이 페이지 첫 노출(현재 0) 또는 '리뷰 비교' 류 검색어 등장.
+
+  # ── 2026-12-14 (seo-data 2026-12-14 스냅샷 + seo-check + 페이지 평가) ─────────────────────
+  - id: I-06
+    title: "검색 노출 3주째 0 근처 — Search Console 사이트맵·수동 조치·크롤링 통계 확인"
+    source: "2026-12-14 (gsc-daily — 일별 노출 11-22·23 16·15 → 11-25~12-11 17일 동안 합계 5; 최근 7일 1 · 그 전 7일 3; index-latest — 색인 71 이 6주째 그대로, 크롤링 기록 없음 27/103, 30일 넘게 안 옴 24; 색인에서 빠진 URL 0)"
+    status: needs-david
+    path: david
+    target: [search.google.com/search-console → Sitemaps · 보안 및 직접 조치 · 설정 → 크롤링 통계]
+    notes: >
+      색인은 줄지 않았는데 노출이 사라졌다 — 사이트 문제인지(사이트맵 못 읽음·수동 조치·서버 오류) 수요 변동인지 먼저 가른다. robots.txt·canonical·
+      HTTP 200 은 2026-12-14 라이브 확인 정상. David 10분: ① Sitemaps — sitemap.xml 상태 "성공"·마지막으로 읽은 날짜·발견된 URL 103 근처인지(아니면 다시 제출)
+      ② 보안 및 직접 조치 → 직접 조치·보안 문제 "문제 없음" 확인 ③ 설정 → 크롤링 통계 — 11월 하순부터 크롤링 요청이 줄었는지·서버 응답 오류(5xx)가 있는지.
+      결과를 이 notes 에 한 줄로. 이상이 있으면 다음 전략 루틴이 structure 항목으로 바꾼다. 성공 지표: 원인 하나로 좁히기.
+
+  - id: C-03
+    title: "블로그 대기열 '구글 프로필 정지·제한 복구' — '구글 프로필 정지' 는 not-showing-on-google 이 주인, 발행 뒤 묶음 이전"
+    source: "2026-12-14 (content/blog-calendar.md 대기열 2번째 행; keyword-map post-not-showing-on-google keywords 에 '구글 프로필 정지')"
+    status: blocked
+    path: calendar
+    target: [seo/keyword-map.yaml, content/blog-upgrade-queue.md, /blog/not-showing-on-google/]
+    notes: >
+      각도가 다르다(안 나옴 진단 vs 정지 뒤 복구 신청 순서)라 새 글은 그대로 둔다. 발행 루틴이 쓰면(예상 12-16~18) 풀린다:
+      ① keyword-map 에 새 묶음 post-<slug>(구글 프로필 정지, 구글 비즈니스 프로필 정지 복구, 구글 프로필 제한, GBP suspended) owner = 새 글,
+      not-showing-on-google 에서 '구글 프로필 정지' 를 빼고 support 로 ② upgrade-queue 에 not-showing-on-google — 정지 증상 문단에서 새 글로 문맥 링크 1개.
+      성공 지표: 두 글이 같은 검색어에 함께 노출되지 않음(cannibalization 0).
+
+  - id: K-12
+    title: "/service/ads-setup/ — '전환 추적 안 될 때 확인 순서'(태그 중복·GA4 주요 이벤트·Google Ads 가져오기·DebugView)가 없음"
+    source: "2026-12-14 (페이지 평가 B: '구글 광고 전환 추적 설정 GA4 안됨' 상위 결과(구글 공식 도움말·한국 대행사 글)가 태그 설치→주요 이벤트 지정→Ads 가져오기 매칭→DebugView 테스트 순서를 다룸; content/services/ads-setup.md 에 '디버그·주요 이벤트·가져오기' 0회, 본문 4.7천 자로 서비스 페이지 중 얇은 편)"
+    status: ready
+    path: structure
+    target: [content/services/ads-setup.md, /service/ads-setup/]
+    notes: >
+      가이드 md 에 질문형 ## 1개 + 표 1개 + FAQ 1개. 체크리스트: ① "## 전환이 0으로 나올 때 어디부터 확인하나요?" — 5단계 표(증상 · 확인할 곳 · 고치는 법):
+      태그 두 번 설치/누락 · GA4 에서 이벤트를 '주요 이벤트'로 표시 · Google Ads 전환 → 가져오기 → GA4 매칭 · DebugView/태그 어시스턴트로 테스트 · 전화 클릭은 클릭≠통화
+      (메뉴 이름은 구글 공식 도움말로 확인한 것만, 확인 못 하면 일반 표현) ② 첫 문단에 "광고 셋업 = 돈이 나가기 전에 전화·문의·예약이 숫자로 잡히게 하는 일" 직답
+      ③ /tools/utm-builder/ · /blog/ad-performance-metrics-guide/ 문맥 링크. 가격은 쓰지 않는다. 성공 지표: 4주 뒤 이 페이지 첫 노출.
+
+  - id: K-13
+    title: "/service/seo-aio/ — AI 추천을 '고정 질문 세트에서 나온 비율'로 잰다는 설명이 없음(순위로 읽힘)"
+    source: "2026-12-14 (페이지 평가 B·C: 'ChatGPT 가게 추천 받는 법' 상위 결과가 '같은 질문에도 매번 목록이 달라 순위가 아닌 노출 빈도로 재야 한다'·'AI 크롤러 접근 확인' 을 다룸; 우리 가이드 md 에 측정 방식 설명 없음 — 실제 서비스는 질문 30개 고정·매달 나온 비율(CLAUDE.md AI 추천율 추적); GA4 첫 AI 세션 1(ChatGPT)이 /service/website 랜딩)"
+    status: ready
+    path: structure
+    target: [content/services/seo-aio.md, /service/seo-aio/]
+    notes: >
+      가이드 md 보강: ① "## AI 추천은 어떻게 재나요?" — 같은 질문도 답이 매번 달라 1회 결과를 순위로 읽지 않는다 → 손님 질문 30개를 처음에 고정(가게 이름은 넣지 않음)하고
+      매달 같은 엔진에 물어 '나온 비율'·대신 추천된 가게·출처 사이트를 본다, 첫 달 값이 기준선(우리 실제 운영 방식 — 결과 수치·보장은 쓰지 않음)
+      ② 체크 표: OAI-SearchBot 등 AI 크롤러가 robots.txt 에 막혀 있지 않은지 · 구글 프로필·옐프·디렉토리 NAP 일치 · 질문형 FAQ ③ /tools/ai-check/ 로 "먼저 무료로 1회 확인" 링크.
+      성공 지표: 4주 뒤 이 페이지 첫 노출, AI 출처 세션 지속.
