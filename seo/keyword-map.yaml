@@ -489,6 +489,13 @@ clusters:
     support: [/blog/website-hub/]
     related: /service/website/
 
+  - id: post-ai-agent-booking-ordering
+    keywords: [AI 예약, AI 에이전트 예약, 구글 AI 모드 예약, 구글 자동 전화, 구글 프로필 예약 링크, 에이전트 커머스]
+    intent: informational
+    owner: /blog/ai-agent-booking-ordering/
+    support: [/blog/ai-search-hub/]
+    related: /service/seo-aio/
+
   - id: post-review-request-flow
     keywords: [구글 리뷰 줄었을 때, 리뷰 요청 흐름, 단골 리뷰 요청, 리뷰 요청 문자, 구글 리뷰 속도]
     intent: informational
