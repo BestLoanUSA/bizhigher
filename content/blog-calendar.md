@@ -43,6 +43,23 @@
 
 | 상태 | 제목 | slug |
 |---|---|---|
+| ✅ 2026-12-16 | AI 검색으로 온 손님, 어떻게 알아볼까 — GA4와 전화 문의로 AI 유입 확인하는 법 | ai-search-traffic-tracking |
+| ✅ 2026-12-14 | AI가 손님 대신 예약·주문하는 시대 — 가게가 미리 정리할 예약·주문·전화 정보 | ai-agent-booking-ordering |
+| ✅ 2026-12-11 | 가게 웹사이트 도메인·호스팅, 누구 명의인지 확인하세요 — 대행사 해지 때 생기는 일 | website-domain-hosting-ownership |
+| ✅ 2026-12-09 | 구글 지역 서비스 광고(LSA)와 검색 광고의 차이 — 우리 업종도 쓸 수 있을까 | google-local-services-ads-vs-search-ads |
+| ✅ 2026-12-07 | 가짜 리뷰·악성 리뷰 신고하는 법 — 구글이 삭제해 주는 경우와 안 해 주는 경우 | report-fake-google-reviews |
+| ✅ 2026-12-04 | 애플 지도에 우리 가게 제대로 띄우기 — Apple Business(구 Business Connect) 설정법 | apple-maps-business-setup |
+| ✅ 2026-12-02 | 빙(Bing Places) 등록, AI 검색 시대에 다시 봐야 하는 이유 — 코파일럿·챗GPT와의 관계 | bing-places-ai-search |
+| ✅ 2026-11-30 | AI가 우리 가게 정보를 틀리게 말할 때 — 잘못된 출처 찾아 고치는 순서 | ai-wrong-business-info-fix |
+| ✅ 2026-11-27 | 한인 가게 인스타그램 프로필 정리법 — 소개글·링크·하이라이트 설정 | instagram-profile-setup |
+| ✅ 2026-11-25 | 단골 리뷰가 줄었을 때 — 자연스럽게 리뷰 요청 흐름 만드는 법 | review-request-flow |
+| ✅ 2026-11-23 | 구글 프로필 소개글(설명) 750자 쓰는 법 — 검색과 AI 모두에 읽히는 문장 | google-business-profile-description |
+| ✅ 2026-11-20 | 사진 속 글자는 AI가 못 읽는다? — 메뉴판·영업시간 이미지 대신 텍스트로 올리는 법 | text-in-images-ai-search |
+| ✅ 2026-11-18 | 한국어로 물어도 우리 가게가 나올까 — 한인 가게의 AI 검색 이중 언어 전략 | korean-language-ai-search |
+| ✅ 2026-11-16 | AI 검색 시대에도 리뷰가 중요한 이유 — AI가 인용하는 리뷰의 특징 | ai-search-reviews |
+| ✅ 2026-11-13 | 구글 AI 모드에서 로컬 가게가 추천되는 조건 | google-ai-mode-local-business |
+| ✅ 2026-11-11 | AI가 읽기 좋은 가게 웹사이트 — 스키마·FAQ·llms.txt 실전 설정 | ai-friendly-website-setup |
+| ✅ 2026-11-09 | AI는 어디서 가게 정보를 가져올까 — 구글·옐프·지도·업소록 출처 정리 | where-ai-gets-business-info |
 | ✅ 2026-11-06 | 챗GPT에 우리 가게가 나오는지 직접 확인하는 법 — 질문 10개 테스트 | chatgpt-local-business-test |
 | ✅ 2026-11-04 | 챗GPT·제미나이가 우리 가게를 추천하게 하는 정보 정리법 — 가게 정보 시트 만들기 | ai-business-fact-sheet |
 | ✅ 2026-11-02 | 모바일에서 느린 가게 사이트, 고객이 떠나기 전에 고치는 법 | slow-mobile-website-fix |
@@ -83,14 +100,11 @@
 
 | 상태 | 제목 | 카테고리 | related |
 |---|---|---|---|
-| ⬜ | AI는 어디서 가게 정보를 가져올까 — 구글·옐프·지도·업소록 출처 정리 | AI 검색 | seo-aio |
-| ⬜ | AI가 읽기 좋은 가게 웹사이트 — 스키마·FAQ·llms.txt 실전 설정 | AI 검색 | seo-aio |
-| ⬜ | 구글 AI 모드에서 로컬 가게가 추천되는 조건 | AI 검색 | seo-aio |
-| ⬜ | AI 검색 시대에도 리뷰가 중요한 이유 — AI가 인용하는 리뷰의 특징 | AI 검색 | seo-aio |
-| ⬜ | 한국어로 물어도 우리 가게가 나올까 — 한인 가게의 AI 검색 이중 언어 전략 | AI 검색 | seo-aio |
-| ⬜ | 사진 속 글자는 AI가 못 읽는다? — 메뉴판·영업시간 이미지 대신 텍스트로 올리는 법 | AI 검색 | seo-aio |
-| ⬜ | 구글 프로필 소개글(설명) 750자 쓰는 법 — 검색과 AI 모두에 읽히는 문장 | 구글 노출 | google-profile-optimization |
-| ⬜ | 단골 리뷰가 줄었을 때 — 자연스럽게 리뷰 요청 흐름 만드는 법 | 리뷰·평판 | review-reply |
-| ⬜ | 한인 가게 인스타그램 프로필 정리법 — 소개글·링크·하이라이트 설정 | 콘텐츠·SNS | seo-blog-pack |
+| ⬜ | 구글 프로필이 정지·제한됐을 때 — 원인별 복구 신청 순서 | 구글 노출 | google-profile-optimization |
+| ⬜ | 퍼플렉시티·코파일럿이 가게를 추천하는 방식 — 챗GPT와 다른 점 | AI 검색 | seo-aio |
+| ⬜ | 메타 광고 처음 켜는 법 — '게시물 홍보' 버튼 대신 광고 관리자로 시작해야 하는 이유 | 광고 | ads-setup |
+| ⬜ | 리뷰 답글, 한국어로 달까 영어로 달까 — 손님 언어별 답글 원칙과 예문 | 리뷰·평판 | review-reply |
+| ⬜ | 가게 웹사이트 접근성(ADA) 소송 — 한인 가게가 미리 확인할 기본 항목 | 웹사이트 | website |
+| ⬜ | AI 검색이 보는 '가게 소개 페이지' — 사장님 이력·가게 이야기를 쓰는 법 | AI 검색 | seo-aio |
 
 대기열이 3개 이하로 줄면 루틴이 기존 글과 겹치지 않는 새 주제 6개를 이 표에 추가한다.
