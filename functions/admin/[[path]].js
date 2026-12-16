@@ -30,6 +30,7 @@ import { wakeRoutine, retryPendingWake, runnerStatus } from '../api/_runner.js';
 import { isClaimed, ensureSchema, JOB_STATUSES, addEvent, seedTasks, createJobForOrder, attachIntake, loadCatalog, jobProgress, nextAction, recentDots, jobPhase, currentPhaseTasks, aiReady, ensurePortalToken, portalPath, sweepAutoApprovals, rolloverRecurring, parseOptions, approveDeliverable, deepPatch, specDiff, patchSiteSpec, siteStats } from '../api/_orders.js';
 import { PLAYBOOK, COMMON_ONBOARDING, WHO, PHASES, tasksFor, summarize, DELIVER_KEYS, APPROVAL_KEYS, outputKind, OUTPUT_LABEL, customerTitle } from '../api/_playbook.js';
 import { appHtml, loginHtml } from './_ui.js';
+import { saveSet, runBatch, aivisSummary, aivisReportParts, saveBaseline, getBaselines, availableEngines } from '../api/_aivis.js';
 
 export const TASK_STATUSES = [['todo', '대기'], ['doing', '진행'], ['review', '검증 대기'], ['done', '완료'], ['blocked', '막힘'], ['skipped', '해당 없음']];
 const NOINDEX = { 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-store' };
@@ -428,6 +429,40 @@ async function api(env, method, seg, body, url) {
     if (opts.length && body.choice != null && !opts.some((o) => o.key === String(body.choice))) throw bad('없는 선택지입니다: ' + String(body.choice).slice(0, 20) + ' (가능: ' + opts.map((o) => o.key).join(', ') + ')');
     const picked = await approveDeliverable(db, d, { source: 'david', note: 'David 가 고객 대신 승인' + (body.choice ? ' — 선택 ' + String(body.choice).slice(0, 20) : ''), choice: body.choice });
     return { ok: true, choice: picked ? picked.key : null, __wake: `David 대신 선택 — ${d.title.slice(0, 60)}` };
+  }
+  if (res === 'jobs' && id && sub === 'ai-visibility') {
+    // AI 추천율 추적(2026-12-04) — 고정 질문 세트를 매달 같은 엔진에 묻는다. 루틴(aivis.js)이 set → run(여러 번 나눠서) → show
+    const j = await db.prepare(`SELECT id, business FROM jobs WHERE id = ?`).bind(Number(id)).first();
+    if (!j) return undefined;
+    if (method === 'POST') {
+      try {
+        if (body.action === 'set') {
+          const r = await saveSet(db, j.id, { ...body, names: body.names || [j.business] });
+          if (r.saved) await addEvent(db, j.id, 'system', null, null, `🤖 AI 추천율 질문 세트 고정 — ${r.count}개 (v${r.version})`);
+          return r;
+        }
+        if (body.action === 'run') {
+          const r = await runBatch(db, env, j.id, body);
+          if (r.complete && r.asked) await addEvent(db, j.id, 'system', null, null, `🤖 AI 추천율 ${r.period} · ${r.engine}: ${r.rate}% (${r.hits}/${r.total})${r.baseline ? ' — 기준선으로 저장' : ''}`);
+          return r;
+        }
+      } catch (e) { throw bad(String(e.message || e)); }
+      throw bad('action 은 set 또는 run');
+    }
+    const s = await aivisSummary(db, j.id);
+    return { ...s, engines: availableEngines(env), report: aivisReportParts(s) };
+  }
+  if (res === 'jobs' && id && sub === 'baseline') {
+    // 기준선 — 작업 × 종류마다 처음 값만(ai 는 첫 측정이 자동 저장, grid·gsc·places 는 루틴이 올린다). 리포트의 "시작" 값은 여기서 읽는다
+    const j = await db.prepare(`SELECT id FROM jobs WHERE id = ?`).bind(Number(id)).first();
+    if (!j) return undefined;
+    if (method === 'POST') {
+      if (!body.data || typeof body.data !== 'object') throw bad('data(객체)가 필요합니다');
+      let r; try { r = await saveBaseline(db, j.id, body.kind, body.data, !!body.force); } catch (e) { throw bad(String(e.message || e)); }
+      if (r.saved) await addEvent(db, j.id, 'system', null, null, `📍 기준선 저장 — ${r.kind}`);
+      return r;
+    }
+    return { baselines: await getBaselines(db, j.id) };
   }
   if (res === 'jobs' && id && sub === 'report-data') {
     // 월간 리포트 데이터 저장·목록 — 루틴(runner.js report-data)이 mr-4 리포트를 만들 때 같은 report.json 을 올린다. 고객 페이지가 실시간 리포트로 보여 준다
