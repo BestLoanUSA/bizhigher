@@ -496,6 +496,13 @@ clusters:
     support: [/blog/ai-search-hub/]
     related: /service/seo-aio/
 
+  - id: post-ai-search-traffic-tracking
+    keywords: [AI 유입 확인, AI 검색 유입 측정, GA4 AI 트래픽, GA4 AI 어시스턴트 채널, 챗GPT 유입 확인, 서치 콘솔 생성형 AI 보고서]
+    intent: informational
+    owner: /blog/ai-search-traffic-tracking/
+    support: [/blog/ai-search-hub/]
+    related: /service/seo-aio/
+
   - id: post-review-request-flow
     keywords: [구글 리뷰 줄었을 때, 리뷰 요청 흐름, 단골 리뷰 요청, 리뷰 요청 문자, 구글 리뷰 속도]
     intent: informational
