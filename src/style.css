@@ -3473,3 +3473,11 @@ img { max-width: 100%; display: block; }
 .hp-proof-in:hover .hp-proof-go { transform: translateX(6px); }
 .hp-proof-svg { width: 100%; height: 220px; }
 @media (max-width: 767px) { .hp-proof-in { grid-template-columns: 1fr; gap: 10px; padding-top: 56px; padding-bottom: 48px; } .hp-proof-svg { height: 130px; } }
+
+/* 서비스 페이지 — 관련 가이드 카드 3장 아래 나머지 글 제목 목록 (SEO I-04) */
+.guide-more-h { font-size: 16px; font-weight: 800; color: var(--ink-900); margin: 28px 0 8px; }
+.guide-more { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 24px; }
+@media (min-width: 768px) { .guide-more { grid-template-columns: 1fr 1fr; } }
+.guide-more li { border-bottom: 1px solid var(--line); }
+.guide-more a { display: block; padding: 12px 0; font-size: 15px; line-height: 1.5; color: var(--ink-600); overflow-wrap: anywhere; }
+.guide-more a:hover { color: var(--blue-600); }
