@@ -58,6 +58,7 @@
 - 한/영 가게 소개문 생성기 (무료, 이메일만 입력): https://bizhigher.com/tools/bilingual-intro/ — 한국어로 쓴 가게 소개를 구글 프로필 규격(750자)에 맞는 자연스러운 영어·한국어 소개로 다듬습니다.
 
 ## 블로그 (한인 비즈니스 마케팅 가이드)
+- 구글 프로필이 정지·제한됐을 때 — 원인별 복구 신청 순서: https://bizhigher.com/blog/google-business-profile-suspended/
 - AI 검색으로 온 손님, 어떻게 알아볼까 — GA4와 전화 문의로 AI 유입 확인하는 법: https://bizhigher.com/blog/ai-search-traffic-tracking/
 - AI가 손님 대신 예약·주문하는 시대 — 가게가 미리 정리할 예약·주문·전화 정보: https://bizhigher.com/blog/ai-agent-booking-ordering/
 - 가게 웹사이트 도메인·호스팅, 누구 명의인지 확인하세요 — 대행사 해지 때 생기는 일: https://bizhigher.com/blog/website-domain-hosting-ownership/

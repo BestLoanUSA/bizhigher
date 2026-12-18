@@ -391,6 +391,13 @@ clusters:
     support: [/blog/google-business-profile-hub/]
     related: /service/google-profile-optimization/
 
+  - id: post-google-business-profile-suspended
+    keywords: [구글 프로필 정지 복구, 구글 비즈니스 프로필 정지 해제, 구글 프로필 이의제기, 구글 프로필 제한, Google Business Profile suspended, reinstatement]
+    intent: informational
+    owner: /blog/google-business-profile-suspended/
+    support: [/blog/google-business-profile-hub/, /blog/not-showing-on-google/]
+    related: /service/google-profile-optimization/
+
   - id: post-google-business-profile-posts
     keywords: [구글 비즈니스 프로필 게시물, GBP posts, 구글 프로필 홍보, 구글 지도 게시물]
     intent: informational
