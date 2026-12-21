@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>퍼플렉시티·코파일럿이 가게를 추천하는 방식 — 챗GPT와 다른 점 | BizHigher 블로그</title>
+<meta name="description" content="퍼플렉시티와 마이크로소프트 코파일럿이 가게 정보를 어디서 가져와 추천하는지 확인된 것과 추정을 나누고, 챗GPT와 다른 점과 사장님이 서비스별로 점검할 순서를 정리합니다.">
+
+<link rel="canonical" href="https://bizhigher.com/blog/perplexity-copilot-local-recommendations/">
+<meta property="og:title" content="퍼플렉시티·코파일럿이 가게를 추천하는 방식 — 챗GPT와 다른 점 | BizHigher 블로그">
+<meta property="og:description" content="퍼플렉시티와 마이크로소프트 코파일럿이 가게 정보를 어디서 가져와 추천하는지 확인된 것과 추정을 나누고, 챗GPT와 다른 점과 사장님이 서비스별로 점검할 순서를 정리합니다.">
+<meta property="og:url" content="https://bizhigher.com/blog/perplexity-copilot-local-recommendations/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BizHigher">
+<meta property="og:image" content="https://bizhigher.com/og/perplexity-copilot-local-recommendations.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bizhigher.com/og/perplexity-copilot-local-recommendations.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/style.css?v=54ec3320">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"퍼플렉시티·코파일럿이 가게를 추천하는 방식 — 챗GPT와 다른 점","description":"퍼플렉시티와 마이크로소프트 코파일럿이 가게 정보를 어디서 가져와 추천하는지 확인된 것과 추정을 나누고, 챗GPT와 다른 점과 사장님이 서비스별로 점검할 순서를 정리합니다.","image":[{"@type":"ImageObject","url":"https://bizhigher.com/blog-img/perplexity-copilot-local-recommendations-cover.jpg","width":800,"height":600,"caption":"아침 햇살이 드는 카페 창가 나무 카운터 위의 화면 꺼진 노트북, 휴대폰, 흰 찻잔과 작은 화분"},"https://bizhigher.com/og/perplexity-copilot-local-recommendations.png"],"datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"ko","author":{"@type":"Organization","@id":"https://bizhigher.com/#organization","name":"BizHigher","url":"https://bizhigher.com/","logo":{"@type":"ImageObject","url":"https://bizhigher.com/apple-touch-icon.png","width":180,"height":180}},"publisher":{"@type":"Organization","@id":"https://bizhigher.com/#organization","name":"BizHigher","url":"https://bizhigher.com/","logo":{"@type":"ImageObject","url":"https://bizhigher.com/apple-touch-icon.png","width":180,"height":180}},"articleSection":"AI 검색","abstract":"퍼플렉시티와 코파일럿은 가게를 묻는 질문에 웹을 검색하고 답에 출처 링크를 붙여 추천합니다. 코파일럿은 빙 검색을, 퍼플렉시티는 자체 크롤러와 옐프 등 외부 데이터를 쓰는 것으로 보고됩니다. 먼저 두 서비스에 손님 질문을 넣고 답에 달린 출처 링크부터 확인하세요.","isPartOf":{"@type":"Blog","@id":"https://bizhigher.com/blog/#blog"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://bizhigher.com/blog/perplexity-copilot-local-recommendations/"},"keywords":"퍼플렉시티 가게 추천, 코파일럿 가게 추천, Perplexity 로컬 검색, Copilot 로컬 검색, PerplexityBot, 빙 웹마스터 도구 AI 성과, AI 검색 출처 링크, 챗GPT와 퍼플렉시티 차이"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://bizhigher.com/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://bizhigher.com/blog/"},{"@type":"ListItem","position":3,"name":"AI 검색","item":"https://bizhigher.com/blog/ai-search-hub/"},{"@type":"ListItem","position":4,"name":"퍼플렉시티·코파일럿이 가게를 추천하는 방식 — 챗GPT와 다른 점","item":"https://bizhigher.com/blog/perplexity-copilot-local-recommendations/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"퍼플렉시티는 구글 비즈니스 프로필 정보를 쓰나요?","acceptedAnswer":{"@type":"Answer","text":"퍼플렉시티가 구글 프로필을 직접 가져온다는 공식 설명은 없습니다. 공개된 자료로는 자체 크롤러로 만든 검색 색인과 옐프 등 외부 데이터를 쓰는 것으로 보고됩니다. 그래서 구글 프로필과 같은 내용을 웹사이트·옐프에도 똑같이 맞춰 두는 것이 안전합니다."}},{"@type":"Question","name":"코파일럿에 우리 가게가 나오게 하려면 무엇부터 해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"빙 플레이스에 가게를 등록·정리하고, 웹사이트를 빙 웹마스터 도구에 등록하는 것이 출발점입니다. 마이크로소프트는 코파일럿이 웹 정보에 빙 검색을 쓴다고 안내하고, 위치 기반 AI 답을 위해 빙 플레이스 정보를 최신으로 유지하라고 권합니다. 등록이 추천을 보장하지는 않습니다."}},{"@type":"Question","name":"빙 웹마스터 도구의 AI 성과 보고서로 무엇을 알 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"코파일럿과 빙 AI 요약 등의 답에서 우리 사이트가 출처로 인용된 횟수, 인용된 페이지, AI가 쓴 검색어 일부를 볼 수 있습니다. 2026년 2월 공개 미리보기로 발표됐고, 마이크로소프트는 이 숫자가 답 안의 위치나 비중을 뜻하지 않는다고 밝혔습니다."}},{"@type":"Question","name":"AI 크롤러를 막으면 우리 웹사이트 내용이 학습에 쓰이지 않나요?","acceptedAnswer":{"@type":"Answer","text":"서비스마다 다릅니다. 퍼플렉시티는 PerplexityBot이 AI 기초 모델 학습용 수집에 쓰이지 않는다고 밝히고, 검색 결과에 나오려면 PerplexityBot을 허용하라고 권합니다. 다만 검색용 크롤러까지 막으면 AI 답의 출처에서도 빠지므로, 막기 전에 서비스별 문서를 확인하세요."}},{"@type":"Question","name":"퍼플렉시티 답에 틀린 영업시간이 나오면 어디를 고치나요?","acceptedAnswer":{"@type":"Answer","text":"답에 붙은 번호 출처 링크를 눌러 그 정보가 어느 페이지에서 왔는지 먼저 확인하세요. 옐프면 옐프를, 업소록이면 그 업소록을, 옛 웹페이지면 그 페이지를 고칩니다. 고친 뒤 바로 바뀌지 않을 수 있으니 몇 주 뒤 같은 질문으로 다시 확인합니다."}}]}]</script>
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "yiy7q338pe");
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6D7XST08PS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6D7XST08PS');
+
+  /* 리드 이벤트(generate_lead) — seo-data가 GA4에서 "어느 페이지가 문의를 만드는지" 센다.
+     lead_source: free_audit(무료 진단 제출) · free_tool(무료 도구 사용, 이메일 입력 — 세션당 도구마다 1번) · email_consult(상담·신청 메일 링크).
+     결제 링크 클릭은 리드가 아니라 begin_checkout. cb가 있으면 전송 뒤(최대 0.8초) 부른다(페이지 이동 전에 보내기 위해) */
+  /* 유입 출처 — 리드가 어떤 검색·AI·추천에서 왔는지(SEO 루프 M-01). 세션 첫 페이지에서 한 번 정하고 sessionStorage 에 둔다.
+     utm 이 있으면 "utm:source/medium/campaign", 아니면 "ref:호스트", 둘 다 없으면 "direct". 개인정보 없음(호스트·utm 값만, 160자). */
+  window.bhRef = function () {
+    try {
+      var k = 'bh_ref', v = sessionStorage.getItem(k);
+      if (v) return v;
+      var q = new URLSearchParams(location.search), us = q.get('utm_source');
+      if (us) v = 'utm:' + [us, q.get('utm_medium') || '', q.get('utm_campaign') || ''].join('/');
+      else { var h = ''; try { h = document.referrer ? new URL(document.referrer).hostname.replace(/^www./, '') : ''; } catch (e) {} v = h && h !== location.hostname ? 'ref:' + h : 'direct'; }
+      v = v.slice(0, 160); sessionStorage.setItem(k, v); return v;
+    } catch (e) { return ''; }
+  };
+  window.bhRef();
+  window.mkLead = function (src, extra, cb) {
+    var done = false, fin = function () { if (!done) { done = true; if (cb) cb(); } };
+    try { gtag('event', 'generate_lead', Object.assign({ lead_source: src, page_path: location.pathname }, extra || {}, cb ? { event_callback: fin } : {})); } catch (e) {}
+    if (cb) setTimeout(fin, 800);
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('mailto:') === 0) window.mkLead('email_consult', { link_text: (a.textContent || '').trim().slice(0, 60) });
+    else if (h.indexOf('https://buy.stripe.com/') === 0) { try { gtag('event', 'begin_checkout', { link_text: (a.textContent || '').trim().slice(0, 60), page_path: location.pathname }); } catch (e2) {} }
+  }, true);
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0A4DF5"/><path d="M15 44 h9 v-9 h9 v-9 h6.5" stroke="#fff" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M38.5 15.5 h10 v10" stroke="#fff" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Biz<span class="logo-accent">Higher</span></span></a>
+    <div class="nav-links">
+      <a class="nav-link" href="/services/">서비스</a>
+      <a class="nav-link" href="/pricing/">가격</a>
+      <a class="nav-link active" href="/blog/">블로그</a>
+      <a class="nav-link" href="/data/">데이터</a>
+      <a class="nav-link" href="/tools/">무료 도구</a>
+      <a class="nav-link" href="/free-audit/">무료 진단</a>
+    </div>
+    <div class="nav-cta"><a class="nav-login" href="/login/">로그인</a><a class="btn btn-primary btn-small" href="/free-audit/">무료 진단 받기</a></div>
+    <button class="nav-toggle" aria-label="메뉴 열기" onclick="document.getElementById('mm').classList.toggle('open');this.closest('.nav').classList.toggle('menu-open')">☰</button>
+  </div>
+  <div class="mobile-menu" id="mm">
+    <a href="/services/">서비스</a>
+    <a href="/pricing/">가격</a>
+    <a href="/blog/">블로그</a>
+    <a href="/data/">데이터</a>
+    <a href="/tools/">무료 도구</a>
+    <a href="/free-audit/">무료 진단</a>
+    <a href="/about/">회사 소개</a>
+    <a href="/login/">비즈니스 로그인</a>
+    <a class="btn btn-primary btn-block" href="/free-audit/" style="border-bottom:none;color:#fff;">무료 진단 받기</a>
+  </div>
+</nav>
+<header class="page-head post-head">
+  <div class="post-hero has-cover">
+    <div class="ph-text">
+    <nav class="back-link crumbs" aria-label="현재 위치"><a href="/">홈</a><span class="crumbs-sep" aria-hidden="true">›</span><a href="/blog/">블로그</a><span class="crumbs-sep" aria-hidden="true">›</span><a href="/blog/ai-search-hub/">AI 검색</a><span class="crumbs-sep" aria-hidden="true">›</span><span aria-current="page">퍼플렉시티·코파일럿이 가게를 추천하는 방식 — 챗GPT와 다른 점</span></nav>
+    <span class="badge" style="background:#EFE8FD;color:#6D28D9">AI 검색</span>
+    <h1 class="page-title ph-title">퍼플렉시티·코파일럿이 가게를 추천하는 방식 — 챗GPT와 다른 점</h1>
+    <p class="page-sub">2026-12-21 · 14분 읽기 · BizHigher</p>
+    <a href="/blog/ai-search-hub/" class="hub-callout">🧭 이 글은 <b>AI 검색 시대 가게 노출 완전 가이드 — ChatGPT·구글 AI 요약에 읽히는 가게 만들기</b> 가이드의 일부입니다 →</a>
+    </div>
+    <figure class="ph-cover"><img src="/blog-img/perplexity-copilot-local-recommendations-cover.jpg" width="800" height="600" alt="아침 햇살이 드는 카페 창가 나무 카운터 위의 화면 꺼진 노트북, 휴대폰, 흰 찻잔과 작은 화분" fetchpriority="high" decoding="async"></figure>
+  </div>
+</header>
+<section class="detail-body" style="padding-top:4px;">
+  <figure class="post-banner post-banner-wide" style="--c:#6D28D9;--t:#EFE8FD"><picture><source media="(max-width: 640px)" srcset="/blog-img/perplexity-copilot-local-recommendations-overview-m.jpg" width="1080" height="1350"><img src="/blog-img/perplexity-copilot-local-recommendations-overview.jpg" width="1200" height="675" alt="퍼플렉시티·코파일럿이 가게를 추천하는 방식 — 챗GPT와 다른 점 한눈에 보기 — 퍼플렉시티와 코파일럿은 가게를 묻는 질문에 웹을 검색하고 답에 출처 링크를 붙여 추천합니다." decoding="async"></picture></figure>
+  <div class="container post-layout">
+    <aside class="toc toc-side" id="toc"><b>목차</b><ol><li><a href="#h1" data-h="h1">먼저 결론: 세 서비스는 정보를 가져오는 통로가 다릅니다</a></li><li><a href="#h2" data-h="h2">퍼플렉시티는 어떻게 가게를 고를까 — 확인된 것과 추정</a></li><li><a href="#h3" data-h="h3">코파일럿은 어떻게 가게를 고를까 — 빙이 출발점입니다</a></li><li><a href="#h4" data-h="h4">챗GPT와 다른 점 3가지</a></li><li><a href="#h5" data-h="h5">서비스별 점검 순서 — 6단계</a></li><li><a href="#h6" data-h="h6">업종별 예시 질문과 확인 포인트</a></li><li><a href="#h7" data-h="h7">흔한 실수와 주의사항</a></li><li><a href="#h8" data-h="h8">퍼플렉시티·코파일럿 점검표</a></li><li><a href="#h9" data-h="h9">자주 묻는 질문</a></li></ol></aside>
+    <div class="post-main">
+    <div class="post-summary"><b>핵심 요약</b><ul><li>퍼플렉시티와 코파일럿은 가게를 묻는 질문에 웹을 검색하고 답에 출처 링크를 붙여 추천합니다.</li><li>코파일럿은 빙 검색을, 퍼플렉시티는 자체 크롤러와 옐프 등 외부 데이터를 쓰는 것으로 보고됩니다.</li><li>먼저 두 서비스에 손님 질문을 넣고 답에 달린 출처 링크부터 확인하세요.</li></ul></div>
+    <article class="post-body"><p><b>퍼플렉시티(Perplexity)와 마이크로소프트 코파일럿(Copilot)은 가게를 묻는 손님 질문에 웹을 검색해 답을 만들고, 답 안에 출처 링크를 붙여 가게를 추천합니다.</b> 그래서 "어디서 우리 가게 정보를 읽었는지"를 사장님이 답 화면에서 직접 확인할 수 있다는 점이 큰 차이입니다. 챗GPT도 검색을 쓰지만, 정보를 가져오는 통로와 사장님이 쓸 수 있는 확인 도구가 서비스마다 다릅니다.</p>
+<p>이 글은 두 서비스가 가게를 고르는 방식을 <b>공식 문서로 확인된 것</b>과 <b>업계의 관찰·추정</b>으로 나눠 설명합니다. 그리고 챗GPT와 무엇이 다른지, 한인 가게가 서비스별로 무엇을 먼저 점검하면 되는지 순서와 점검표로 정리했습니다. 미리 말씀드리면, 두 서비스 모두 <b>추천을 신청하거나 돈을 내고 보장받는 방법은 공개돼 있지 않습니다.</b> 할 수 있는 일은 AI가 읽는 출처를 정확하게 만들고, 읽을 수 있게 열어 두는 것입니다.</p>
+<h2 id="h1">먼저 결론: 세 서비스는 정보를 가져오는 통로가 다릅니다</h2>
+<p>손님 입장에서는 셋 다 "질문하면 가게를 추천해 주는 AI"입니다. 하지만 사장님 입장에서는 <b>어느 출처를 고쳐야 답이 바뀌는지</b>가 다릅니다. 아래 표는 공개된 자료를 기준으로 정리한 것이고, 각 회사가 출처 목록과 비중을 모두 공개하지는 않는다는 점을 전제로 보세요.</p>
+<div class="tbl-wrap"><table><thead><tr><th>구분</th><th>퍼플렉시티</th><th>코파일럿</th><th>챗GPT(검색 사용 시)</th></tr></thead><tbody><tr><td>웹 정보를 가져오는 곳</td><td>자체 크롤러(PerplexityBot)로 만든 검색 색인</td><td>빙(Bing) 검색 색인</td><td>자체 크롤러(OAI-SearchBot)와 외부 검색 제공업체</td></tr><tr><td>가게 정보에 쓰이는 데이터</td><td>옐프 라이선스 데이터 사용이 보도됨, 질문자 위치 반영</td><td>빙 플레이스·빙 지도, 답에 지도·로컬 목록이 뜨기도 함</td><td>외부 업체와 위치를 공유해 근처 목록을 만들 수 있음</td></tr><tr><td>답에 출처 표시</td><td>번호 붙은 출처 링크가 기본</td><td>문장 옆 출처 링크</td><td>출처 링크가 붙지만 질문에 따라 다름</td></tr><tr><td>사장님이 쓸 수 있는 확인 도구</td><td>공식 도구 없음, 직접 질문해 확인</td><td>빙 웹마스터 도구 'AI 성과' 보고서(미리보기)</td><td>공식 도구 없음, 직접 질문해 확인</td></tr><tr><td>먼저 고칠 곳</td><td>웹사이트 접근 허용 · 옐프 정보</td><td>빙 플레이스 · 웹사이트 빙 색인</td><td>웹사이트 접근 허용 · 구글 프로필과 일치</td></tr></tbody></table></div>
+<figure><img src="/blog-img/perplexity-copilot-local-recommendations-sources-threecards.png" alt="챗GPT·퍼플렉시티·코파일럿이 가게 정보를 가져오는 통로를 세 갈래로 비교한 그림" loading="lazy"><figcaption>챗GPT·퍼플렉시티·코파일럿이 가게 정보를 가져오는 통로를 세 갈래로 비교한 그림</figcaption></figure>
+<p>이 표에서 기억할 것은 하나입니다. <b>구글 프로필만 잘 관리하면 구글 쪽 답은 좋아질 수 있지만, 퍼플렉시티와 코파일럿은 구글 프로필을 직접 읽는다는 공식 설명이 없습니다.</b> 두 서비스에 정확한 정보가 닿게 하려면 웹사이트, 빙, 옐프 같은 다른 통로도 같은 내용으로 맞춰 두어야 합니다. AI가 읽는 출처 전반은 → <a href="/blog/where-ai-gets-business-info/">AI는 어디서 가게 정보를 가져올까 — 구글·옐프·지도·업소록 출처 정리</a></p>
+<h2 id="h2">퍼플렉시티는 어떻게 가게를 고를까 — 확인된 것과 추정</h2>
+<p>퍼플렉시티는 "검색 결과를 요약해 주는 AI"에 가까운 서비스입니다. 질문을 받으면 웹을 찾아보고, 찾은 페이지들을 근거로 답을 쓴 뒤 각 문장에 번호 출처를 붙입니다. 가게를 묻는 질문에서는 가게 이름·별점·사진이 카드처럼 나오기도 합니다.</p>
+<p><b>확인된 것</b></p>
+<ul><li><b>자체 크롤러가 있습니다.</b> 퍼플렉시티는 공식 문서에서 검색 색인을 만드는 크롤러 이름을 <b>PerplexityBot</b>으로 밝히고, 검색 결과에 사이트가 나오려면 robots.txt에서 PerplexityBot을 허용하라고 권합니다. 또 회사가 공개한 IP 범위의 요청도 막지 말라고 권합니다. 방화벽이나 CDN(콘텐츠 전송 서비스) 설정이 robots.txt와 별개로 크롤러를 막을 수 있다는 점도 같은 문서에서 언급합니다.</li><li><b>사용자가 요청한 접속은 따로 있습니다.</b> 손님이 특정 페이지를 열어 달라고 할 때 쓰는 <b>Perplexity-User</b>는 사람이 요청한 접속이라 robots.txt를 일반 크롤러처럼 따르지 않는다고 문서에 적혀 있습니다.</li><li><b>여행 정보는 트립어드바이저와 제휴했습니다.</b> 2025년 1월 퍼플렉시티와 트립어드바이저는 호텔 검색에 트립어드바이저 정보를 보여주는 제휴를 발표했고, 식당·체험으로 넓힐 계획이라고 밝혔습니다.</li></ul>
+<p><b>업계에서 보고된 것(공식 설명이 부족한 부분)</b></p>
+<ul><li><b>옐프 데이터를 씁니다.</b> 2024년 3월 여러 기술 매체가 퍼플렉시티가 옐프 데이터(별점·소개·사진)를 라이선스로 받아 답에 보여준다고 보도했고, 이후 로컬 SEO 업체들의 분석에서도 여러 업종 답에 옐프가 출처로 자주 보였다고 합니다. 다만 옐프 정보를 다른 웹 결과와 어떻게 섞는지는 공개되지 않았습니다.</li><li><b>업종에 따라 다른 디렉토리가 나옵니다.</b> 집수리 같은 서비스 업종 질문에는 홈 서비스 디렉토리가 출처로 섞인다는 관찰이 있습니다.</li><li><b>질문자 위치가 반영됩니다.</b> "근처"가 들어간 질문은 손님의 위치에 따라 결과가 달라질 수 있습니다. 그래서 사장님 가게 안에서 검색한 결과와 손님이 집에서 본 결과는 다를 수 있습니다.</li></ul>
+<p>정리하면, 퍼플렉시티에서 우리 가게가 정확하게 나오려면 <b>① 웹사이트가 PerplexityBot에게 열려 있고 ② 옐프 정보가 최신이며 ③ 웹에 공개된 다른 출처와 내용이 일치</b>해야 합니다. 옐프를 관리하지 않던 가게라면 이번 기회에 기본만이라도 정리해 두는 편이 좋습니다. → <a href="/blog/yelp-management-guide/">옐프(Yelp), 아직도 중요할까? 한인 가게를 위한 옐프 관리 최소한의 정석</a></p>
+<h2 id="h3">코파일럿은 어떻게 가게를 고를까 — 빙이 출발점입니다</h2>
+<p>코파일럿은 마이크로소프트의 AI 도우미로, 윈도우·엣지 브라우저·빙 검색·모바일 앱에 들어 있습니다. 컴퓨터를 켤 때 바로 보이는 위치에 있다 보니, 사장님이 생각하는 것보다 쓰는 손님이 있을 수 있습니다.</p>
+<p><b>확인된 것</b></p>
+<ul><li><b>웹 정보는 빙에서 옵니다.</b> 마이크로소프트는 코파일럿이 최신 정보가 필요한 질문에 빙 검색을 쓴다고 안내합니다. 즉 <b>빙에 색인되지 않은 웹페이지는 코파일럿 답의 근거가 되기 어렵습니다.</b></li><li><b>'AI 성과' 보고서가 생겼습니다.</b> 2026년 2월 빙 웹마스터 도구에 <b>AI Performance(공개 미리보기)</b> 보고서가 발표됐습니다. 코파일럿, 빙의 AI 요약, 일부 제휴 서비스의 답에서 우리 사이트가 출처로 몇 번 인용됐는지, 어떤 페이지가 인용됐는지, AI가 어떤 검색어로 우리 페이지를 찾았는지(표본)를 보여줍니다. 다만 마이크로소프트는 이 숫자가 <b>인용 횟수일 뿐 답 안에서의 위치나 비중은 나타내지 않는다</b>고 밝혔습니다.</li><li><b>가게 정보 관리를 직접 권합니다.</b> 같은 발표에서 마이크로소프트는 위치 기반 질문의 AI 답에 쓰일 수 있도록 주소·영업시간·연락처를 최신으로 유지하고, <b>빙 플레이스(Bing Places for Business)</b>에 등록해 정확하게 관리하라고 안내했습니다.</li><li><b>페이지가 바뀌면 알릴 수 있습니다.</b> 마이크로소프트는 IndexNow로 바뀐 페이지를 알리면 AI가 최신 내용을 참고하는 데 도움이 된다고 설명합니다.</li></ul>
+<p><b>업계에서 보고된 것</b></p>
+<ul><li>코파일럿 답에 지도와 로컬 가게 목록이 함께 뜨는 경우가 있습니다. 이 목록을 어떤 기준으로 고르는지는 공개되지 않았습니다.</li></ul>
+<p>코파일럿 쪽은 할 일이 분명한 편입니다. <b>빙 플레이스 정리 + 웹사이트를 빙 웹마스터 도구에 등록</b>, 이 두 가지가 출발점입니다. 빙 플레이스 등록 순서는 → <a href="/blog/bing-places-ai-search/">빙(Bing Places) 등록, AI 검색 시대에 다시 봐야 하는 이유 — 코파일럿·챗GPT와의 관계</a></p>
+<h2 id="h4">챗GPT와 다른 점 3가지</h2>
+<p>챗GPT 대비를 이미 하셨다면, 그 준비의 대부분은 그대로 쓰입니다. 정확한 가게 정보, 일관된 표기, 읽기 쉬운 웹사이트는 어느 AI에서나 기본입니다. 그 위에 달라지는 점은 세 가지입니다.</p>
+<p><b>1. 출처 링크가 잘 보입니다.</b> 퍼플렉시티는 답마다 번호 출처를 붙이는 것이 기본이고, 코파일럿도 출처를 다는 경우가 많습니다. 사장님에게는 좋은 점이 두 가지입니다. 틀린 정보가 나왔을 때 <b>어느 페이지에서 왔는지 바로 추적</b>할 수 있고, 우리 웹사이트가 출처로 잡히면 손님이 그 링크를 눌러 들어올 수 있습니다.</p>
+<p><b>2. 크롤러 이름이 다릅니다.</b> 챗GPT 검색은 OAI-SearchBot, 퍼플렉시티는 PerplexityBot, 코파일럿은 빙의 크롤러(Bingbot)가 웹사이트를 읽습니다. 웹사이트 robots.txt나 보안 설정에서 하나만 막혀 있어도 그 서비스에서만 우리 사이트가 빠집니다. 챗GPT 쪽 설정 확인법은 → <a href="/blog/ai-search-optimization-aio/">손님이 ChatGPT에게 맛집을 물어보는 시대 — AIO 입문</a></p>
+<p><b>3. 의존하는 등록처가 다릅니다.</b> 챗GPT는 외부 검색 제휴사를 쓰지만 이름을 공개하지 않습니다. 반면 코파일럿은 빙, 퍼플렉시티는 옐프·트립어드바이저처럼 <b>관계가 비교적 드러나 있는 등록처</b>가 있습니다. 그래서 두 서비스는 "어디를 고치면 되는지"가 챗GPT보다 오히려 분명합니다.</p>
+<h2 id="h5">서비스별 점검 순서 — 6단계</h2>
+<p>처음 한 번은 시간이 조금 걸리지만, 이후에는 같은 질문을 짧게 반복하면 됩니다. 화면 이름은 서비스 업데이트로 바뀔 수 있으니 흐름 위주로 보세요.</p>
+<ol><li><b>손님 질문 5개를 정합니다.</b> 예: "Koreatown 순두부 맛집", "Fullerton 한인 안경점 추천", "근처 한국어 하는 치과", "<a href="/blog/chatgpt-local-business-test/">가게 이름] 영업시간", "[가게 이름] 주차". 질문은 한국어와 영어를 섞어 둡니다. 질문 만드는 법은 → [챗GPT에 우리 가게가 나오는지 직접 확인하는 법 — 질문 10개 테스트</a></li><li><b>퍼플렉시티와 코파일럿에 같은 질문을 넣고 기록합니다.</b> 로그인하지 않은 상태로, 날짜와 함께 ① 우리 가게가 나왔는지 ② 정보가 맞는지 ③ 출처 링크가 어디였는지를 적습니다. 출처 칸이 이 점검의 핵심입니다.</li><li><b>틀린 정보의 출처부터 고칩니다.</b> 출처 링크가 옐프면 옐프를, 빙 지도면 빙 플레이스를, 옛 블로그 글이나 업소록이면 그곳을 고칩니다. 출처를 찾는 요령은 → <a href="/blog/ai-wrong-business-info-fix/">AI가 우리 가게 정보를 틀리게 말할 때 — 잘못된 출처 찾아 고치는 순서</a></li><li><b>웹사이트 문을 엽니다.</b> 웹사이트 주소 뒤에 <code>/robots.txt</code>를 붙여 열어 보고, <code>PerplexityBot</code>, <code>OAI-SearchBot</code>, <code>Bingbot</code> 이름 아래 <code>Disallow: /</code>가 있는지 확인합니다. 웹사이트를 Cloudflare 같은 보안·CDN 서비스로 운영한다면, 관리 화면에 AI 크롤러 차단 설정이 켜져 있지 않은지도 함께 봅니다. 직접 판단이 어렵다면 웹사이트 관리자에게 "세 크롤러가 막혀 있지 않은지" 그대로 물어보세요.</li><li><b>빙 웹마스터 도구에 사이트를 등록합니다.</b> 구글 서치 콘솔을 쓰고 있다면 가져오기로 빠르게 등록할 수 있습니다. 등록 후 사이트맵을 제출하고, 몇 주 뒤 AI 성과 보고서에서 인용된 페이지가 있는지 봅니다.</li><li><b>한 달 뒤 같은 질문으로 다시 확인합니다.</b> AI 답은 날마다 조금씩 달라지므로 한 번의 결과로 판단하지 말고, 같은 질문을 같은 방식으로 반복해 흐름을 봅니다.</li></ol>
+<h2 id="h6">업종별 예시 질문과 확인 포인트</h2>
+<p>같은 준비라도 업종마다 AI가 따지는 조건이 다릅니다. 아래 예시를 우리 가게 상황에 맞게 바꿔 쓰세요.</p>
+<div class="tbl-wrap"><table><thead><tr><th>업종</th><th>손님이 칠 법한 질문</th><th>답에서 확인할 것</th><th>틀렸을 때 먼저 볼 출처</th></tr></thead><tbody><tr><td>한식당</td><td>"best Korean BBQ near Buena Park open late"</td><td>영업 종료 시간, 예약 가능 여부</td><td>옐프 영업시간, 웹사이트 메뉴·시간 페이지</td></tr><tr><td>카페·베이커리</td><td>"Korean bakery Duluth GA with parking"</td><td>주차 정보, 대표 메뉴</td><td>웹사이트 소개글, 빙 플레이스 속성</td></tr><tr><td>네일·뷰티</td><td>"한국어 되는 네일샵 플러싱"</td><td>한국어 응대 표기, 예약 링크</td><td>웹사이트 한국어 페이지, 옐프 소개</td></tr><tr><td>안경점</td><td>"Korean optometrist accepts VSP near me"</td><td>받는 보험, 검안 예약</td><td>웹사이트 보험 안내 페이지</td></tr><tr><td>치과·한의원</td><td>"Korean speaking dentist Irvine"</td><td>진료 언어, 진료 과목</td><td>웹사이트 진료 안내, 빙 플레이스 카테고리</td></tr></tbody></table></div>
+<p>치과·한의원처럼 의료 업종은 AI 답에 나온 리뷰 요약이 특정 환자 사례처럼 보일 수 있습니다. 웹사이트나 소개글에 환자 정보를 적지 않는 원칙은 AI 대비에서도 똑같이 지키세요.</p>
+<h2 id="h7">흔한 실수와 주의사항</h2>
+<ul><li><b>"퍼플렉시티 등록 신청" 대행에 돈을 내는 것.</b> 퍼플렉시티와 코파일럿 모두 가게가 직접 신청해 추천받는 공개 절차는 없습니다. "반드시 추천되게 해 준다"는 제안을 받으면 그 근거부터 물어보세요.</li><li><b>AI 크롤러를 전부 막아 둔 것.</b> 서버 부담이나 무단 학습이 걱정돼 AI 크롤러를 한꺼번에 막는 경우가 있습니다. 그러면 검색용 크롤러까지 막혀 AI 답의 출처에서 빠질 수 있습니다. 퍼플렉시티는 PerplexityBot이 기초 모델 학습용 수집에 쓰이지 않는다고 밝히고 있으니, 막을지 말지는 서비스별로 따로 판단하세요.</li><li><b>옐프·빙을 방치한 것.</b> 구글 프로필은 최신인데 옐프에는 2년 전 영업시간이 남아 있다면, 퍼플렉시티 답에는 옐프 쪽 정보가 나올 수 있습니다.</li><li><b>한 번 검색해 보고 결론 내리는 것.</b> 같은 질문도 시간·위치·로그인 상태에 따라 답이 달라집니다. 최소 한 달 간격으로 같은 질문을 반복해 기록하세요.</li><li><b>솔직한 한계:</b> 두 서비스가 가게 순서를 정하는 기준은 공개돼 있지 않습니다. 이 글의 점검을 다 해도 경쟁 가게가 먼저 추천될 수 있습니다. 할 수 있는 일은 <b>틀린 정보로 손님을 잃지 않게 하는 것</b>과 <b>좋은 출처를 늘리는 것</b>까지입니다.</li></ul>
+<h2 id="h8">퍼플렉시티·코파일럿 점검표</h2>
+<ul><li>[ ] 퍼플렉시티와 코파일럿에 같은 손님 질문 5개(한국어·영어)를 넣고 날짜와 함께 기록했다</li><li>[ ] 답마다 출처 링크가 어느 사이트였는지 적었다</li><li>[ ] 틀린 정보가 나온 출처(옐프·빙·업소록·옛 글)를 찾아 수정을 시작했다</li><li>[ ] robots.txt에서 PerplexityBot·OAI-SearchBot·Bingbot이 막혀 있지 않은지 확인했다</li><li>[ ] 보안·CDN 서비스의 AI 크롤러 차단 설정을 확인했다</li><li>[ ] 빙 플레이스 정보가 구글 프로필과 같은지 확인했다</li><li>[ ] 옐프 상호·주소·전화·영업시간이 최신인지 확인했다</li><li>[ ] 빙 웹마스터 도구에 사이트를 등록하고 사이트맵을 제출했다</li><li>[ ] 한 달 뒤 같은 질문으로 다시 확인할 날짜를 달력에 적었다</li></ul>
+<p>AI에서 들어온 방문을 웹사이트 통계로 확인하는 법은 → <a href="/blog/ai-search-traffic-tracking/">AI 검색으로 온 손님, 어떻게 알아볼까 — GA4와 전화 문의로 AI 유입 확인하는 법</a></p>
+<h2 id="h9">자주 묻는 질문</h2>
+<h3>퍼플렉시티는 구글 비즈니스 프로필 정보를 쓰나요?</h3>
+<p>퍼플렉시티가 구글 프로필을 직접 가져온다는 공식 설명은 없습니다. 공개된 자료로는 자체 크롤러로 만든 검색 색인과 옐프 등 외부 데이터를 쓰는 것으로 보고됩니다. 그래서 구글 프로필과 같은 내용을 웹사이트·옐프에도 똑같이 맞춰 두는 것이 안전합니다.</p>
+<h3>코파일럿에 우리 가게가 나오게 하려면 무엇부터 해야 하나요?</h3>
+<p>빙 플레이스에 가게를 등록·정리하고, 웹사이트를 빙 웹마스터 도구에 등록하는 것이 출발점입니다. 마이크로소프트는 코파일럿이 웹 정보에 빙 검색을 쓴다고 안내하고, 위치 기반 AI 답을 위해 빙 플레이스 정보를 최신으로 유지하라고 권합니다. 등록이 추천을 보장하지는 않습니다.</p>
+<h3>빙 웹마스터 도구의 AI 성과 보고서로 무엇을 알 수 있나요?</h3>
+<p>코파일럿과 빙 AI 요약 등의 답에서 우리 사이트가 출처로 인용된 횟수, 인용된 페이지, AI가 쓴 검색어 일부를 볼 수 있습니다. 2026년 2월 공개 미리보기로 발표됐고, 마이크로소프트는 이 숫자가 답 안의 위치나 비중을 뜻하지 않는다고 밝혔습니다.</p>
+<h3>AI 크롤러를 막으면 우리 웹사이트 내용이 학습에 쓰이지 않나요?</h3>
+<p>서비스마다 다릅니다. 퍼플렉시티는 PerplexityBot이 AI 기초 모델 학습용 수집에 쓰이지 않는다고 밝히고, 검색 결과에 나오려면 PerplexityBot을 허용하라고 권합니다. 다만 검색용 크롤러까지 막으면 AI 답의 출처에서도 빠지므로, 막기 전에 서비스별 문서를 확인하세요.</p>
+<h3>퍼플렉시티 답에 틀린 영업시간이 나오면 어디를 고치나요?</h3>
+<p>답에 붙은 번호 출처 링크를 눌러 그 정보가 어느 페이지에서 왔는지 먼저 확인하세요. 옐프면 옐프를, 업소록이면 그 업소록을, 옛 웹페이지면 그 페이지를 고칩니다. 고친 뒤 바로 바뀌지 않을 수 있으니 몇 주 뒤 같은 질문으로 다시 확인합니다.</p></article>
+    <aside class="svc-banner" aria-label="관련 서비스">
+  <div class="sb-copy">
+    <span class="sb-eyebrow">이 글의 내용, 저희가 대신 해 드립니다</span>
+    <b class="sb-name">SEO/AIO 관리</b>
+    <p class="sb-desc">구글 검색과 AI 검색(ChatGPT 등) 모두에서 발견되게 만듭니다</p>
+    <ul class="sb-inc"><li>온보딩: 키워드 지도 — 페이지마다 주인 키워드 1개, 겹치는 페이지 정리(한 키워드 한 페이지)</li><li>온보딩: Search Console 분석 — 2페이지에 잠든 키워드 전수 발굴·교정</li><li>매달 검색 데이터로 기존 페이지 개선 — 노출은 있는데 순위·클릭이 아쉬운 페이지 3~5개의 제목·설명·FAQ·본문 보강</li></ul>
+  </div>
+  <div class="sb-side">
+    <span class="sb-price">$249/월</span>
+    <span class="sb-sub">구독 · 언제든 해지</span>
+    <a class="btn sb-btn" href="/service/seo-aio/">SEO/AIO 관리 자세히 보기 <i class="btn-arr" aria-hidden="true">→</i></a>
+    <a class="sb-link" href="/free-audit/">먼저 무료 AI 진단 받기</a>
+  </div>
+</aside>
+    <h2 class="h2-left" style="margin-top:48px;">이 글과 함께 쓰는 무료 도구</h2><div class="tool-grid-light tool-grid-post">
+<a href="/tools/ai-check/" class="prod-card tool-card" style="--tg:#0A4DF5">
+  <span class="tool-card-top"><span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M18.5 15.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z"/></svg></span><span class="tool-card-name">AI 추천 체크</span><span class="tool-free">Free</span></span>
+  <div class="tool-card-row">
+    <div class="tool-card-main">
+      <div class="tool-mstat"><b>2</b><span>/5</span></div>
+      <p class="tool-mstat-sub">AI 검색 노출 질문 (예시)</p>
+    </div>
+    <div class="tool-mviz tmv-dots"><span class="tmv-dot is-on"></span><span class="tmv-dot is-on"></span><span class="tmv-dot"></span><span class="tmv-dot"></span><span class="tmv-dot"></span></div>
+  </div>
+  <span class="card-cta">무료로 쓰기 →</span>
+</a>
+<a href="/tools/schema-generator/" class="prod-card tool-card" style="--tg:#0A4DF5">
+  <span class="tool-card-top"><span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13.5 4l-3 16"/></svg></span><span class="tool-card-name">LocalBusiness 스키마 생성기</span><span class="tool-free">Free</span></span>
+  <div class="tool-card-row">
+    <div class="tool-card-main">
+      <div class="tool-mstat"><b>9</b><span>개</span></div>
+      <p class="tool-mstat-sub">채워지는 구조화 데이터 항목 (예시)</p>
+    </div>
+    <div class="tool-mviz tmv-fields"><span class="f-row"><i class="f-dot is-on"></i><i class="f-bar"></i></span><span class="f-row"><i class="f-dot is-on"></i><i class="f-bar"></i></span><span class="f-row"><i class="f-dot"></i><i class="f-bar short"></i></span></div>
+  </div>
+  <span class="card-cta">무료로 쓰기 →</span>
+</a>
+<a href="/tools/local-rank/" class="prod-card tool-card" style="--tg:#0A4DF5">
+  <span class="tool-card-top"><span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span><span class="tool-card-name">구글 지도 순위 체크</span><span class="tool-free">Free</span></span>
+  <div class="tool-card-row">
+    <div class="tool-card-main">
+      <div class="tool-mstat"><b>24</b><span>%</span></div>
+      <p class="tool-mstat-sub">상위 3위 안 지점 (예시)</p>
+    </div>
+    <div class="tool-mviz tmv-grid"><span class="g-top"></span><span class="g-top"></span><span class="g-mid"></span><span class="g-mid"></span><span class="g-top"></span><span class="g-low"></span><span class="g-low"></span><span class="g-mid"></span><span class="g-out"></span></div>
+  </div>
+  <span class="card-cta">무료로 쓰기 →</span>
+</a></div>
+    <a href="/data/korean-business-digital-basics-2026-q4/" class="hub-callout" style="margin-top:16px;">📊 실측 데이터: <b>한인 업소 디지털 기본기 점검 2026-Q4</b> →</a><a href="/data/korean-business-websites-2026-q3/" class="hub-callout" style="margin-top:16px;">📊 실측 데이터: <b>한인 업소 웹사이트 첫 화면 점검 2026-Q3</b> →</a>
+    <h2 class="h2-left" style="margin-top:48px;">함께 읽으면 좋은 글</h2><div class="grid3">
+<a href="/blog/ai-search-traffic-tracking/" class="post-card" style="--c:#6D28D9">
+  <div class="pc-media"><img class="pc-img" src="/blog-img/ai-search-traffic-tracking-cover.jpg" width="800" height="600" alt="오후 식당 나무 테이블 위의 노트북, 빈 메모지와 펜, 유선 전화기, 스마트폰과 차 한 잔" loading="lazy" decoding="async"><span class="pc-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-8 8.5"/></svg>인포그래픽</span></div>
+  <div class="pc-body">
+    <span class="pc-cat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>AI 검색</span>
+    <h3 class="pc-title">AI 검색으로 온 손님, 어떻게 알아볼까 — GA4와 전화 문의로 AI 유입 확인하는 법</h3>
+  </div>
+</a>
+<a href="/blog/ai-agent-booking-ordering/" class="post-card" style="--c:#6D28D9">
+  <div class="pc-media"><img class="pc-img" src="/blog-img/ai-agent-booking-ordering-cover.jpg" width="800" height="600" alt="저녁 식당 나무 카운터 위의 유선 전화기, 빈 예약 노트와 펜, 엎어 둔 스마트폰, 차 한 잔과 놋쇠 주전자" loading="lazy" decoding="async"><span class="pc-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-8 8.5"/></svg>인포그래픽</span></div>
+  <div class="pc-body">
+    <span class="pc-cat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>AI 검색</span>
+    <h3 class="pc-title">AI가 손님 대신 예약·주문하는 시대 — 가게가 미리 정리할 예약·주문·전화 정보</h3>
+  </div>
+</a>
+<a href="/blog/google-business-profile-suspended/" class="post-card" style="--c:#0A4DF5">
+  <div class="pc-media"><img class="pc-img" src="/blog-img/google-business-profile-suspended-cover.jpg" width="800" height="600" alt="가게 나무 테이블 위에 놓인 흰 서류 봉투와 휴대폰, 화분과 찻잔" loading="lazy" decoding="async"><span class="pc-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-8 8.5"/></svg>인포그래픽</span></div>
+  <div class="pc-body">
+    <span class="pc-cat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>구글 노출</span>
+    <h3 class="pc-title">구글 프로필이 정지·제한됐을 때 — 원인별 복구 신청 순서</h3>
+  </div>
+</a></div>
+    </div><!-- /post-main -->
+  </div>
+</section>
+<script>
+/* 목차 스크롤스파이 — 실패해도 목차·본문 표시엔 영향 없음 */
+(function () {
+  try {
+    if (!('IntersectionObserver' in window)) return;
+    var links = document.querySelectorAll('#toc a[data-h]');
+    if (!links.length) return;
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('data-h')] = a; });
+    var current = null;
+    var hs = document.querySelectorAll('.post-body h2[id]');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          if (current) current.classList.remove('on');
+          current = map[en.target.id];
+          if (current) current.classList.add('on');
+        }
+      });
+    }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+    hs.forEach(function (h) { io.observe(h); });
+  } catch (e) {}
+})();
+</script>
+
+<section class="mega-cta mega-cta-form" id="footer-audit">
+  <div class="container">
+    <div class="fa-grid">
+      <div class="fa-copy">
+        <p class="eyebrow eyebrow-cyan">무료 · 60초 · 가입 불필요</p>
+        <h2 class="fa-title">내 가게 마케팅,<br><span class="grad">몇 점일까요?</span></h2>
+        <p class="fa-sub">구글에서 우리 가게가 어떻게 보이는지 AI가 분석합니다. 완료되면 이 화면에서 바로 리포트가 열립니다. 스팸은 보내지 않습니다.</p>
+        <p class="fa-note">📄 <a href="/report/sample">리포트가 어떻게 생겼는지 먼저 보기 →</a></p>
+      </div>
+      <form class="audit-form fa-form" id="fa-form">
+        <input type="text" name="business" placeholder="업체명 (예: 하나 안경원)" class="input" required>
+        <input type="text" name="location" placeholder="도시 (예: Los Angeles CA) 또는 구글 프로필 링크" class="input" required>
+        <input type="email" name="email" placeholder="이메일" class="input" required>
+        <button type="submit" class="btn btn-primary btn-block">무료 진단 시작 →</button>
+        <div class="bh-loader audit-loader" aria-live="polite"><div class="bh-word" data-text="BizHigher"><span class="bh-fill">BizHigher</span></div><div class="bh-step"></div></div>
+        <div class="form-msg" id="fa-msg"></div>
+        <p class="fa-form-note">분석에 20~40초 정도 걸립니다 · 완료되면 리포트 화면으로 자동 이동합니다</p>
+      </form>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var form = document.getElementById('fa-form'); if (!form) return;
+  function mkAuditLoader(form) {
+  var box = form.querySelector('.bh-loader');
+  if (!box) return { start: function () {}, done: function () {}, stop: function () {} };
+  var fill = box.querySelector('.bh-fill'), step = box.querySelector('.bh-step'), iv = null, t0 = 0;
+  var STEPS = [[0, '구글에서 우리 가게 찾는 중…'], [18, '주변 경쟁 가게 3곳 찾는 중…'], [40, '웹사이트·리뷰 점검 중…'], [62, '100점 만점으로 채점 중…'], [78, 'AI가 리포트를 쓰는 중…']];
+  function set(p, txt) { fill.style.width = p + '%'; if (txt !== undefined) step.textContent = txt; }
+  return {
+    start: function () {
+      clearInterval(iv); box.classList.add('on', 'busy'); t0 = Date.now(); set(3, STEPS[0][1]);
+      iv = setInterval(function () {
+        var sec = (Date.now() - t0) / 1000, p = 92 * (1 - Math.exp(-sec / 14)), txt = STEPS[0][1];
+        STEPS.forEach(function (x) { if (p >= x[0]) txt = x[1]; });
+        set(Math.max(3, p), txt);
+      }, 400);
+    },
+    done: function (txt) { clearInterval(iv); box.classList.remove('busy'); set(100, txt || '리포트 여는 중…'); },
+    stop: function () { clearInterval(iv); box.classList.remove('on', 'busy'); set(0, ''); }
+  };
+}
+  var ld = mkAuditLoader(form);
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var msg = document.getElementById('fa-msg');
+    var btn = form.querySelector('button');
+    btn.disabled = true; btn.textContent = 'AI가 분석 중입니다…';
+    ld.start();
+    try {
+      var body = Object.fromEntries(new FormData(form).entries()); body.ref = window.bhRef ? window.bhRef() : '';
+      var res = await fetch('/api/audit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      if (!res.ok) throw new Error('server');
+      var result = await res.json();
+      if (result.reportUrl) { btn.textContent = '리포트 여는 중...'; ld.done(); window.mkLead('free_audit', {}, function () { window.location.href = result.reportUrl; }); return; }
+      ld.stop(); window.mkLead('free_audit', { report: 'no' });
+      msg.className = 'form-msg success';
+      msg.textContent = '접수되었습니다! 영업일 1일 안에 진단 리포트를 이메일로 보내드릴게요.';
+      form.reset(); btn.textContent = '접수 완료 ✓';
+    } catch (err) {
+      ld.stop();
+      msg.className = 'form-msg error';
+      msg.textContent = '일시적인 오류가 발생했습니다. 잠시 후 다시 시도하시거나 hello@bizhigher.com 로 보내주세요.';
+      btn.disabled = false; btn.textContent = '무료 진단 시작 →';
+    }
+  });
+})();
+</script>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-cols footer-cols-rich">
+      <div class="footer-brand">
+        <span class="logo"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0A4DF5"/><path d="M15 44 h9 v-9 h9 v-9 h6.5" stroke="#fff" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M38.5 15.5 h10 v10" stroke="#fff" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Biz<span class="logo-accent">Higher</span></span></span>
+        <p class="footer-desc">미국 한인 비즈니스를 위한 AI 광고회사. 견적 미팅 없는 정찰제로, 대행사 절반 이하의 가격에 더 빠르게.</p>
+        <a href="mailto:hello@bizhigher.com" class="footer-link">hello@bizhigher.com</a>
+        <a href="/free-audit/" class="btn btn-primary footer-cta">무료 AI 진단 받기 <i class="btn-arr" aria-hidden="true">→</i></a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-head">인기 서비스</span>
+        <a href="/service/google-profile-optimization/" class="footer-link">구글 비즈니스 프로필 최적화</a><a href="/service/review-qr-kit/" class="footer-link">구글 리뷰 QR 키트</a><a href="/service/website/" class="footer-link">웹사이트 제작</a><a href="/service/seo-aio/" class="footer-link">SEO/AIO 관리</a><a href="/service/ads-management/" class="footer-link">광고 운영</a><a href="/service/gbp-posting/" class="footer-link">포스팅 관리</a>
+        <a href="/services/" class="footer-link footer-more">전체 서비스 16개 →</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-head">플랜·가격</span>
+        <a href="/package/local-starter/" class="footer-link">Local Starter 플랜</a><a href="/package/local-growth/" class="footer-link">Local Growth 플랜</a><a href="/package/local-premium/" class="footer-link">Local Premium 플랜</a>
+        <a href="/pricing/" class="footer-link">가격 한눈에 보기</a>
+        <a href="/free-audit/" class="footer-link">무료 AI 진단</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-head">무료 도구</span>
+        <a href="/tools/local-rank/" class="footer-link">구글 지도 순위 체크</a><a href="/tools/review-link/" class="footer-link">구글 리뷰 링크·QR 포스터 생성…</a><a href="/tools/ai-check/" class="footer-link">AI 추천 체크</a><a href="/tools/competitor-reviews/" class="footer-link">경쟁 가게 리뷰 비교</a><a href="/tools/ads-budget/" class="footer-link">구글 광고 예산 계산기</a>
+        <a href="/tools/" class="footer-link footer-more">무료 도구 15개 전체 →</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-head">마케팅 가이드</span>
+        <a href="/blog/ads-hub/" class="footer-link">광고 가이드</a><a href="/blog/ai-search-hub/" class="footer-link">AI 검색 가이드</a><a href="/blog/website-hub/" class="footer-link">웹사이트 가이드</a><a href="/blog/content-sns-hub/" class="footer-link">콘텐츠·SNS 가이드</a><a href="/blog/review-management-hub/" class="footer-link">리뷰·평판 가이드</a><a href="/blog/google-business-profile-hub/" class="footer-link">구글 노출 가이드</a>
+        <a href="/blog/" class="footer-link footer-more">블로그 전체 →</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-head">BizHigher</span>
+        <a href="/about/" class="footer-link">회사 소개</a>
+        <a href="/data/" class="footer-link">데이터 리포트</a>
+        <a href="/privacy/" class="footer-link">개인정보처리방침</a>
+        <a href="/terms/" class="footer-link">이용약관</a>
+      </div>
+    </div>
+    <p class="footer-copy">© 2026 BizHigher. All rights reserved. · <a href="/login/">비즈니스 로그인</a></p>
+  </div>
+</footer>
+<script>
+/* 스크롤 리빌 — IO 지원 시에만 숨겼다가 나타남 (기본은 항상 보임) + 3초 강제 표시 안전장치 */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var els = document.querySelectorAll('.prod-card, .step-card, .tier:not(.pk-card), .stat-box, .faq-item, .price-item');
+  if (!els.length) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (el, i) {
+    el.classList.add('rv');
+    el.style.transitionDelay = Math.min((i % 6) * 60, 300) + 'ms';
+    io.observe(el);
+  });
+  setTimeout(function () {
+    els.forEach(function (el) { el.classList.add('in'); });
+  }, 3000);
+})();
+
+/* 인터랙션 팩 — 네비 스크롤 상태 · 카운트업 · 카드 3D 틸트 (모두 선택적 강화, 실패해도 콘텐츠 표시에 영향 없음) */
+(function () {
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 0) 플로팅 네비 — 스크롤 시 글래스 강화 */
+  var nav = document.querySelector('.nav');
+  if (nav) {
+    var navUpd = function () { nav.classList.toggle('scrolled', window.scrollY > 40); };
+    window.addEventListener('scroll', navUpd, { passive: true });
+    navUpd();
+  }
+
+  /* 1) 숫자 카운트업 — 뷰포트 진입 시 1회 */
+  if (!reduced && 'IntersectionObserver' in window) {
+    var stats = document.querySelectorAll('[data-count]');
+    if (stats.length) {
+      var sio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          sio.unobserve(en.target);
+          var el = en.target;
+          var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+          var pre = el.getAttribute('data-prefix') || '', suf = el.getAttribute('data-suffix') || '';
+          var start = null;
+          function step(ts) {
+            if (!start) start = ts;
+            var p = Math.min((ts - start) / 1200, 1);
+            el.textContent = pre + Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US') + suf;
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }, { threshold: 0 });
+      stats.forEach(function (el) { sio.observe(el); });
+    }
+  }
+
+  /* 2) 스텝 카드 순차 하이라이트 — 섹션이 보이는 동안 부드럽게 순환 */
+  var steps = document.getElementById('steps');
+  if (steps && !reduced && 'IntersectionObserver' in window) {
+    var cards = steps.querySelectorAll('.step-card');
+    if (cards.length) {
+      var idx = 0, iv = null;
+      function cycle() {
+        cards.forEach(function (c, i) { c.classList.toggle('step-active', i === idx); });
+        idx = (idx + 1) % cards.length;
+      }
+      var stio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting && !iv) { cycle(); iv = setInterval(cycle, 2200); }
+          else if (!en.isIntersecting && iv) {
+            clearInterval(iv); iv = null;
+            cards.forEach(function (c) { c.classList.remove('step-active'); });
+          }
+        });
+      }, { threshold: 0.3 });
+      stio.observe(steps);
+    }
+  }
+
+  /* 3) 카드 3D 틸트 — 데스크톱(정밀 포인터)에서만 */
+  if (!reduced && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+    var tiltEls = document.querySelectorAll('.prod-card, .tier, .step-card');
+    tiltEls.forEach(function (el) {
+      el.addEventListener('mousemove', function (e) {
+        var r = el.getBoundingClientRect();
+        var rx = ((e.clientY - r.top) / r.height - 0.5) * -5;
+        var ry = ((e.clientX - r.left) / r.width - 0.5) * 5;
+        el.style.transform = 'perspective(800px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-4px)';
+      });
+      el.addEventListener('mouseleave', function () { el.style.transform = ''; });
+    });
+  }
+})();
+</script>
+</body>
+</html>

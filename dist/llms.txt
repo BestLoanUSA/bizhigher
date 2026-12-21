@@ -58,6 +58,9 @@
 - 한/영 가게 소개문 생성기 (무료, 이메일만 입력): https://bizhigher.com/tools/bilingual-intro/ — 한국어로 쓴 가게 소개를 구글 프로필 규격(750자)에 맞는 자연스러운 영어·한국어 소개로 다듬습니다.
 
 ## 블로그 (한인 비즈니스 마케팅 가이드)
+- 퍼플렉시티·코파일럿이 가게를 추천하는 방식 — 챗GPT와 다른 점: https://bizhigher.com/blog/perplexity-copilot-local-recommendations/
+- 구글 프로필이 정지·제한됐을 때 — 원인별 복구 신청 순서: https://bizhigher.com/blog/google-business-profile-suspended/
+- AI 검색으로 온 손님, 어떻게 알아볼까 — GA4와 전화 문의로 AI 유입 확인하는 법: https://bizhigher.com/blog/ai-search-traffic-tracking/
 - AI가 손님 대신 예약·주문하는 시대 — 가게가 미리 정리할 예약·주문·전화 정보: https://bizhigher.com/blog/ai-agent-booking-ordering/
 - 가게 웹사이트 도메인·호스팅, 누구 명의인지 확인하세요 — 대행사 해지 때 생기는 일: https://bizhigher.com/blog/website-domain-hosting-ownership/
 - 구글 지역 서비스 광고(LSA)와 검색 광고의 차이 — 우리 업종도 쓸 수 있을까: https://bizhigher.com/blog/google-local-services-ads-vs-search-ads/
@@ -85,10 +88,10 @@
 - 광고 성과 읽는 법 — 클릭수 말고 봐야 할 숫자 3가지: https://bizhigher.com/blog/ad-performance-metrics-guide/
 - 랜딩페이지와 홈페이지, 광고를 돌릴 때 뭐가 다를까: https://bizhigher.com/blog/landing-page-vs-homepage-for-ads/
 - 가게 이메일·문자 마케팅 입문 — 단골에게 다시 오게 하는 법: https://bizhigher.com/blog/email-sms-marketing-basics/
-- 리뷰 요청 QR 코드, 어디에 붙여야 효과가 있을까: https://bizhigher.com/blog/review-qr-code-placement/
+- 리뷰 요청 QR 코드, 어디에 붙여야 효과가 있을까 — 업종별 자리·크기·문구: https://bizhigher.com/blog/review-qr-code-placement/
 - 영업시간·휴무일 변경, 구글 프로필에 제대로 반영하는 법: https://bizhigher.com/blog/google-business-profile-hours-update/
-- 구글 프로필 Q&A가 사라진 뒤 — 손님 질문에 미리 답해두는 법: https://bizhigher.com/blog/google-business-profile-qa-removed/
-- 2026년 로컬 마케팅 결산 — 한인 가게가 내년에 준비할 3가지: https://bizhigher.com/blog/local-marketing-2026-review-2027-prep/
+- 구글 프로필 Q&A가 사라진 뒤 — Ask Maps 시대에 손님 질문에 미리 답해두는 법: https://bizhigher.com/blog/google-business-profile-qa-removed/
+- 2026년 로컬 마케팅 결산 — 한인 가게가 2027년에 준비할 3가지: https://bizhigher.com/blog/local-marketing-2026-review-2027-prep/
 - AI 검색 시대 가게 노출 완전 가이드 — ChatGPT·구글 AI 요약에 읽히는 가게 만들기: https://bizhigher.com/blog/ai-search-hub/
 - 구글 AI 요약(AI Overviews)에 내 가게가 나오게 하려면 — 신청 없이 갖출 조건과 확인법: https://bizhigher.com/blog/google-ai-overviews-local-business/
 - 식당·학원·뷰티샵의 시즌 마케팅 캘린더 — 2027년 대목 날짜와 준비 시점: https://bizhigher.com/blog/seasonal-marketing-calendar/
