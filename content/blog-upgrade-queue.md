@@ -9,6 +9,8 @@
 
 | 상태 | slug | 카테고리 | 우선 이유 |
 |---|---|---|---|
+| ⬜ | ad-performance-metrics-guide | 광고 | SEO K-10 — 17위 노출 4(28일). 첫 문단을 '전환 수·전환당 비용·검색어 3가지' 2~3문장 직답으로, 3가지 숫자 표(어디서 보나·좋은 신호·나쁜 신호), /tools/ads-budget/·/blog/google-ads-small-budget-guide/ 문맥 링크, updated |
+| ⬜ | not-showing-on-google | 구글 노출 | SEO C-03 — 13.7위 노출 10(28일). 정지·제한 증상 문단에서 /blog/google-business-profile-suspended/ 로 문맥 링크 1개(복구 신청 절차는 새 글에 맡기고 여기선 증상 구분만). keyword-map 에서 '구글 프로필 정지' 는 새 글로 옮겼다 |
 | ⬜ | email-sms-marketing-basics | 콘텐츠·SNS | 법규(스팸·동의) 최신화 |
 | ⬜ | landing-page-vs-homepage-for-ads | 웹사이트 | |
 
