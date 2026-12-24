@@ -161,12 +161,14 @@ items:
   - id: K-03
     title: /pricing/ 에 FAQPage — 비용 질문형 FAQ 4개
     source: 2026-11-02 (페이지 평가 - dist/pricing 에 FAQPage 스키마 없음, 검색어 "마케팅 대행사 비용" 노출)
-    status: ready
+    status: in-progress
     path: structure
     target: [build.js, /pricing/]
     notes: >
       가격 숫자는 services.json 에서 빌드가 넣은 값만(손으로 적지 않음). 질문 예: 대행사 대비 왜 저렴한가 · 해지는 어떻게 · 추가 비용이 있나 · 6개월/12개월 차이.
       O-02 와 같은 PR 에서 처리해도 된다. 성공 지표: 4주 뒤 pricing 노출 증가.
+      2026-12-22 claude/beautiful-meitner-7hnwo7: build.js pricingFaqs() — 비용 질문 5개(한 달 비용·저렴한 이유·추가 비용·기간별 차이·해지)를
+      /pricing/ 맨 아래에 표시하고 같은 배열로 FAQPage 스키마. 금액은 전부 services.json 에서 계산. (I-04 는 초안 PR #174 에 있어 건너뜀)
 
   - id: D-02
     title: 전략 루틴 설정에 seo-data 저장소 붙이기 — 없으면 매주 "데이터 없는 주"
