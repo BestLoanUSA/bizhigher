@@ -193,13 +193,14 @@ items:
   - id: K-04
     title: "/tools/review-reply/ — 6위권 노출 10회, 가이드 4.3KB 로 얇음 (리뷰 답글 생성기)"
     source: "2026-11-09 (latest.md — /tools/review-reply 노출 10 · 평균 6.3위 · 클릭 0; 페이지 평가 B: 검색 결과에 답글 구조 3단계·악성 리뷰 사과→사실확인→개선 구조·언어별 예시·'사장님 승인 후 게시' 가 흔함)"
-    status: ready
+    status: in-progress
     path: structure
     target: [content/tools/review-reply.md, /tools/review-reply/]
     notes: >
       content/tools/review-reply.md(4.3KB)에 질문형 ## 추가: 별점별 답글 3단계 구조(감사→내용 언급→재방문 / 사과→사실 확인→개선) 표 ·
       한/영 이중 언어 답글 예문 · 답글에 쓰면 안 되는 것(보상 약속·개인정보·의료 환자 암시, CLAUDE.md §15) · 별 1~3은 사람이 확인 후 게시. FAQ 4~5개.
       가격 언급 없음. 성공 지표: 4주 뒤 노출 유지하며 클릭 1 이상.
+      2026-12-24 claude/beautiful-meitner-ovx27z: 가이드에 질문형 ## 2개(별점별 3단계 표 · 한/영 답글 예시 3쌍), 금지 목록 2줄(보상 약속·개인정보), FAQ 1개(별 1~3은 확인 후 게시) 추가 — FAQ 5개. 머지 대기.
 
   - id: D-03
     title: "indexnow.yml 수동 실행(workflow_dispatch) 했는지 확인"

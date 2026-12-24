@@ -12,3 +12,4 @@
 | 2026-11-02 | I-01 | — | /service/local-listing-care/ · /tools/nap-check/ · /service/google-profile-optimization/ · /service/review-qr-kit/ | 문맥 링크 3개 + 블로그 링크 큐 2편 | 색인 68/84, unknown 6, discovered 5 (2026-11-01) | ❌ 4주 전 판정 이른 중간: 11-08 68/87, unknown 4, discovered 10 — 새 글 증가분 포함, 11-15 69/90 · unknown 3 · discovered 13 — 대상 서비스 3곳 여전히 미색인. 12-01 재판정 |
 | 2026-11-03 | K-01 | — | /tools/local-rank/ · (큐) /blog/near-me-search-ranking/ · /blog/not-showing-on-google/ | 가이드 깊이 보강 + FAQ 5개 + 블로그 링크 큐 2편 | "구글 지도 순위 체크" 류 평균 순위 48~74, 클릭 0 (2026-11-01) | 중간(2주): 11-15 '구글 지도 순위 체크' 56.7위·노출 19, '구글지도순위체크' 56.7위·16 — 소폭 개선, 클릭 0. 12-01 판정 |
 | (머지 후) | K-02 | — | 없음 (seo/keyword-map.yaml 만) | 키워드 묶음 20곳 각도 분리 — 같은 키워드 25→1 | 두 묶음에 같은 키워드 25 · owner 제목에 키워드 없음 26 (2026-11-02) | |
+| (머지 후) | K-04 | — | /tools/review-reply/ | 별점별 3단계 표 · 한/영 답글 예시 3쌍 · 금지 목록 2줄 · FAQ 1개 추가(총 5개) | 노출 10 · 평균 6.3위 · 클릭 0 (2026-11-08) | |
