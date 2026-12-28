@@ -9,6 +9,7 @@
 
 | 상태 | slug | 카테고리 | 우선 이유 |
 |---|---|---|---|
+| ⬜ | not-showing-on-google | 구글 노출 | SEO C-03 — 13.7위 노출 10(28일). 정지·제한 증상 문단에서 /blog/google-business-profile-suspended/ 로 문맥 링크 1개(복구 신청 절차는 새 글에 맡기고 여기선 증상 구분만). keyword-map 에서 '구글 프로필 정지' 는 새 글로 옮겼다 |
 
 ## 업그레이드 완료
 
