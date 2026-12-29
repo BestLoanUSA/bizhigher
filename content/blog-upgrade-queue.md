@@ -9,6 +9,7 @@
 
 | 상태 | slug | 카테고리 | 우선 이유 |
 |---|---|---|---|
+| ⬜ | google-business-profile-services-guide | 구글 노출 | 4단계 확인 필요: 'Add a new business category'를 '점심 메뉴' 같은 묶음용으로 안내하는데, 구글 도움말(answer/9455399)은 구글 업종 목록에서 고르는 기능으로 설명한다 |
 
 ## 업그레이드 완료
 
