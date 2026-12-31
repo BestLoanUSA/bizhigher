@@ -2899,6 +2899,8 @@ function relatedServices(s, n = 3) {
   return [...rotated.filter((x) => x.cat === s.cat), ...rotated.filter((x) => x.cat !== s.cat)].slice(0, n);
 }
 
+// 관련 글이 따로 없는 서비스는 가까운 서비스의 글을 함께 보여 준다(로컬 등록 관리 = 로컬 등록 셋업과 같은 주제)
+const SVC_POST_ALIAS = { 'local-listing-care': ['local-listing-setup'] };
 function servicePage(s, posts) {
   const url = `${SITE.domain}/service/${s.slug}/`;
   const crumbs = [
@@ -2938,7 +2940,11 @@ function servicePage(s, posts) {
       mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     });
   }
-  const relatedPosts = (posts || []).filter((x) => x.related === s.slug).slice(0, 3);
+  // 관련 가이드: 카드 3장 + 나머지는 제목 링크 목록(글이 많은 서비스에서 오래된 글이 서비스 페이지 링크를 잃지 않게)
+  const svcPostSlugs = [s.slug, ...(SVC_POST_ALIAS[s.slug] || [])];
+  const allRelated = (posts || []).filter((x) => svcPostSlugs.includes(x.related));
+  const relatedPosts = allRelated.slice(0, 3);
+  const morePosts = allRelated.slice(3, 30);
   // Stripe 링크가 아직 없는 상품은 상담(이메일) CTA로 폴백
   const consultHref = `mailto:${SITE.email}?subject=${encodeURIComponent('[상담 신청] ' + s.name)}&body=${encodeURIComponent('업체명:\n연락처:\n궁금한 점:')}`;
   const optionA = s.stripeLinkA
@@ -3026,6 +3032,8 @@ ${relatedPosts.length ? `
   <div class="container">
     <h2 class="h2">관련 가이드 읽어보기</h2>
     <div class="grid3">${relatedPosts.map(blogCard).join('')}</div>
+    ${morePosts.length ? `<h3 class="guide-more-h">이 주제의 가이드 ${morePosts.length}편 더</h3>
+    <ul class="guide-more">${morePosts.map((x) => `<li><a href="/blog/${x.slug}/">${x.title}</a></li>`).join('')}</ul>` : ''}
   </div>
 </section>` : ''}
 ` + FOOTER;

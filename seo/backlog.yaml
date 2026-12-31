@@ -146,7 +146,7 @@ items:
   - id: I-04
     title: "새로 '발견만 됨' 으로 밀린 블로그 7편 — 허브·관련 글에서 문맥 링크와 IndexNow"
     source: "2026-11-09 (index-latest 11-08 — Discovered 10(11-01 은 5), unknown 4: 새 글 ai-business-fact-sheet·chatgpt-local-business-test + yelp-management-guide·service/local-listing-care 2주째 unknown)"
-    status: ready
+    status: in-progress
     path: structure
     target: [/service/local-listing-care/, /service/local-listing-setup/, /service/shortform-video/, /tools/review-calc/, /blog/chatgpt-local-business-test/, /blog/ai-business-fact-sheet/, /blog/yelp-management-guide/, /blog/small-business-blog-topic-ideas/, /blog/google-business-profile-services-guide/]
     notes: >
@@ -157,6 +157,11 @@ items:
       where-ai-gets-business-info·slow-mobile-website-fix)도 Discovered 에 합류, chatgpt-local-business-test 는 2주째 unknown,
       small-business-blog-topic-ideas·google-business-profile-services-guide 가 unknown 으로 되돌아감. 서비스 3개·/tools/review-calc 는 3주째 그대로 → 최우선.
       seo-check inbound 3 미만은 0 이라 링크 "개수" 는 충분 — 이번 PR 은 홈·/services/·/tools/ 같은 자주 크롤되는 페이지에서 직접 가는 링크가 있는지에 집중.
+      2026-12-17 claude/beautiful-meitner-9cotou: dist 점검 — 서비스 3개는 홈·/services/ 에서 이미 직접 링크, /tools/review-calc 는 /tools/·/service/review-qr-kit 에서 링크,
+      블로그 5편은 /blog/ 와 허브에서 링크 → 강한 페이지 링크는 이미 있음. 빈틈은 서비스 페이지 '관련 가이드' 가 최신 3편만 보여 주던 것(seo-aio 17편·review-reply 5편 중
+      나머지는 서비스 페이지 링크 0). build.js servicePage: 카드 3장 아래 나머지 관련 글(최대 27편) 제목 목록 `.guide-more` 추가 →
+      /service/seo-aio → chatgpt-local-business-test·ai-business-fact-sheet, /service/review-reply → yelp-management-guide 링크 생김.
+      관련 글 0편이던 /service/local-listing-care 는 `SVC_POST_ALIAS` 로 local-listing-setup 글 3편 표시. 구글 색인 요청은 D-04(David).
 
   - id: K-03
     title: /pricing/ 에 FAQPage — 비용 질문형 FAQ 4개
