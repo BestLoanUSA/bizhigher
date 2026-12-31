@@ -2674,7 +2674,33 @@ function aboutPage() {
 
 /* ---------- 페이지: 가격 ---------- */
 
+/* 비용 질문 FAQ — 화면과 FAQPage 스키마가 같은 배열을 쓴다. 금액은 services.json 에서만 온다 */
+function pricingFaqs() {
+  const range = (key) => {
+    const v = DATA.packages.map((p) => p.prices[key]);
+    return `${fmtUsd(Math.min(...v))}~${fmtUsd(Math.max(...v))}`;
+  };
+  const extraRevision = (DATA.faqs.map((f) => f.a.match(/추가 수정은 건당 (\$\d+)/)).find(Boolean) || [])[1];
+  if (!extraRevision) throw new Error('pricingFaqs: services.json faqs 에서 추가 수정 금액을 찾지 못했습니다');
+  const adsSetup = DATA.services.find((s) => s.slug === 'ads-setup');
+  const six = giftRange('six');
+  const annual = giftRange('annual');
+  return [
+    { q: '마케팅 대행 비용은 한 달에 얼마인가요?',
+      a: `패키지는 매달 결제하면 월 ${range('monthly')}, 6개월 선결제는 월 ${range('six')}, 12개월 선결제는 월 ${range('annual')}입니다. 12개월 약정 월 분납은 월 ${range('installment')}입니다. 한 가지만 필요하면 이 페이지의 개별 구독과 원타임 서비스에서 골라 주문하시면 됩니다.` },
+    { q: '일반 대행사보다 비용이 낮은 이유는 무엇인가요?',
+      a: '견적 미팅, 영업 인력, 사무실 임대료가 가격에 들어 있지 않기 때문입니다. 리서치와 제작은 AI 에이전트들이 동시에 처리해 시간이 줄고, 전문가는 전략과 검수에 집중합니다. 줄어든 시간과 인건비만큼 가격이 내려갑니다.' },
+    { q: '표시된 가격 외에 추가 비용이 있나요?',
+      a: `대부분의 서비스는 표시된 가격 그대로입니다. 따로 들 수 있는 비용은 광고 플랫폼에 직접 내는 광고비, 웹사이트 도메인, 리뷰 QR 키트 인쇄비, 무료 수정 1회를 넘는 추가 수정(건당 ${extraRevision})입니다. 맞춤 웹사이트의 추가 기능은 상담 후 견적을 드립니다. 광고 운영을 단독으로 구독하면 광고 셋업(${adsSetup.price})을 먼저 진행해야 하고, 월 광고비가 티어 상한을 2개월 연속 넘으면 7일 전에 안내한 뒤 상위 티어 요금이 적용됩니다.` },
+    { q: '월간, 6개월, 12개월 플랜은 무엇이 다른가요?',
+      a: `기간이 길수록 월 비용이 내려가고 무료 셋업 선물이 커집니다. 선물은 플랜에 따라 6개월 ${fmtUsd(six.min)}~${fmtUsd(six.max)}, 12개월 ${fmtUsd(annual.min)}~${fmtUsd(annual.max)} 상당입니다. 월간 플랜은 셋업 선물이 없는 대신 언제든 해지할 수 있어, 먼저 한 달 써 보고 정하고 싶을 때 맞습니다.` },
+    { q: '중간에 해지하면 비용은 어떻게 되나요?',
+      a: '월간 플랜과 개별 구독은 Stripe 고객 포털에서 직접 해지하고, 다음 결제부터 청구되지 않습니다. 이미 결제한 달은 환불되지 않고 기간 끝까지 서비스가 제공됩니다. 6·12개월 플랜은 시작 후 30일 안에 해지하면 이미 제공된 서비스와 셋업을 정가로 차감한 뒤 잔여 금액을 환불해 드립니다. 30일이 지나면 환불되지 않고 남은 기간의 서비스가 계속 제공됩니다. 12개월 약정 월 분납을 약정 중에 해지하면 이후 청구는 멈추고, 이미 받은 셋업은 정가로 정산합니다. 분납도 시작 후 30일 안에 해지하면 30일 환불 규정이 먼저 적용됩니다.' },
+  ];
+}
+
 function pricingPage() {
+  const faqs = pricingFaqs();
   const jsonLd = [
     {
       '@context': 'https://schema.org',
@@ -2696,6 +2722,11 @@ function pricingPage() {
       { name: '홈', url: `${SITE.domain}/` },
       { name: '가격', url: `${SITE.domain}/pricing/` },
     ]),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
   ];
   return head({
     title: '마케팅 대행 비용, 견적 없이 바로 확인 — 월 $139부터 | BizHigher',
@@ -2726,6 +2757,12 @@ ${packageMatrixSection()}
       ${DATA.services.filter((s) => s.type !== 'subscription').map((s) => `<a href="/service/${s.slug}/" class="price-item"><span><span class="price-item-name">${s.name}</span><span class="price-item-meta">${s.shortDescription}</span></span><span class="price-item-price">${s.price === '$149~' ? '$149 / $249' : s.price}</span></a>`).join('')}
     </div>
     <p class="note-text">모든 원타임 상품에 수정 1회 무료 포함 · 작업 시작 전 전액 환불</p>
+  </div>
+</section>
+<section class="section section-gray">
+  <div class="container-narrow">
+    <h2 class="h2">비용에 대해 자주 묻는 질문</h2>
+    ${faqs.map((f, k) => `<details class="faq-item"${k === 0 ? ' open' : ''}><summary class="faq-q">${f.q}</summary><p class="faq-a">${f.a}</p></details>`).join('')}
   </div>
 </section>
 ` + FOOTER;
