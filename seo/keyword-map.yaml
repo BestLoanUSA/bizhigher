@@ -16,7 +16,7 @@
 clusters:
   # ── 사이트 고정 페이지 ────────────────────────────────────────
   - id: brand
-    keywords: [비즈하이어, bizhigher, 한인 비즈니스 AI 광고회사, 한인 마케팅 대행, 미주 한인 마케팅 회사]
+    keywords: [비즈하이어, bizhigher, 한인 비즈니스 AI 광고회사, 한인 마케팅 대행, 미주 한인 마케팅 회사, 한인 마케팅 회사 추천]
     intent: brand
     owner: /
     support: [/services/, /pricing/]
@@ -175,7 +175,7 @@ clusters:
 
   # ── 무료 도구 15 (직접 해 보기) ────────────────────────
   - id: tool-local-rank
-    keywords: [구글 지도 순위 체크, 구글 지도 순위 확인, 로컬 순위 체크, 구글 맵 순위, local rank checker, google maps rank grid]
+    keywords: [구글 지도 순위 체크, 구글 지도 순위 확인, 구글 지도 순위 조회, 로컬 순위 체크, 구글 맵 순위, local rank checker, google maps rank grid]
     intent: tool
     owner: /tools/local-rank/
     support: [/service/google-profile-optimization/]
@@ -476,7 +476,7 @@ clusters:
     related: /service/review-reply/
 
   - id: post-not-showing-on-google
-    keywords: [구글 검색 안 나옴, 구글 지도 노출 안 됨, 가게 검색 노출, 로컬 SEO, 구글 비즈니스 프로필 안 보임, 구글 프로필 정지, Google Business Profile not showing, local pack]
+    keywords: [구글 검색 안 나옴, 구글 지도 노출 안 됨, 가게 검색 노출, 로컬 SEO, 구글 비즈니스 프로필 안 보임, Google Business Profile not showing, local pack]
     intent: informational
     owner: /blog/not-showing-on-google/
     support: [/blog/google-business-profile-hub/]
@@ -579,3 +579,130 @@ clusters:
     owner: /blog/yelp-management-guide/
     support: [/blog/review-management-hub/]
     related: /service/review-reply/
+
+  # ── 2026-12-28 추가: 11월 이후 발행 글 (front matter keywords 에서, 기존 묶음과 겹치는 말은 뺌) ──
+  - id: post-ai-business-fact-sheet
+    keywords: [가게 정보 정리, AI 가게 정보 일관성, 가게 정보 시트, 챗GPT 제미나이 가게 소개, AI가 가게를 잘못 소개, 가게 소개 문구 작성]
+    intent: informational
+    owner: /blog/ai-business-fact-sheet/
+    support: [/blog/ai-search-hub/]
+    related: /service/seo-aio/
+
+  - id: post-ai-friendly-website-setup
+    keywords: [AI 친화 웹사이트, 가게 웹사이트 스키마, LocalBusiness 스키마 설정, FAQ 스키마 2026, llms.txt 가게, robots.txt AI 크롤러, 챗GPT 웹사이트 노출]
+    intent: informational
+    owner: /blog/ai-friendly-website-setup/
+    support: [/blog/ai-search-hub/]
+    related: /service/seo-aio/
+
+  - id: post-ai-search-reviews
+    keywords: [AI 검색 리뷰, 구글 리뷰 AI 요약, 리뷰 요약 Gemini, AI가 인용하는 리뷰, 구글 지도 리뷰 요약, AI 시대 리뷰 관리]
+    intent: informational
+    owner: /blog/ai-search-reviews/
+    support: [/blog/ai-search-hub/]
+    related: /service/seo-aio/
+
+  - id: post-ai-wrong-business-info-fix
+    keywords: [AI 가게 정보 틀림, 챗GPT 잘못된 가게 정보, 구글 AI 요약 정보 수정, AI 영업시간 틀림, 가게 정보 출처 수정, 구글 업데이트 거절, 가게 정보 일관성]
+    intent: informational
+    owner: /blog/ai-wrong-business-info-fix/
+    support: [/blog/ai-search-hub/]
+    related: /service/seo-aio/
+
+  - id: post-apple-maps-business-setup
+    keywords: [애플 지도 가게 등록 방법, Apple Business Connect 설정, Apple Business 장소 카드, 애플 지도 비즈니스 인증, 아이폰 지도 가게 정보 수정, Apple Maps 가게 등록, 애플 지도 영업시간 수정]
+    intent: informational
+    owner: /blog/apple-maps-business-setup/
+    support: [/blog/google-business-profile-hub/]
+    related: /service/local-listing-setup/
+
+  - id: post-bing-places-ai-search
+    keywords: [빙 플레이스 등록, 빙 지도 가게 등록, 코파일럿 가게 추천, 챗GPT 검색 빙, Bing Places 구글 가져오기, Bing Places for Business, AI 검색 가게 등록]
+    intent: informational
+    owner: /blog/bing-places-ai-search/
+    support: [/blog/ai-search-hub/]
+    related: /service/local-listing-setup/
+
+  - id: post-chatgpt-local-business-test
+    keywords: [챗GPT 가게 추천, AI 검색 가게 확인, 챗GPT 우리 가게, 제미나이 가게 검색, AI 노출 점검, 로컬 가게 AI 검색]
+    intent: informational
+    owner: /blog/chatgpt-local-business-test/
+    support: [/blog/ai-search-hub/]
+    related: /service/seo-aio/
+
+  - id: post-google-local-services-ads-vs-search-ads
+    keywords: [구글 지역 서비스 광고, LSA, Local Services Ads, 구글 검색 광고 차이, 리드당 과금, Google Verified 배지]
+    intent: informational
+    owner: /blog/google-local-services-ads-vs-search-ads/
+    support: [/blog/ads-hub/]
+    related: /service/ads-setup/
+
+  - id: post-instagram-profile-setup
+    keywords: [인스타그램 프로필 설정, 인스타그램 소개글 예시, 인스타그램 하이라이트 정리, 인스타그램 비즈니스 계정 전환, 인스타그램 링크 여러 개]
+    intent: informational
+    owner: /blog/instagram-profile-setup/
+    support: [/blog/content-sns-hub/]
+    related: /service/seo-blog-pack/
+
+  - id: post-korean-language-ai-search
+    keywords: [한국어 AI 검색, AI 검색 이중 언어, 한인 가게 AI 검색, 구글 AI 모드 한국어, 챗GPT 한국어 가게 추천, 한국어 웹페이지 SEO, 구글 프로필 한국어]
+    intent: informational
+    owner: /blog/korean-language-ai-search/
+    support: [/blog/ai-search-hub/]
+    related: /service/seo-aio/
+
+  - id: post-meta-ads-manager-first-campaign
+    keywords: [메타 광고 하는 법, 메타 광고 관리자, 인스타그램 게시물 홍보하기, 페이스북 부스트, 인스타 광고 설정, 메타 광고 예산, 메타 광고 타겟 설정]
+    intent: informational
+    owner: /blog/meta-ads-manager-first-campaign/
+    support: [/blog/ads-hub/]
+    related: /service/ads-setup/
+
+  - id: post-perplexity-copilot-local-recommendations
+    keywords: [퍼플렉시티 가게 추천, Perplexity 로컬 검색, Copilot 로컬 검색, PerplexityBot, 빙 웹마스터 도구 AI 성과, AI 검색 출처 링크, 챗GPT와 퍼플렉시티 차이]
+    intent: informational
+    owner: /blog/perplexity-copilot-local-recommendations/
+    support: [/blog/ai-search-hub/]
+    related: /service/seo-aio/
+
+  - id: post-report-fake-google-reviews
+    keywords: [구글 가짜 리뷰 신고, 악성 리뷰 삭제, 구글 리뷰 삭제 요청, 구글 리뷰 신고 결과, 리뷰 이의 제기, 별점 테러 대처, 경쟁업체 가짜 리뷰, report fake google reviews, google review removal request]
+    intent: informational
+    owner: /blog/report-fake-google-reviews/
+    support: [/blog/review-management-hub/]
+    related: /service/review-reply/
+
+  - id: post-review-reply-language-korean-english
+    keywords: [리뷰 답글 한국어 영어, 구글 리뷰 영어 답글, 영어 리뷰 답글 예문, 한국어 리뷰 답글, 외국인 손님 리뷰 답글, 리뷰 답글 언어, reply to Google reviews in English]
+    intent: informational
+    owner: /blog/review-reply-language-korean-english/
+    support: [/blog/review-management-hub/]
+    related: /service/review-reply/
+
+  - id: post-slow-mobile-website-fix
+    keywords: [모바일 웹사이트 속도, 웹사이트 느림, 페이지 속도 개선, PageSpeed Insights, Core Web Vitals, 가게 홈페이지 속도]
+    intent: informational
+    owner: /blog/slow-mobile-website-fix/
+    support: [/blog/website-hub/]
+    related: /service/website/
+
+  - id: post-text-in-images-ai-search
+    keywords: [사진 속 글자 AI 검색, 이미지 텍스트 검색 노출, 메뉴판 이미지 텍스트, 영업시간 이미지, 이미지 대체 텍스트 쓰는 법, alt 텍스트 예시, 구글 프로필 메뉴 편집기]
+    intent: informational
+    owner: /blog/text-in-images-ai-search/
+    support: [/blog/ai-search-hub/]
+    related: /service/seo-aio/
+
+  - id: post-website-accessibility-ada-lawsuit
+    keywords: [웹사이트 접근성, ADA 웹사이트 소송, 웹 접근성 점검, 한인 가게 ADA 소송, WCAG 2.1 AA, 웹사이트 장애인법, ADA website lawsuit small business]
+    intent: informational
+    owner: /blog/website-accessibility-ada-lawsuit/
+    support: [/blog/website-hub/]
+    related: /service/website/
+
+  - id: post-where-ai-gets-business-info
+    keywords: [AI 가게 정보 출처, 챗GPT 가게 정보 어디서, AI 검색 출처, 제미나이 가게 추천, 구글 프로필 AI, 한인 업소록 AI]
+    intent: informational
+    owner: /blog/where-ai-gets-business-info/
+    support: [/blog/ai-search-hub/]
+    related: /service/seo-aio/
