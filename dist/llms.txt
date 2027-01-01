@@ -58,6 +58,7 @@
 - 한/영 가게 소개문 생성기 (무료, 이메일만 입력): https://bizhigher.com/tools/bilingual-intro/ — 한국어로 쓴 가게 소개를 구글 프로필 규격(750자)에 맞는 자연스러운 영어·한국어 소개로 다듬습니다.
 
 ## 블로그 (한인 비즈니스 마케팅 가이드)
+- 시리·애플 인텔리전스는 가게를 어떻게 찾을까 — 애플 지도 정보와 AI 답변의 관계: https://bizhigher.com/blog/siri-apple-intelligence-local-business/
 - AI 검색이 보는 '가게 소개 페이지' — 사장님 이력·가게 이야기를 쓰는 법: https://bizhigher.com/blog/ai-search-about-page/
 - 가게 웹사이트 접근성(ADA) 소송 — 한인 가게가 미리 확인할 기본 항목: https://bizhigher.com/blog/website-accessibility-ada-lawsuit/
 - 리뷰 답글, 한국어로 달까 영어로 달까 — 손님 언어별 답글 원칙과 예문: https://bizhigher.com/blog/review-reply-language-korean-english/

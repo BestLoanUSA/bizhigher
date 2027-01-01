@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>시리·애플 인텔리전스는 가게를 어떻게 찾을까 — 애플 지도 정보와 AI 답변의 관계 | BizHigher</title>
+<meta name="description" content="시리와 애플 인텔리전스가 가게 정보를 어디서 가져오는지 애플 공식 문서로 확인된 것과 추정을 나누고, 애플 지도 장소 카드와 웹사이트를 점검하는 7단계 순서를 정리했습니다.">
+
+<link rel="canonical" href="https://bizhigher.com/blog/siri-apple-intelligence-local-business/">
+<meta property="og:title" content="시리·애플 인텔리전스는 가게를 어떻게 찾을까 — 애플 지도 정보와 AI 답변의 관계 | BizHigher">
+<meta property="og:description" content="시리와 애플 인텔리전스가 가게 정보를 어디서 가져오는지 애플 공식 문서로 확인된 것과 추정을 나누고, 애플 지도 장소 카드와 웹사이트를 점검하는 7단계 순서를 정리했습니다.">
+<meta property="og:url" content="https://bizhigher.com/blog/siri-apple-intelligence-local-business/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BizHigher">
+<meta property="og:image" content="https://bizhigher.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bizhigher.com/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/style.css?v=54ec3320">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"시리·애플 인텔리전스는 가게를 어떻게 찾을까 — 애플 지도 정보와 AI 답변의 관계","description":"시리와 애플 인텔리전스가 가게 정보를 어디서 가져오는지 애플 공식 문서로 확인된 것과 추정을 나누고, 애플 지도 장소 카드와 웹사이트를 점검하는 7단계 순서를 정리했습니다.","image":[{"@type":"ImageObject","url":"https://bizhigher.com/blog-img/siri-apple-intelligence-local-business-cover.jpg","width":800,"height":600,"caption":"식당 나무 테이블 위 화면 꺼진 휴대폰과 흰색 무선 이어폰, 김이 나는 두부찌개 그릇과 작은 화분"},"https://bizhigher.com/og-image.png"],"datePublished":"2027-01-01","dateModified":"2027-01-01","inLanguage":"ko","author":{"@type":"Organization","@id":"https://bizhigher.com/#organization","name":"BizHigher","url":"https://bizhigher.com/","logo":{"@type":"ImageObject","url":"https://bizhigher.com/apple-touch-icon.png","width":180,"height":180}},"publisher":{"@type":"Organization","@id":"https://bizhigher.com/#organization","name":"BizHigher","url":"https://bizhigher.com/","logo":{"@type":"ImageObject","url":"https://bizhigher.com/apple-touch-icon.png","width":180,"height":180}},"articleSection":"AI 검색","abstract":"시리가 보여 주는 가게 정보의 공식 통로는 애플 지도 장소 카드와 공개된 웹페이지입니다. 장소 카드는 Apple Business에서, 웹페이지는 Applebot 허용 여부로 사장님이 관리합니다. 애플은 가게 추천 기준을 공개하지 않았으니 아이폰으로 직접 물어 확인하세요.","isPartOf":{"@type":"Blog","@id":"https://bizhigher.com/blog/#blog"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://bizhigher.com/blog/siri-apple-intelligence-local-business/"},"keywords":"시리 가게 추천, 애플 인텔리전스 가게 검색, Siri AI 로컬 비즈니스, 시리 가게 정보 수정, 애플 지도 장소 카드, Applebot 허용, 아이폰 시리 한국어 가게 검색, 시리 영업시간 틀림"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://bizhigher.com/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://bizhigher.com/blog/"},{"@type":"ListItem","position":3,"name":"AI 검색","item":"https://bizhigher.com/blog/ai-search-hub/"},{"@type":"ListItem","position":4,"name":"시리·애플 인텔리전스는 가게를 어떻게 찾을까 — 애플 지도 정보와 AI 답변의 관계","item":"https://bizhigher.com/blog/siri-apple-intelligence-local-business/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"시리는 구글 프로필 정보를 가져오나요?","acceptedAnswer":{"@type":"Answer","text":"애플이 구글 프로필을 직접 가져온다고 설명한 공식 문서는 찾지 못했습니다. 공식적으로 확인되는 통로는 애플 지도 장소 카드와 Applebot이 읽은 웹페이지입니다. 구글 프로필을 고쳤다면 애플 지도 정보도 따로 확인하세요."}},{"@type":"Question","name":"시리가 우리 가게 영업시간을 틀리게 말하면 어디를 고치나요?","acceptedAnswer":{"@type":"Answer","text":"먼저 애플 지도에서 우리 가게 장소 카드를 확인하세요. 같은 오류가 있으면 Apple Business에서 고칩니다. 장소 카드가 맞는데도 틀리면 답에 붙은 링크를 눌러 출처를 찾고, 웹사이트와 업소록의 옛 정보도 살펴보세요."}},{"@type":"Question","name":"한국어로 시리에게 물어도 가게를 찾아 주나요?","acceptedAnswer":{"@type":"Answer","text":"새로운 Siri AI는 2026년 10월 26일 iOS 27.2부터 한국어를 베타로 지원합니다. 다만 한국어 질문에 우리 가게가 나오는지는 직접 확인해야 합니다. 한글 상호와 한국어 서비스 안내를 웹사이트에 글자로 적어 두면 읽을 근거가 생깁니다."}},{"@type":"Question","name":"시리 추천에 나오려면 돈을 내야 하나요?","acceptedAnswer":{"@type":"Answer","text":"장소 카드를 관리하는 Apple Business의 기본 기능은 무료입니다. 애플이 시리 추천 순위를 판매한다는 공식 안내는 찾지 못했습니다. 애플 지도 광고는 별도의 유료 상품이므로 시리 추천 보장과 혼동하지 마세요."}},{"@type":"Question","name":"Applebot-Extended를 막으면 시리에서 사라지나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 애플은 Applebot-Extended를 막은 페이지도 검색 결과에 포함될 수 있다고 설명합니다. 이 설정은 AI 모델 학습에 쓸지를 정합니다. 시리의 AI 답에 쓰이는 것까지 막으려면 nosnippet 태그를 쓰는데, 노출을 원하는 가게라면 쓰지 않는 편이 맞습니다."}}]}]</script>
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "yiy7q338pe");
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6D7XST08PS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6D7XST08PS');
+
+  /* 리드 이벤트(generate_lead) — seo-data가 GA4에서 "어느 페이지가 문의를 만드는지" 센다.
+     lead_source: free_audit(무료 진단 제출) · free_tool(무료 도구 사용, 이메일 입력 — 세션당 도구마다 1번) · email_consult(상담·신청 메일 링크).
+     결제 링크 클릭은 리드가 아니라 begin_checkout. cb가 있으면 전송 뒤(최대 0.8초) 부른다(페이지 이동 전에 보내기 위해) */
+  /* 유입 출처 — 리드가 어떤 검색·AI·추천에서 왔는지(SEO 루프 M-01). 세션 첫 페이지에서 한 번 정하고 sessionStorage 에 둔다.
+     utm 이 있으면 "utm:source/medium/campaign", 아니면 "ref:호스트", 둘 다 없으면 "direct". 개인정보 없음(호스트·utm 값만, 160자). */
+  window.bhRef = function () {
+    try {
+      var k = 'bh_ref', v = sessionStorage.getItem(k);
+      if (v) return v;
+      var q = new URLSearchParams(location.search), us = q.get('utm_source');
+      if (us) v = 'utm:' + [us, q.get('utm_medium') || '', q.get('utm_campaign') || ''].join('/');
+      else { var h = ''; try { h = document.referrer ? new URL(document.referrer).hostname.replace(/^www./, '') : ''; } catch (e) {} v = h && h !== location.hostname ? 'ref:' + h : 'direct'; }
+      v = v.slice(0, 160); sessionStorage.setItem(k, v); return v;
+    } catch (e) { return ''; }
+  };
+  window.bhRef();
+  window.mkLead = function (src, extra, cb) {
+    var done = false, fin = function () { if (!done) { done = true; if (cb) cb(); } };
+    try { gtag('event', 'generate_lead', Object.assign({ lead_source: src, page_path: location.pathname }, extra || {}, cb ? { event_callback: fin } : {})); } catch (e) {}
+    if (cb) setTimeout(fin, 800);
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('mailto:') === 0) window.mkLead('email_consult', { link_text: (a.textContent || '').trim().slice(0, 60) });
+    else if (h.indexOf('https://buy.stripe.com/') === 0) { try { gtag('event', 'begin_checkout', { link_text: (a.textContent || '').trim().slice(0, 60), page_path: location.pathname }); } catch (e2) {} }
+  }, true);
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0A4DF5"/><path d="M15 44 h9 v-9 h9 v-9 h6.5" stroke="#fff" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M38.5 15.5 h10 v10" stroke="#fff" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Biz<span class="logo-accent">Higher</span></span></a>
+    <div class="nav-links">
+      <a class="nav-link" href="/services/">서비스</a>
+      <a class="nav-link" href="/pricing/">가격</a>
+      <a class="nav-link active" href="/blog/">블로그</a>
+      <a class="nav-link" href="/data/">데이터</a>
+      <a class="nav-link" href="/tools/">무료 도구</a>
+      <a class="nav-link" href="/free-audit/">무료 진단</a>
+    </div>
+    <div class="nav-cta"><a class="nav-login" href="/login/">로그인</a><a class="btn btn-primary btn-small" href="/free-audit/">무료 진단 받기</a></div>
+    <button class="nav-toggle" aria-label="메뉴 열기" onclick="document.getElementById('mm').classList.toggle('open');this.closest('.nav').classList.toggle('menu-open')">☰</button>
+  </div>
+  <div class="mobile-menu" id="mm">
+    <a href="/services/">서비스</a>
+    <a href="/pricing/">가격</a>
+    <a href="/blog/">블로그</a>
+    <a href="/data/">데이터</a>
+    <a href="/tools/">무료 도구</a>
+    <a href="/free-audit/">무료 진단</a>
+    <a href="/about/">회사 소개</a>
+    <a href="/login/">비즈니스 로그인</a>
+    <a class="btn btn-primary btn-block" href="/free-audit/" style="border-bottom:none;color:#fff;">무료 진단 받기</a>
+  </div>
+</nav>
+<header class="page-head post-head">
+  <div class="post-hero has-cover">
+    <div class="ph-text">
+    <nav class="back-link crumbs" aria-label="현재 위치"><a href="/">홈</a><span class="crumbs-sep" aria-hidden="true">›</span><a href="/blog/">블로그</a><span class="crumbs-sep" aria-hidden="true">›</span><a href="/blog/ai-search-hub/">AI 검색</a><span class="crumbs-sep" aria-hidden="true">›</span><span aria-current="page">시리·애플 인텔리전스는 가게를 어떻게 찾을까 — 애플 지도 정보와 AI 답변의 관계</span></nav>
+    <span class="badge" style="background:#EFE8FD;color:#6D28D9">AI 검색</span>
+    <h1 class="page-title ph-title">시리·애플 인텔리전스는 가게를 어떻게 찾을까 — 애플 지도 정보와 AI 답변의 관계</h1>
+    <p class="page-sub">2027-01-01 · 11분 읽기 · BizHigher</p>
+    <a href="/blog/ai-search-hub/" class="hub-callout">🧭 이 글은 <b>AI 검색 시대 가게 노출 완전 가이드 — ChatGPT·구글 AI 요약에 읽히는 가게 만들기</b> 가이드의 일부입니다 →</a>
+    </div>
+    <figure class="ph-cover"><img src="/blog-img/siri-apple-intelligence-local-business-cover.jpg" width="800" height="600" alt="식당 나무 테이블 위 화면 꺼진 휴대폰과 흰색 무선 이어폰, 김이 나는 두부찌개 그릇과 작은 화분" fetchpriority="high" decoding="async"></figure>
+  </div>
+</header>
+<section class="detail-body" style="padding-top:4px;">
+  
+  <div class="container post-layout">
+    <aside class="toc toc-side" id="toc"><b>목차</b><ol><li><a href="#h1" data-h="h1">지금의 시리, 예전과 무엇이 달라졌나</a></li><li><a href="#h2" data-h="h2">시리가 가게 정보를 얻는 통로</a></li><li><a href="#h3" data-h="h3">확인된 것과 추정을 나눠 보기</a></li><li><a href="#h4" data-h="h4">아이폰으로 점검하고 고치는 7단계</a></li><li><a href="#h5" data-h="h5">웹사이트에서 Applebot 확인하기</a></li><li><a href="#h6" data-h="h6">흔한 오해와 실수</a></li><li><a href="#h7" data-h="h7">시리 대비 점검표</a></li><li><a href="#h8" data-h="h8">자주 묻는 질문</a></li></ol></aside>
+    <div class="post-main">
+    <div class="post-summary"><b>핵심 요약</b><ul><li>시리가 보여 주는 가게 정보의 공식 통로는 애플 지도 장소 카드와 공개된 웹페이지입니다.</li><li>장소 카드는 Apple Business에서, 웹페이지는 Applebot 허용 여부로 사장님이 관리합니다.</li><li>애플은 가게 추천 기준을 공개하지 않았으니 아이폰으로 직접 물어 확인하세요.</li></ul></div>
+    <article class="post-body"><p>손님이 운전 중에 아이폰에 대고 "근처 순두부집 찾아줘"라고 말합니다. 이때 시리가 읽는 가게 정보는 구글 프로필에서 온 것일까요? 그렇게 생각하고 구글만 관리하는 가게가 많지만, 애플이 공식 문서에서 밝힌 통로는 다릅니다.</p>
+<p><b>시리가 보여 주는 가게 정보에서 공식적으로 확인되는 통로는 두 가지, 애플 지도의 장소 카드와 웹에 공개된 페이지입니다.</b> 앞의 것은 Apple Business에서, 뒤의 것은 우리 웹사이트에서 사장님이 직접 고칠 수 있습니다. 반면 "여러 가게 중 누구를 추천하느냐"의 기준은 애플이 공개하지 않았습니다. 이 글은 확인된 것과 추정을 나누고, 아이폰으로 점검하는 순서까지 정리합니다.</p>
+<h2 id="h1">지금의 시리, 예전과 무엇이 달라졌나</h2>
+<p>애플은 2026년 9월 14일 iOS 27과 함께 <b>Siri AI</b>라는 새 버전을 영어 베타로 내놓았습니다. 한국어는 2026년 10월 26일 iOS 27.2부터 지원합니다. 한국어로 묻는 손님이 있는 한인 가게라면 이 날짜가 중요합니다.</p>
+<p>달라진 점 가운데 가게와 관련된 것은 이렇습니다.</p>
+<ul><li><b>웹 정보를 모아 답합니다.</b> 애플은 발표문에서 Siri AI가 최신 정보를 얻기 위해 웹 전반의 정보를 활용한다고 설명했고, 그 예로 <b>새로 간 도시의 가장 좋은 동네 커피숍</b>을 묻는 질문을 들었습니다. 동네 가게를 묻는 질문이 애플이 직접 꼽은 사용 예라는 뜻입니다.</li><li><b>화면에 보이는 내용을 읽습니다.</b> 애플은 2026년 12월 안내에서, 긴 온라인 메뉴를 보며 유제품이 들어가지 않은 메뉴를 골라 달라고 묻는 예를 소개했습니다.</li><li><b>모든 아이폰에서 되는 것은 아닙니다.</b> 애플 인텔리전스가 되는 기기가 필요합니다. 아이폰은 15 Pro·15 Pro Max와 16 이후 모델입니다.</li></ul>
+<p>그래서 손님마다 경험이 다릅니다. 같은 질문이라도 새 아이폰의 Siri AI와 구형 아이폰의 시리는 답하는 방식이 다를 수 있습니다. 아직 베타라는 점도 기억해 두세요.</p>
+<p>근거: 애플 <a href="https://www.apple.com/newsroom/2026/09/siri-ai-a-profoundly-more-capable-and-personal-assistant-is-here/">Siri AI 출시 발표</a>, <a href="https://www.apple.com/newsroom/2026/10/siri-ai-is-available-in-more-languages-starting-today/">한국어 등 언어 추가 발표</a>, <a href="https://www.apple.com/newsroom/2026/12/things-to-try-with-siri-ai/">Siri AI 활용 안내</a></p>
+<h2 id="h2">시리가 가게 정보를 얻는 통로</h2>
+<figure><img src="/blog-img/siri-apple-intelligence-local-business-sources-threecards.png" alt="시리가 가게 정보를 얻는 통로 세 가지: 애플 지도 장소 카드, 공개된 웹페이지, 손님 기기 속 정보" loading="lazy"><figcaption>시리가 가게 정보를 얻는 통로 세 가지: 애플 지도 장소 카드, 공개된 웹페이지, 손님 기기 속 정보</figcaption></figure>
+<p><b>1. 애플 지도의 장소 카드.</b> 장소 카드는 상호·주소·전화·영업시간·사진이 담긴 가게 카드입니다. 애플 <a href="https://support.apple.com/guide/business/intro-to-apple-business-axm7909096bf/web">도움말</a>은 이 카드가 지도뿐 아니라 <b>시리, 캘린더, 메시지, 스포트라이트 검색</b> 등 여러 곳에 나타난다고 적고 있습니다. 즉 장소 카드의 영업시간이 틀리면 지도 앱 밖에서도 틀린 시간이 보일 수 있습니다.</p>
+<p><b>2. 공개된 웹페이지.</b> 애플은 <b>Applebot</b>이라는 자체 수집 프로그램(크롤러)으로 웹페이지를 읽습니다. <a href="https://support.apple.com/en-us/119829">공식 안내</a>에 따르면 이렇게 모은 내용은 스포트라이트·시리·사파리 검색에 쓰이고, AI가 답을 만들 때 참고 자료로도 쓰일 수 있습니다. 답에는 참고한 웹사이트 링크가 붙을 수 있다고 합니다.</p>
+<p><b>3. 손님 기기 속 정보.</b> Siri AI는 손님의 메시지·메일·사진 같은 개인 정보도 이해해 답합니다. 예약 확인 메일이 대표적입니다. 이 부분은 사장님이 고칠 수 없지만, 보내는 확인 메일이나 문자에 상호·날짜·시간·주소를 글로 또박또박 적어 두면 손님이 다시 찾기 쉽습니다.</p>
+<p>정리하면 사장님이 손댈 곳은 1번과 2번입니다.</p>
+<h2 id="h3">확인된 것과 추정을 나눠 보기</h2>
+<p>시리 최적화를 다루는 글에는 공식 근거가 없는 주장이 섞여 있습니다. 2027년 1월 1일 기준으로 나눠 보면 이렇습니다.</p>
+<div class="tbl-wrap"><table><thead><tr><th>주장</th><th>판단</th><th>근거와 해석</th></tr></thead><tbody><tr><td>장소 카드는 시리에도 나타난다</td><td>확인됨</td><td>Apple Business 도움말에 명시</td></tr><tr><td>Applebot이 모은 웹페이지가 시리에 쓰인다</td><td>확인됨</td><td>Applebot 공식 안내에 명시</td></tr><tr><td>애플 웹 검색은 검색어와 페이지 내용의 관련성, 다른 페이지의 링크, 대략적 위치 등을 고려할 수 있다</td><td>확인됨</td><td>같은 안내. 단, 웹 검색 결과 이야기이지 지도 순위 설명이 아님</td></tr><tr><td>Siri AI가 동네 가게를 고르는 기준과 비중</td><td>비공개</td><td>애플이 공개한 문서를 찾지 못함</td></tr><tr><td>옐프 별점이 높으면 시리가 먼저 추천한다</td><td>확인 안 됨</td><td>마케팅 업체 글의 주장. 애플의 설명은 없음</td></tr><tr><td>장소 카드를 채우면 추천 순위가 오른다</td><td>확인 안 됨</td><td>순위 효과를 약속한 공식 문서는 찾지 못함</td></tr><tr><td>구글 프로필을 고치면 시리도 바뀐다</td><td>확인 안 됨</td><td>공식 연동 설명 없음. 애플 쪽은 따로 관리해야 안전</td></tr></tbody></table></div>
+<p>그러니 현실적인 목표는 "시리 추천 1위"가 아닙니다. <b>시리가 우리 가게를 말할 때 틀린 정보를 말하지 않게 하고, 찾을 수 있는 사실을 늘리는 것</b>입니다.</p>
+<h2 id="h4">아이폰으로 점검하고 고치는 7단계</h2>
+<p>애플 인텔리전스가 되는 아이폰이 있으면 가장 좋습니다. 없다면 단골이나 가족에게 부탁하세요.</p>
+<ol><li><b>질문 5개를 적습니다.</b> 상호를 넣은 질문 2개와 넣지 않은 질문 3개가 좋습니다. 아래 예시를 우리 가게에 맞게 바꾸세요.</li><li><b>한국어와 영어로 각각 묻습니다.</b> 시리 언어를 바꿔야 할 수 있습니다. 말로 물을 때와 글자로 물을 때를 모두 해 보세요. 영문 상호의 한국식 발음을 못 알아듣는지도 이때 드러납니다.</li><li><b>답과 화면을 기록합니다.</b> 날짜, 기기 모델, iOS 버전, 질문, 답, 링크나 출처 표시를 적고 화면을 저장합니다.</li><li><b>애플 지도에서 같은 상호를 찾습니다.</b> 시리가 말한 영업시간·전화·주소가 장소 카드와 같은지 비교합니다. 같은 오류가 있으면 장소 카드부터 고칩니다.</li><li><b>장소 카드를 고칩니다.</b> <a href="https://business.apple.com">Apple Business</a>에서 가게를 연결하고 인증한 뒤 수정합니다. 가입·인증 절차는 아래 글에 단계별로 있습니다.</li><li><b>웹사이트를 확인합니다.</b> 영업시간·메뉴·서비스가 사진이 아닌 글자로 있는지, Applebot이 막혀 있지 않은지 봅니다(다음 섹션).</li><li><b>몇 주 뒤 같은 질문을 반복합니다.</b> 반영되는 데 걸리는 시간은 공개돼 있지 않습니다. 하루 만에 안 바뀐다고 다시 고치지 마세요.</li></ol>
+<div class="post-links"><a class="post-link" href="/blog/apple-maps-business-setup/" style="--c:#0A4DF5;--t:#E8EEFF"><span class="pl-img"><img src="/blog-img/apple-maps-business-setup-cover.jpg" width="800" height="600" alt="해 질 무렵 창가 나무 테이블 위에 지도 화면이 켜진 스마트폰과 작은 화분, 나무 그릇, 찻잔" loading="lazy" decoding="async"></span><span class="pl-body"><span class="pl-cat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>구글 노출 · 14분</span><b class="pl-title">애플 지도에 우리 가게 제대로 띄우기 — Apple Business(구 Business Connect) 설정법</b><span class="pl-desc">애플 지도 가게 정보는 Apple Business(구 Apple Business Connect)에서 무료로 관리합니다. 가입·조직 인증·장소 연결·장소 카드 채우기 순서와 한인 가게가 자주 막히는 지점을 정리했습니다.</span></span><span class="pl-go" aria-hidden="true">→</span></a></div>
+<p><b>질문 예시</b></p>
+<div class="tbl-wrap"><table><thead><tr><th>업종</th><th>상호 없이 묻기</th><th>상호 넣어 묻기</th></tr></thead><tbody><tr><td>한식당</td><td>"근처에 지금 문 연 순두부집 있어?"</td><td>"[상호] 오늘 몇 시까지 해?"</td></tr><tr><td>네일·뷰티</td><td>"Find a nail salon near me open Sunday"</td><td>"Call [상호]"</td></tr><tr><td>안경점</td><td>"풀러턴에서 한국어 되는 안경점 찾아줘"</td><td>"[상호] 주차장 있어?"</td></tr><tr><td>치과</td><td>"Korean speaking dentist in Duluth"</td><td>"[상호]까지 길 안내해 줘"</td></tr></tbody></table></div>
+<p>상호를 넣은 질문에서 틀리면 <b>정보 오류</b>이니 바로 고칠 수 있습니다. 상호 없는 질문에 안 나오는 것은 거리·경쟁·질문 표현 등 여러 이유가 있을 수 있어, 한 번의 결과로 판단하지 않는 편이 좋습니다.</p>
+<h2 id="h5">웹사이트에서 Applebot 확인하기</h2>
+<p>웹사이트 주소 뒤에 <code>/robots.txt</code>를 붙여 열면 어떤 수집 프로그램을 막았는지 볼 수 있습니다. 이름이 비슷한 두 가지를 구분하는 것이 핵심입니다.</p>
+<div class="tbl-wrap"><table><thead><tr><th>설정</th><th>하는 일</th><th>막으면</th></tr></thead><tbody><tr><td>Applebot</td><td>웹페이지를 읽어 시리·스포트라이트·사파리 검색에 사용</td><td>애플이 우리 페이지를 읽기 어려워짐</td></tr><tr><td>Applebot-Extended</td><td>읽은 내용을 AI 모델 학습에 쓸지 정하는 표시</td><td>학습에서만 빠지고 검색 결과에는 나올 수 있음</td></tr><tr><td>nosnippet 태그</td><td>페이지의 설명·웹 답변 생성을 막는 표시</td><td>시리의 AI 답에 참고 자료로 쓰이지 않음</td></tr><tr><td>noindex 태그</td><td>페이지를 색인하지 말라는 표시</td><td>스포트라이트·시리 제안에 나오지 않음</td></tr></tbody></table></div>
+<p>"AI 학습은 싫지만 시리에는 나오고 싶다"면 <b>Applebot은 열어 두고 Applebot-Extended만 막으면</b> 됩니다. 애플은 이 설정을 검색 순위에 반영하지 않는다고 밝혔습니다.</p>
+<p>주의할 점이 두 가지 더 있습니다. 첫째, robots.txt에 Applebot 이름이 없고 Googlebot 규칙만 있으면 Applebot은 <b>Googlebot 규칙을 따릅니다.</b> 둘째, 자바스크립트나 CSS 파일을 막아 두면 페이지를 제대로 읽지 못할 수 있습니다.</p>
+<p>직접 보기 어렵다면 웹사이트 관리자에게 이렇게 물어보세요.</p>
+<blockquote>"우리 사이트 robots.txt와 보안 설정에서 Applebot이 막혀 있지 않은지, 주요 페이지에 noindex나 nosnippet 태그가 있는지 확인해 주세요."</blockquote>
+<p>다른 AI의 수집 프로그램과 스키마까지 함께 점검하려면 다음 글이 도움이 됩니다.</p>
+<div class="post-links"><a class="post-link" href="/blog/ai-friendly-website-setup/" style="--c:#6D28D9;--t:#EFE8FD"><span class="pl-img"><img src="/blog-img/ai-friendly-website-setup-cover.jpg" width="800" height="600" alt="문 닫은 한식당 나무 테이블 위 노트북과 작은 화분, 보리차 한 잔과 나무젓가락" loading="lazy" decoding="async"></span><span class="pl-body"><span class="pl-cat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>AI 검색 · 11분</span><b class="pl-title">AI가 읽기 좋은 가게 웹사이트 — 스키마·FAQ·llms.txt 실전 설정</b><span class="pl-desc">챗GPT·구글 AI가 가게 웹사이트를 제대로 읽도록 본문 글, LocalBusiness 스키마, FAQ, robots.txt, llms.txt를 어떤 순서로 설정할지 점검표와 함께 정리했습니다.</span></span><span class="pl-go" aria-hidden="true">→</span></a></div>
+<h2 id="h6">흔한 오해와 실수</h2>
+<figure><img src="/blog-img/siri-apple-intelligence-local-business-facts-myth.png" alt="시리와 가게 정보에 관한 오해 세 가지와 애플 공식 문서로 확인한 사실" loading="lazy"><figcaption>시리와 가게 정보에 관한 오해 세 가지와 애플 공식 문서로 확인한 사실</figcaption></figure>
+<ul><li><b>구글 프로필만 고치고 끝냅니다.</b> 연말연시 영업시간을 구글에만 반영하면 애플 지도에는 평소 시간이 남을 수 있습니다. 시간이 바뀌는 날에는 두 곳을 같이 고치세요.</li><li><b>AI 수집 프로그램을 한꺼번에 막습니다.</b> Applebot까지 막으면 학습만이 아니라 시리·스포트라이트 검색에서도 손해를 볼 수 있습니다.</li><li><b>상호에 검색어를 넣습니다.</b> "서울순두부 LA 맛집 한식당"처럼 쓰지 마세요. 간판과 같은 이름을 쓰고, 한글·영문 이름은 웹사이트 본문에 함께 적는 편이 안전합니다.</li><li><b>메뉴와 영업시간을 이미지로만 올립니다.</b> 손님이 메뉴 페이지를 열고 시리에게 물을 때도 글자로 된 메뉴가 유리합니다. → <a href="/blog/text-in-images-ai-search/">사진 속 글자는 AI가 못 읽는다? — 메뉴판·영업시간 이미지 대신 텍스트로 올리는 법</a></li><li><b>시리에 먼저 추천되게 해 준다는 제안을 그대로 믿습니다.</b> 추천 기준이 공개되지 않았으므로 결과를 약속할 근거가 없습니다. 어떤 정보를 어디에서 고치는지 먼저 물어보세요.</li></ul>
+<p><b>솔직한 한계도 있습니다.</b> 이 글대로 모두 고쳐도 시리가 우리 가게를 추천한다는 보장은 없습니다. 시간이 빠듯하다면 구글 프로필을 먼저 정리하고, 같은 내용을 애플 지도에 옮기는 순서가 효율적입니다.</p>
+<h2 id="h7">시리 대비 점검표</h2>
+<ul><li>[ ] 질문 5개를 한국어·영어로 묻고 날짜와 함께 기록했다</li><li>[ ] 애플 지도에서 우리 가게가 하나만 나온다</li><li>[ ] 장소 카드의 상호·주소·전화·영업시간이 구글 프로필과 같다</li><li>[ ] 공휴일과 임시 휴무를 애플 쪽에도 반영했다</li><li>[ ] Apple Business 계정을 사장님이 직접 갖고 있다</li><li>[ ] 영업시간·메뉴·서비스가 웹사이트에 글자로 있다</li><li>[ ] robots.txt에서 Applebot이 막혀 있지 않다</li><li>[ ] 주요 페이지에 noindex·nosnippet 태그가 없다</li><li>[ ] 몇 주 뒤 다시 확인할 날짜를 달력에 적었다</li></ul>
+<p>챗GPT·제미나이 등 다른 AI까지 넓혀 점검하려면 → <a href="/blog/where-ai-gets-business-info/">AI는 어디서 가게 정보를 가져올까 — 구글·옐프·지도·업소록 출처 정리</a></p>
+<h2 id="h8">자주 묻는 질문</h2>
+<h3>시리는 구글 프로필 정보를 가져오나요?</h3>
+<p>애플이 구글 프로필을 직접 가져온다고 설명한 공식 문서는 찾지 못했습니다. 공식적으로 확인되는 통로는 애플 지도 장소 카드와 Applebot이 읽은 웹페이지입니다. 구글 프로필을 고쳤다면 애플 지도 정보도 따로 확인하세요.</p>
+<h3>시리가 우리 가게 영업시간을 틀리게 말하면 어디를 고치나요?</h3>
+<p>먼저 애플 지도에서 우리 가게 장소 카드를 확인하세요. 같은 오류가 있으면 Apple Business에서 고칩니다. 장소 카드가 맞는데도 틀리면 답에 붙은 링크를 눌러 출처를 찾고, 웹사이트와 업소록의 옛 정보도 살펴보세요.</p>
+<h3>한국어로 시리에게 물어도 가게를 찾아 주나요?</h3>
+<p>새로운 Siri AI는 2026년 10월 26일 iOS 27.2부터 한국어를 베타로 지원합니다. 다만 한국어 질문에 우리 가게가 나오는지는 직접 확인해야 합니다. 한글 상호와 한국어 서비스 안내를 웹사이트에 글자로 적어 두면 읽을 근거가 생깁니다.</p>
+<h3>시리 추천에 나오려면 돈을 내야 하나요?</h3>
+<p>장소 카드를 관리하는 Apple Business의 기본 기능은 무료입니다. 애플이 시리 추천 순위를 판매한다는 공식 안내는 찾지 못했습니다. 애플 지도 광고는 별도의 유료 상품이므로 시리 추천 보장과 혼동하지 마세요.</p>
+<h3>Applebot-Extended를 막으면 시리에서 사라지나요?</h3>
+<p>아닙니다. 애플은 Applebot-Extended를 막은 페이지도 검색 결과에 포함될 수 있다고 설명합니다. 이 설정은 AI 모델 학습에 쓸지를 정합니다. 시리의 AI 답에 쓰이는 것까지 막으려면 nosnippet 태그를 쓰는데, 노출을 원하는 가게라면 쓰지 않는 편이 맞습니다.</p></article>
+    <aside class="svc-banner" aria-label="관련 서비스">
+  <div class="sb-copy">
+    <span class="sb-eyebrow">이 글의 내용, 저희가 대신 해 드립니다</span>
+    <b class="sb-name">SEO/AIO 관리</b>
+    <p class="sb-desc">구글 검색과 AI 검색(ChatGPT 등) 모두에서 발견되게 만듭니다</p>
+    <ul class="sb-inc"><li>온보딩: 키워드 지도 — 페이지마다 주인 키워드 1개, 겹치는 페이지 정리(한 키워드 한 페이지)</li><li>온보딩: Search Console 분석 — 2페이지에 잠든 키워드 전수 발굴·교정</li><li>매달 검색 데이터로 기존 페이지 개선 — 노출은 있는데 순위·클릭이 아쉬운 페이지 3~5개의 제목·설명·FAQ·본문 보강</li></ul>
+  </div>
+  <div class="sb-side">
+    <span class="sb-price">$249/월</span>
+    <span class="sb-sub">구독 · 언제든 해지</span>
+    <a class="btn sb-btn" href="/service/seo-aio/">SEO/AIO 관리 자세히 보기 <i class="btn-arr" aria-hidden="true">→</i></a>
+    <a class="sb-link" href="/free-audit/">먼저 무료 AI 진단 받기</a>
+  </div>
+</aside>
+    <h2 class="h2-left" style="margin-top:48px;">이 글과 함께 쓰는 무료 도구</h2><div class="tool-grid-light tool-grid-post">
+<a href="/tools/ai-check/" class="prod-card tool-card" style="--tg:#0A4DF5">
+  <span class="tool-card-top"><span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M18.5 15.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z"/></svg></span><span class="tool-card-name">AI 추천 체크</span><span class="tool-free">Free</span></span>
+  <div class="tool-card-row">
+    <div class="tool-card-main">
+      <div class="tool-mstat"><b>2</b><span>/5</span></div>
+      <p class="tool-mstat-sub">AI 검색 노출 질문 (예시)</p>
+    </div>
+    <div class="tool-mviz tmv-dots"><span class="tmv-dot is-on"></span><span class="tmv-dot is-on"></span><span class="tmv-dot"></span><span class="tmv-dot"></span><span class="tmv-dot"></span></div>
+  </div>
+  <span class="card-cta">무료로 쓰기 →</span>
+</a>
+<a href="/tools/schema-generator/" class="prod-card tool-card" style="--tg:#0A4DF5">
+  <span class="tool-card-top"><span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13.5 4l-3 16"/></svg></span><span class="tool-card-name">LocalBusiness 스키마 생성기</span><span class="tool-free">Free</span></span>
+  <div class="tool-card-row">
+    <div class="tool-card-main">
+      <div class="tool-mstat"><b>9</b><span>개</span></div>
+      <p class="tool-mstat-sub">채워지는 구조화 데이터 항목 (예시)</p>
+    </div>
+    <div class="tool-mviz tmv-fields"><span class="f-row"><i class="f-dot is-on"></i><i class="f-bar"></i></span><span class="f-row"><i class="f-dot is-on"></i><i class="f-bar"></i></span><span class="f-row"><i class="f-dot"></i><i class="f-bar short"></i></span></div>
+  </div>
+  <span class="card-cta">무료로 쓰기 →</span>
+</a>
+<a href="/tools/local-rank/" class="prod-card tool-card" style="--tg:#0A4DF5">
+  <span class="tool-card-top"><span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span><span class="tool-card-name">구글 지도 순위 체크</span><span class="tool-free">Free</span></span>
+  <div class="tool-card-row">
+    <div class="tool-card-main">
+      <div class="tool-mstat"><b>24</b><span>%</span></div>
+      <p class="tool-mstat-sub">상위 3위 안 지점 (예시)</p>
+    </div>
+    <div class="tool-mviz tmv-grid"><span class="g-top"></span><span class="g-top"></span><span class="g-mid"></span><span class="g-mid"></span><span class="g-top"></span><span class="g-low"></span><span class="g-low"></span><span class="g-mid"></span><span class="g-out"></span></div>
+  </div>
+  <span class="card-cta">무료로 쓰기 →</span>
+</a></div>
+    <a href="/data/korean-business-digital-basics-2026-q4/" class="hub-callout" style="margin-top:16px;">📊 실측 데이터: <b>한인 업소 디지털 기본기 점검 2026-Q4</b> →</a><a href="/data/korean-business-websites-2026-q3/" class="hub-callout" style="margin-top:16px;">📊 실측 데이터: <b>한인 업소 웹사이트 첫 화면 점검 2026-Q3</b> →</a>
+    <h2 class="h2-left" style="margin-top:48px;">함께 읽으면 좋은 글</h2><div class="grid3">
+<a href="/blog/ai-search-about-page/" class="post-card" style="--c:#6D28D9">
+  <div class="pc-media"><img class="pc-img" src="/blog-img/ai-search-about-page-cover.jpg" width="800" height="600" alt="아침 햇살이 드는 식당 벽 나무 고리에 걸린 앞치마와 선반 위에 쌓인 도자기 그릇" loading="lazy" decoding="async"><span class="pc-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-8 8.5"/></svg>인포그래픽</span></div>
+  <div class="pc-body">
+    <span class="pc-cat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>AI 검색</span>
+    <h3 class="pc-title">AI 검색이 보는 '가게 소개 페이지' — 사장님 이력·가게 이야기를 쓰는 법</h3>
+  </div>
+</a>
+<a href="/blog/perplexity-copilot-local-recommendations/" class="post-card" style="--c:#6D28D9">
+  <div class="pc-media"><img class="pc-img" src="/blog-img/perplexity-copilot-local-recommendations-cover.jpg" width="800" height="600" alt="아침 햇살이 드는 카페 창가 나무 카운터 위의 화면 꺼진 노트북, 휴대폰, 흰 찻잔과 작은 화분" loading="lazy" decoding="async"><span class="pc-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-8 8.5"/></svg>인포그래픽</span></div>
+  <div class="pc-body">
+    <span class="pc-cat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>AI 검색</span>
+    <h3 class="pc-title">퍼플렉시티·코파일럿이 가게를 추천하는 방식 — 챗GPT와 다른 점</h3>
+  </div>
+</a>
+<a href="/blog/website-accessibility-ada-lawsuit/" class="post-card" style="--c:#0E7490">
+  <div class="pc-media"><img class="pc-img" src="/blog-img/website-accessibility-ada-lawsuit-cover.jpg" width="800" height="600" alt="식당 창가 나무 테이블 위 닫힌 노트북에 올려 둔 검은 헤드폰과 커피잔, 휴대폰, 작은 화분" loading="lazy" decoding="async"><span class="pc-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-8 8.5"/></svg>인포그래픽</span></div>
+  <div class="pc-body">
+    <span class="pc-cat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><path d="M3 9h18"/><circle cx="6.2" cy="6.8" r=".6"/><circle cx="8.4" cy="6.8" r=".6"/><path d="M7 13h6M7 16h9"/></svg>웹사이트</span>
+    <h3 class="pc-title">가게 웹사이트 접근성(ADA) 소송 — 한인 가게가 미리 확인할 기본 항목</h3>
+  </div>
+</a></div>
+    </div><!-- /post-main -->
+  </div>
+</section>
+<script>
+/* 목차 스크롤스파이 — 실패해도 목차·본문 표시엔 영향 없음 */
+(function () {
+  try {
+    if (!('IntersectionObserver' in window)) return;
+    var links = document.querySelectorAll('#toc a[data-h]');
+    if (!links.length) return;
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('data-h')] = a; });
+    var current = null;
+    var hs = document.querySelectorAll('.post-body h2[id]');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          if (current) current.classList.remove('on');
+          current = map[en.target.id];
+          if (current) current.classList.add('on');
+        }
+      });
+    }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+    hs.forEach(function (h) { io.observe(h); });
+  } catch (e) {}
+})();
+</script>
+
+<section class="mega-cta mega-cta-form" id="footer-audit">
+  <div class="container">
+    <div class="fa-grid">
+      <div class="fa-copy">
+        <p class="eyebrow eyebrow-cyan">무료 · 60초 · 가입 불필요</p>
+        <h2 class="fa-title">내 가게 마케팅,<br><span class="grad">몇 점일까요?</span></h2>
+        <p class="fa-sub">구글에서 우리 가게가 어떻게 보이는지 AI가 분석합니다. 완료되면 이 화면에서 바로 리포트가 열립니다. 스팸은 보내지 않습니다.</p>
+        <p class="fa-note">📄 <a href="/report/sample">리포트가 어떻게 생겼는지 먼저 보기 →</a></p>
+      </div>
+      <form class="audit-form fa-form" id="fa-form">
+        <input type="text" name="business" placeholder="업체명 (예: 하나 안경원)" class="input" required>
+        <input type="text" name="location" placeholder="도시 (예: Los Angeles CA) 또는 구글 프로필 링크" class="input" required>
+        <input type="email" name="email" placeholder="이메일" class="input" required>
+        <button type="submit" class="btn btn-primary btn-block">무료 진단 시작 →</button>
+        <div class="bh-loader audit-loader" aria-live="polite"><div class="bh-word" data-text="BizHigher"><span class="bh-fill">BizHigher</span></div><div class="bh-step"></div></div>
+        <div class="form-msg" id="fa-msg"></div>
+        <p class="fa-form-note">분석에 20~40초 정도 걸립니다 · 완료되면 리포트 화면으로 자동 이동합니다</p>
+      </form>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var form = document.getElementById('fa-form'); if (!form) return;
+  function mkAuditLoader(form) {
+  var box = form.querySelector('.bh-loader');
+  if (!box) return { start: function () {}, done: function () {}, stop: function () {} };
+  var fill = box.querySelector('.bh-fill'), step = box.querySelector('.bh-step'), iv = null, t0 = 0;
+  var STEPS = [[0, '구글에서 우리 가게 찾는 중…'], [18, '주변 경쟁 가게 3곳 찾는 중…'], [40, '웹사이트·리뷰 점검 중…'], [62, '100점 만점으로 채점 중…'], [78, 'AI가 리포트를 쓰는 중…']];
+  function set(p, txt) { fill.style.width = p + '%'; if (txt !== undefined) step.textContent = txt; }
+  return {
+    start: function () {
+      clearInterval(iv); box.classList.add('on', 'busy'); t0 = Date.now(); set(3, STEPS[0][1]);
+      iv = setInterval(function () {
+        var sec = (Date.now() - t0) / 1000, p = 92 * (1 - Math.exp(-sec / 14)), txt = STEPS[0][1];
+        STEPS.forEach(function (x) { if (p >= x[0]) txt = x[1]; });
+        set(Math.max(3, p), txt);
+      }, 400);
+    },
+    done: function (txt) { clearInterval(iv); box.classList.remove('busy'); set(100, txt || '리포트 여는 중…'); },
+    stop: function () { clearInterval(iv); box.classList.remove('on', 'busy'); set(0, ''); }
+  };
+}
+  var ld = mkAuditLoader(form);
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var msg = document.getElementById('fa-msg');
+    var btn = form.querySelector('button');
+    btn.disabled = true; btn.textContent = 'AI가 분석 중입니다…';
+    ld.start();
+    try {
+      var body = Object.fromEntries(new FormData(form).entries()); body.ref = window.bhRef ? window.bhRef() : '';
+      var res = await fetch('/api/audit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      if (!res.ok) throw new Error('server');
+      var result = await res.json();
+      if (result.reportUrl) { btn.textContent = '리포트 여는 중...'; ld.done(); window.mkLead('free_audit', {}, function () { window.location.href = result.reportUrl; }); return; }
+      ld.stop(); window.mkLead('free_audit', { report: 'no' });
+      msg.className = 'form-msg success';
+      msg.textContent = '접수되었습니다! 영업일 1일 안에 진단 리포트를 이메일로 보내드릴게요.';
+      form.reset(); btn.textContent = '접수 완료 ✓';
+    } catch (err) {
+      ld.stop();
+      msg.className = 'form-msg error';
+      msg.textContent = '일시적인 오류가 발생했습니다. 잠시 후 다시 시도하시거나 hello@bizhigher.com 로 보내주세요.';
+      btn.disabled = false; btn.textContent = '무료 진단 시작 →';
+    }
+  });
+})();
+</script>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-cols footer-cols-rich">
+      <div class="footer-brand">
+        <span class="logo"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0A4DF5"/><path d="M15 44 h9 v-9 h9 v-9 h6.5" stroke="#fff" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M38.5 15.5 h10 v10" stroke="#fff" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Biz<span class="logo-accent">Higher</span></span></span>
+        <p class="footer-desc">미국 한인 비즈니스를 위한 AI 광고회사. 견적 미팅 없는 정찰제로, 대행사 절반 이하의 가격에 더 빠르게.</p>
+        <a href="mailto:hello@bizhigher.com" class="footer-link">hello@bizhigher.com</a>
+        <a href="/free-audit/" class="btn btn-primary footer-cta">무료 AI 진단 받기 <i class="btn-arr" aria-hidden="true">→</i></a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-head">인기 서비스</span>
+        <a href="/service/google-profile-optimization/" class="footer-link">구글 비즈니스 프로필 최적화</a><a href="/service/review-qr-kit/" class="footer-link">구글 리뷰 QR 키트</a><a href="/service/website/" class="footer-link">웹사이트 제작</a><a href="/service/seo-aio/" class="footer-link">SEO/AIO 관리</a><a href="/service/ads-management/" class="footer-link">광고 운영</a><a href="/service/gbp-posting/" class="footer-link">포스팅 관리</a>
+        <a href="/services/" class="footer-link footer-more">전체 서비스 16개 →</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-head">플랜·가격</span>
+        <a href="/package/local-starter/" class="footer-link">Local Starter 플랜</a><a href="/package/local-growth/" class="footer-link">Local Growth 플랜</a><a href="/package/local-premium/" class="footer-link">Local Premium 플랜</a>
+        <a href="/pricing/" class="footer-link">가격 한눈에 보기</a>
+        <a href="/free-audit/" class="footer-link">무료 AI 진단</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-head">무료 도구</span>
+        <a href="/tools/local-rank/" class="footer-link">구글 지도 순위 체크</a><a href="/tools/review-link/" class="footer-link">구글 리뷰 링크·QR 포스터 생성…</a><a href="/tools/ai-check/" class="footer-link">AI 추천 체크</a><a href="/tools/competitor-reviews/" class="footer-link">경쟁 가게 리뷰 비교</a><a href="/tools/ads-budget/" class="footer-link">구글 광고 예산 계산기</a>
+        <a href="/tools/" class="footer-link footer-more">무료 도구 15개 전체 →</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-head">마케팅 가이드</span>
+        <a href="/blog/ads-hub/" class="footer-link">광고 가이드</a><a href="/blog/ai-search-hub/" class="footer-link">AI 검색 가이드</a><a href="/blog/website-hub/" class="footer-link">웹사이트 가이드</a><a href="/blog/content-sns-hub/" class="footer-link">콘텐츠·SNS 가이드</a><a href="/blog/review-management-hub/" class="footer-link">리뷰·평판 가이드</a><a href="/blog/google-business-profile-hub/" class="footer-link">구글 노출 가이드</a>
+        <a href="/blog/" class="footer-link footer-more">블로그 전체 →</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-head">BizHigher</span>
+        <a href="/about/" class="footer-link">회사 소개</a>
+        <a href="/data/" class="footer-link">데이터 리포트</a>
+        <a href="/privacy/" class="footer-link">개인정보처리방침</a>
+        <a href="/terms/" class="footer-link">이용약관</a>
+      </div>
+    </div>
+    <p class="footer-copy">© 2027 BizHigher. All rights reserved. · <a href="/login/">비즈니스 로그인</a></p>
+  </div>
+</footer>
+<script>
+/* 스크롤 리빌 — IO 지원 시에만 숨겼다가 나타남 (기본은 항상 보임) + 3초 강제 표시 안전장치 */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var els = document.querySelectorAll('.prod-card, .step-card, .tier:not(.pk-card), .stat-box, .faq-item, .price-item');
+  if (!els.length) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (el, i) {
+    el.classList.add('rv');
+    el.style.transitionDelay = Math.min((i % 6) * 60, 300) + 'ms';
+    io.observe(el);
+  });
+  setTimeout(function () {
+    els.forEach(function (el) { el.classList.add('in'); });
+  }, 3000);
+})();
+
+/* 인터랙션 팩 — 네비 스크롤 상태 · 카운트업 · 카드 3D 틸트 (모두 선택적 강화, 실패해도 콘텐츠 표시에 영향 없음) */
+(function () {
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 0) 플로팅 네비 — 스크롤 시 글래스 강화 */
+  var nav = document.querySelector('.nav');
+  if (nav) {
+    var navUpd = function () { nav.classList.toggle('scrolled', window.scrollY > 40); };
+    window.addEventListener('scroll', navUpd, { passive: true });
+    navUpd();
+  }
+
+  /* 1) 숫자 카운트업 — 뷰포트 진입 시 1회 */
+  if (!reduced && 'IntersectionObserver' in window) {
+    var stats = document.querySelectorAll('[data-count]');
+    if (stats.length) {
+      var sio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          sio.unobserve(en.target);
+          var el = en.target;
+          var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+          var pre = el.getAttribute('data-prefix') || '', suf = el.getAttribute('data-suffix') || '';
+          var start = null;
+          function step(ts) {
+            if (!start) start = ts;
+            var p = Math.min((ts - start) / 1200, 1);
+            el.textContent = pre + Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US') + suf;
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }, { threshold: 0 });
+      stats.forEach(function (el) { sio.observe(el); });
+    }
+  }
+
+  /* 2) 스텝 카드 순차 하이라이트 — 섹션이 보이는 동안 부드럽게 순환 */
+  var steps = document.getElementById('steps');
+  if (steps && !reduced && 'IntersectionObserver' in window) {
+    var cards = steps.querySelectorAll('.step-card');
+    if (cards.length) {
+      var idx = 0, iv = null;
+      function cycle() {
+        cards.forEach(function (c, i) { c.classList.toggle('step-active', i === idx); });
+        idx = (idx + 1) % cards.length;
+      }
+      var stio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting && !iv) { cycle(); iv = setInterval(cycle, 2200); }
+          else if (!en.isIntersecting && iv) {
+            clearInterval(iv); iv = null;
+            cards.forEach(function (c) { c.classList.remove('step-active'); });
+          }
+        });
+      }, { threshold: 0.3 });
+      stio.observe(steps);
+    }
+  }
+
+  /* 3) 카드 3D 틸트 — 데스크톱(정밀 포인터)에서만 */
+  if (!reduced && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+    var tiltEls = document.querySelectorAll('.prod-card, .tier, .step-card');
+    tiltEls.forEach(function (el) {
+      el.addEventListener('mousemove', function (e) {
+        var r = el.getBoundingClientRect();
+        var rx = ((e.clientY - r.top) / r.height - 0.5) * -5;
+        var ry = ((e.clientX - r.left) / r.width - 0.5) * 5;
+        el.style.transform = 'perspective(800px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-4px)';
+      });
+      el.addEventListener('mouseleave', function () { el.style.transform = ''; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
